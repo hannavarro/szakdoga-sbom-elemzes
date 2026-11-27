@@ -1,0 +1,101 @@
+Mind a 20 találatot értékeltem. A közös ok: a Grype olyan `Cargo.lock` fájlokat vizsgált, amelyeket a Firefox fordításkor nem használ. A Cargo a függőségként fordított crate-ek saját lockfile-ját figyelmen kívül hagyja, a futó Firefoxba kerülő verziókat a forrásfa gyökerében lévő `Cargo.lock` határozza meg. Ezek a beágyazott lockfile-ok ezért csak fejlesztési és tesztelési célt szolgálnak, és az OT-szabályok szerint nem jelentenek valós kockázatot.
+
+1. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a beágyazott minreq crate saját `Cargo.lock` fájljából jön, amit a Firefox fordításkor nem használ. A Firefox a TLS-hez és a tanúsítvány-ellenőrzéshez NSS-t használ, nem rustls-webpki-t. Ez a csomag tehát nem része a futó böngészőnek, így a fejlesztési/teszt csomagokra vonatkozó szabály szerint nem kockázat.
+
+2. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A syn fordításkor futó proc-macro segédkönyvtár, a saját `Cargo.lock` fájlja a tesztelési függőségeit rögzíti. A rustls-webpki 0.103.4 nem kerül a futó Firefoxba. Fordítási és teszt komponensként a szabályok szerint nem kockázat.
+
+3. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat az icu_calendar crate saját fejlesztői lockfile-jából jön, amit a Firefox fordítása figyelmen kívül hagy. A böngésző tanúsítványkezelése NSS-alapú, a rustls-webpki nem fut benne. Ezért a hálózati DoS-vektor a működő rendszerben nem kihasználható.
+
+4. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A breakpad-symbols és a minidump-unwind crate-ek saját lockfile-jai a fejlesztési függőségeiket rögzítik, a Firefox fordítása nem ezekből dolgozik. A rustls-webpki 0.103.8 nem része a telepített böngészőnek. Fejlesztési/teszt csomagként nem jelent valós kockázatot.
+
+5. Azonosító: GHSA-9hpw-r23r-xgm5
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A thread_local 0.3.6 az arrayref crate saját lockfile-jában szerepel, amit a Firefox fordításkor nem használ. A hiba ráadásul helyi programozási hiba (adatverseny az iterátorban), és hálózatról nem indítható. Mivel nincs a futó rendszerben, nem kockázat.
+
+6. Azonosító: GHSA-9hpw-r23r-xgm5
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A jexl-parser és a jexl-eval crate-ek saját lockfile-jai fejlesztési függőségeket rögzítenek, ezek nem a Firefox fordításának bemenetei. Az adatverseny csak akkor jelentkezhetne, ha a böngésző kódja ténylegesen ezt a verziót és API-t használná, de nem használja. A szabályok szerint nem releváns.
+
+7. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A bumpalo 3.10.0 az httparse és a sys-locale crate-ek saját lockfile-jaiban szerepel, amelyeket a Firefox fordítása nem használ. A futó böngészőbe kerülő bumpalo-verziót a gyökér `Cargo.lock` határozza meg. Fejlesztési/teszt lockfile-ként nem kockázat.
+
+8. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A bumpalo 3.11.0 a bumpalo és a profiling crate-ek beágyazott lockfile-jaiból jön, ezeket a Cargo függőségként fordítva figyelmen kívül hagyja. A hiba a `Vec::into_iter()` hibás használatához kötődik, ez nem hálózati támadási felület. A működő rendszernek nem része, így nem kockázat.
+
+9. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A bumpalo 3.2.0 a fluent-langneg crate saját fejlesztői lockfile-jában szerepel, nem a Firefox gyökér-lockfile-jában. Ez a verzió nem fordul bele a telepített böngészőbe. A szabályok szerint nem jelent valós kockázatot.
+
+10. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A bumpalo 3.7.0 a mime_guess crate saját lockfile-jából jön, amit a Firefox fordítása figyelmen kívül hagy. A sérülékeny verzió nem része a futó böngészőnek. Fejlesztési/teszt csomagként nem releváns.
+
+11. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `/gfx/wr/Cargo.lock` a WebRender önálló fejlesztői környezetének lockfile-ja (pl. a wrench tesztelőeszközhöz). A Firefoxba épített WebRender függőségeit a gyökér `Cargo.lock` határozza meg. A bumpalo 3.9.1 így nem része a működő rendszernek.
+
+12. Azonosító: GHSA-8gj8-hv75-gp94
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A crossbeam 0.2.12 (2016-os, régóta elavult verzió) csak a WebRender önálló fejlesztői lockfile-jában szerepel, a Firefox fordítása nem használja. A `SegQueue` hibája helyi memóriakezelési hiba, hálózatról nem érhető el. Mivel nem része a futó böngészőnek, nem kockázat.
+
+13. Azonosító: GHSA-rwf4-gx62-rqfw
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fejlesztői lockfile (`/gfx/wr/Cargo.lock`) és ugyanaz az elavult crossbeam 0.2.12, ami a 12. találatban. Az `MsQueue` hibás memóriasorrendje csak akkor számítana, ha a böngésző kódja használná, de nem használja. A szabályok szerint nem releváns.
+
+14. Azonosító: GHSA-6888-wf7j-34jq
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A crossbeam-queue 0.2.1 a fluent-langneg crate saját fejlesztői lockfile-jában szerepel, nem kerül a telepített Firefoxba. A hiba helyi, típusbiztonsági jellegű, nem hálózati támadási felület. Fejlesztési/teszt csomagként nem kockázat.
+
+15. Azonosító: GHSA-wfg4-322g-9vqv
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A memoffset 0.5.3 szintén a fluent-langneg crate beágyazott lockfile-jából jön, amit a Firefox fordítása figyelmen kívül hagy. Az inicializálatlan memória olvasása csak a sérülékeny verzió tényleges használatakor jelentkezhetne, de ez a verzió nincs a futó böngészőben. Nem releváns.
+
+16. Azonosító: GHSA-9qxh-258v-666c
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az owning_ref 0.4.1 a memmap2 crate saját fejlesztői lockfile-jában szerepel, nem a Firefox gyökér-lockfile-jában. Bár javított verzió nincs, ez itt nem számít, mert a csomag nem része a működő rendszernek. A szabályok szerint nem jelent valós kockázatot.
+
+17. Azonosító: GHSA-vfvv-c25p-m7mm
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az rkyv 0.8.10 a half crate saját lockfile-jából jön, ahol fejlesztési vagy opcionális függőségként szerepel, és nem fordul bele a Firefoxba. A kódfuttatásig vezető hiba csak akkor lenne veszélyes, ha a böngésző ténylegesen használná ezt a verziót, de nem használja. Ezért ellenőrzés után nem releváns.
+
+18. Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rustls 0.21.12 a minreq crate saját lockfile-jában szerepel, a Firefox TLS-kezelése pedig NSS-alapú, nem rustls. A hiba ráadásul helyi hozzáférést és magas jogosultságot igényel (AV:L/PR:H), és csak hibakereső kimenetben jelenik meg. Mivel nem része a futó böngészőnek, nem kockázat.
+
+19. Azonosító: GHSA-2mjx-qc3c-rqvc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rustls 0.23.31 a syn fordításkor futó proc-macro crate saját lockfile-jából jön, és nem kerül a telepített Firefoxba. A böngésző a TLS 1.3 kézfogást NSS-sel végzi, így ez a hiba a működő rendszerben nem kihasználható. A fordítási/teszt csomagokra vonatkozó szabály szerint nem releváns.
+
+20. Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fejlesztési lockfile (syn) és ugyanaz a rustls 0.23.31, ami a 19. találatban, a Firefox TLS-e pedig NSS-alapú. A hiba helyi hozzáférést és magas jogosultságot igényel (AV:L/PR:H). Nem része a működő rendszernek, így nem kockázat.

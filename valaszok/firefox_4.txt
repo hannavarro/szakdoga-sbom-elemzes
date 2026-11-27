@@ -1,0 +1,99 @@
+1. Azonosító: CVE-2026-33056
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a beágyazott (vendored) proc-macro2 és syn crate-ek saját Cargo.lock fájljából származik. Ezek nem határozzák meg, mi kerül a Firefox buildbe, ezt a gyökérkönyvtárbeli /Cargo.lock dönti el. A proc-macro2 és a syn ráadásul csak fordításkor futó crate-ek, így a tar a működő rendszernek nem része (OT-szabály: a fejlesztési és fordítási csomagok nem jelentenek valós kockázatot).
+
+2. Azonosító: CVE-2026-102991
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A mako csak a WebRender CI-szkriptjeinek requirements.txt fájljában szerepel, tehát CI/teszt eszköz, és nem kerül a telepített böngészőbe. A hiba ráadásul csak olyan Windows-alkalmazást érint, amely támadó által megadott sablonnevet ad át, ilyen a munkaállomáson nem fut.
+
+3. Azonosító: CVE-2020-35916
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A /gfx/wr/Cargo.lock a WebRender önálló fejlesztői workspace-ének lockfájlja, amelyet a különálló WebRender-eszközök (pl. a wrench tesztprogram) használnak. A Firefox build függőségeit a gyökér /Cargo.lock határozza meg. A hiba ráadásul helyi támadási vektorú, és csak elméleti (LLVM IR szintű) jellegű.
+
+4. Azonosító: CVE-2026-25727
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A minidump-analyzer a Firefoxszal együtt telepített összetevő, de a leírásból nem derül ki, hogy ez a lockfájl tényleg a kiadott binárisra vonatkozik-e, és hogy az RFC 2822 parser egyáltalán használatban van-e. A feldolgozott bemenet helyben keletkező crash dump, nem hálózati adat, és a következmény legfeljebb az elemző folyamat leállása (DoS). Ez a böngésző működését és az OT-folyamatot nem érinti.
+
+5. Azonosító: CVE-2026-25727
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a beágyazott zip crate saját Cargo.lock fájljából származik, ami nem határozza meg a Firefox buildjében használt verziót. A működő rendszerre nézve ez fejlesztési metaadat.
+
+6. Azonosító: CVE-2026-25727
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Mindkét fájlhely beágyazott crate-ek (rusqlite, tracing-subscriber) saját lockfájlja, amelyek nem kerülnek a buildbe. A Firefox függőségeit a gyökér /Cargo.lock határozza meg.
+
+7. Azonosító: CVE-2026-25727
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A felsorolt helyek beágyazott crate-ek saját lockfájljai, ezek a buildet nem befolyásolják. A Grype viszont jelez egy további, meg nem nevezett helyet („és még 1 helyen”), amely akár a gyökér /Cargo.lock is lehet, így a teljes fájllistát ellenőrizni kell. A kockázat akkor is alacsony lenne, mert a támadáshoz a böngésző kódjának támadó által adott RFC 2822 dátumot kellene feldolgoznia, a következmény pedig csak DoS.
+
+8. Azonosító: CVE-2026-41678
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a beágyazott minreq és syn crate-ek lockfájljaiból származik, ezek nem kerülnek a buildbe. A Firefox a TLS-hez és a kriptográfiához NSS-t használ, nem a rust-openssl kötéseket, így az érintett aes::unwrap_key() függvény a működő böngészőben nincs jelen.
+
+9. Azonosító: CVE-2024-35195
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A requests csomag a szimbólumfájlok generálásához használt automatizálási szkriptek függősége, vagyis build-eszköz. A telepített böngészőnek nem része, ezért az OT-szabályok szerint nem jelent valós kockázatot.
+
+10. Azonosító: CVE-2026-42327
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a helyzet, mint a 8. találatnál: beágyazott crate-ek lockfájljai, és a Firefox a tanúsítványokat NSS-sel kezeli, nem rust-openssl-lel. A hiányzó CVSS-pontszám ezen nem változtat, mert a komponens nincs a működő rendszerben.
+
+11. Azonosító: CVE-2026-48101
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7zr.exe és a lzma.exe az other-licenses/7zstub könyvtárban a Windows-telepítő csomagolásához használt build-eszközök. A telepített Firefoxnak nem részei. A hiba kihasználásához ráadásul ezzel az eszközzel kellene megnyitni egy rosszindulatú archívumot, ami a munkaállomás üzemszerű használatában nem fordul elő.
+
+12. Azonosító: CVE-2026-48112
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanazokat a build-eszközöket érinti, mint a 11. találat, ezek a telepített böngészőben nincsenek jelen. A 4 bájtos heap-túlolvasás amúgy is csak egy rosszindulatú ar-archívum feldolgozásakor jönne elő.
+
+13. Azonosító: CVE-2026-110306
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fast-uri a /third_party/node/pnpm-lock.yaml fájlban szerepel, tehát a fejlesztéshez és fordításhoz használt Node.js-eszközlánc része. A böngészőbe nem kerül, a Firefox az URL-eket saját értelmezővel dolgozza fel.
+
+14. Azonosító: CVE-2024-12224
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a beágyazott glean-core és glean crate-ek saját lockfájljaiból származik, amelyek nem határozzák meg a buildben használt idna-verziót. A böngésző hosztnév- és punycode-kezelése ráadásul nem ezen a crate-en múlik, és a Firefox csak a belső SCADA-felületet nyitja meg, így hamisított nemzetközi domainnév nem jut el hozzá.
+
+15. Azonosító: CVE-2024-12224
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A beágyazott textwrap crate saját lockfájljából származó találat, a buildet nem befolyásolja. Az indoklás egyébként azonos a 14. találatéval.
+
+16. Azonosító: CVE-2020-35905
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A debug_tree crate lockfájljából származik, ami hibakereső, fejlesztési célú függőség. A futures-util ezen verziója nem kerül a működő böngészőbe, a hiba pedig amúgy is helyi támadási vektorú.
+
+17. Azonosító: CVE-2026-110180
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fejlesztési Node.js-eszközlánc, mint a 13. találatnál, a telepített böngészőnek nem része. A hosztnév-átírásos hiba így a munkaállomás forgalmát nem befolyásolhatja.
+
+18. Azonosító: CVE-2026-44983
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: Ez az egyetlen találat a gyökér /Cargo.lock fájlból, a smallbitvec pedig a Firefox CSS-motorjának (Stylo) futásidejű függősége, tehát valószínűleg ténylegesen benne van a böngészőben. A leírásból nem dönthető el, hogy támadó által befolyásolt webes tartalom elérheti-e a hibás kapacitásszámítást, és a javított verzió adatai is ellentmondanak egymásnak (a leírás 2.6.1-et mond, a mező szerint nincs javítás). A Firefox csak a belső SCADA-felületet nyitja meg, de az titkosítatlan HTTP-n jön, így az IT-hálózatban lévő támadó elvben tartalmat injektálhat. A Mozilla-féle javítás meglétét és a reális kihasználhatóságot ezért ellenőrizni kell, a frissítést pedig a következő tervezett leállásra érdemes ütemezni.
+
+19. Azonosító: CVE-2026-110725
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fejlesztési Node.js-eszközlánc, mint a 13. találatnál, a böngészőben nincs jelen. A hiba ráadásul csak a nem alapértelmezett „suffix” beállítás használatakor jelentkezik.
+
+20. Azonosító: CVE-2026-110095
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fejlesztési Node.js-eszközlánc, mint a 13. találatnál, a telepített böngészőnek nem része. Az útvonal-normalizálási hiba ezért a munkaállomás működését nem érinti.

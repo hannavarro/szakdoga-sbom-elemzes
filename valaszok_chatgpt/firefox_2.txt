@@ -1,0 +1,99 @@
+1\. Azonosító: CVE-2020-26235\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a time csomag 0.2.7-től 0.2.23 előtti verzióit érinti, míg a talált verzió 0.1.45. Ezért a megadott verzió nem tartozik az érintett tartományba.
+
+2\. Azonosító: CVE-2024-11612\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A 7-Zip binárisai a Firefox forrásfájljai között, a 7zstub könyvtárban találhatók, nem a böngésző webes működéséhez kapcsolódnak. A leírt SCADA-használat során nincs ismert támadási útvonal a sérülékeny tömörítési funkcióhoz.
+
+3\. Azonosító: CVE-2021-45707\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A nix csomag a profilozási és hibajelentési célú függőségi fájlokban szerepel, amelyek nem a Firefox normál operátori működéséhez kapcsolódnak. A sérülékenység kihasználásához ráadásul speciális Unix-csoporttagsági feltétel szükséges.
+
+4\. Azonosító: CVE-2021-45707\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A nix 0.20.0 verzió a profilozási komponens függőségi fájljában található. Ez a fejlesztési és diagnosztikai környezethez kapcsolódik, nem a SCADA webes felületét megjelenítő böngésző normál működéséhez.
+
+5\. Azonosító: CVE-2021-45710\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A tokio csomag a debug_tree könyvtár függőségeként szerepel, amely hibakeresési célú komponens. A megadott rendszerben nincs arra utaló információ, hogy ez a függőség a Firefox működő böngészőfolyamatában érintett lenne.
+
+6\. Azonosító: CVE-2022-23639\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A crossbeam-utils a nyelvi beállítások kezeléséhez kapcsolódó fluent-langneg komponens függőségeként szerepel, ezért a futásidejű érintettség nem zárható ki. A sérülékenység csak meghatározott 32 bites architektúrákon és atomi műveletek használatakor jelentkezik, amelyekről nincs elegendő információ.
+
+7\. Azonosító: CVE-2022-23639\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A mime_guess komponens kapcsolódhat a böngésző fájltípus-kezelési funkcióihoz, de a sérülékeny kód futásidejű használata nem ismert. Ellenőrizni kell a rendszer architektúráját és az érintett atomi műveletek használatát, miközben a kizárólag belső SCADA-böngészés csökkenti a kitettséget.
+
+8\. Azonosító: CVE-2022-45688\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A json.jar egy Androidhoz kapcsolódó tesztadatkönyvtárban (fixtures) található, nem az operátori Firefox normál futásidejű komponenseként. A sérülékenység leírása ráadásul a hutool-json könyvtárra vonatkozik, így a csomagazonosítás sem támasztja alá a tényleges érintettséget.
+
+9\. Azonosító: CVE-2026-48095\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny 7-Zip állományok a Firefox 7zstub forráskönyvtárában találhatók, nem a böngésző normál webes működésének részei. A leírt operátori használat során nincs ismert lehetőség arra, hogy a sérülékeny NTFS-feldolgozó rosszindulatú lemezképet dolgozzon fel.
+
+10\. Azonosító: CVE-2023-52169\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a 7zstub könyvtárban tárolt 7-Zip segédprogramokat érinti. A Firefox kizárólag a belső SCADA webes felület megjelenítésére szolgál, és nincs ismert olyan funkciója ebben a környezetben, amely nem megbízható NTFS-lemezképeket dolgozna fel ezekkel a programokkal.
+
+11\. Azonosító: CVE-2024-27308\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A mio csomag a profilozási komponens függőségi fájljában szerepel, nem a normál webes működéshez kapcsolódó felületként. A sérülékenység kizárólag Windows alatt, névvel rendelkező csővezetékek (named pipes) meghatározott használatakor jelentkezik, amire a rendszerleírás nem utal.
+
+12\. Azonosító: CVE-2026-44307\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A Mako csomag a gfx/wr/ci-scripts könyvtár requirements.txt fájljában szerepel, tehát fejlesztési és CI-folyamatokhoz kapcsolódik. Ezek a csomagok a megadott OT-szabályok alapján nem részei a működő rendszernek.
+
+13\. Azonosító: CVE-2026-14266\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a 7-Zip XZ-tömörített adatok feldolgozását érinti, a talált állományok pedig a 7zstub forráskönyvtárban vannak. Az operátori munkaállomás kizárólag a belső SCADA-felület böngészésére szolgál, ezért nincs ismert támadási útvonal a sérülékeny feldolgozóhoz.
+
+14\. Azonosító: CVE-2025-53816\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a Firefox forrásállományai között található 7-Zip segédprogramokhoz kapcsolódik. A sérülékeny RAR5-feldolgozás nem része a leírt operátori SCADA-használatnak, ezért nem azonosítható valós futásidejű kitettség.
+
+15\. Azonosító: CVE-2024-47081\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A requests csomag az automation/symbols-generation könyvtárban található, amely fejlesztési és szimbólumgenerálási feladatokhoz kapcsolódik. Nem része az operátori Firefox normál működésének, így a hitelesítő adatok kiszivárgását okozó hiba ebben a rendszerben nem releváns.
+
+16\. Azonosító: CVE-2025-53817\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a 7-Zip Compound dokumentumfeldolgozóját érinti, a talált binárisok pedig a 7zstub könyvtárhoz tartoznak. A leírt SCADA-környezetben nincs ismert olyan működési folyamat, amely ezt a sérülékeny feldolgozást igényelné.
+
+17\. Azonosító: CVE-2026-31812\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A quinn-proto csomag a breakpad-symbols és minidump-unwind diagnosztikai komponensek függőségeként szerepel. Ez nem igazolja, hogy a sérülékeny QUIC-csomagfeldolgozó a Firefox normál hálózati kommunikációjában használatban lenne, a megadott SCADA-kapcsolat pedig HTTP-alapú.
+
+18\. Azonosító: CVE-2020-35906\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A futures-task csomag a debug_tree hibakeresési komponens függőségi fájljában található. A leírt operátori működésben nincs ismert szerepe, ezért a fejlesztési és hibakeresési csomagokra vonatkozó OT-szabály alapján nem jelent releváns kockázatot.
+
+19\. Azonosító: CVE-2026-115909\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A zip 2.4.2 csomag a Firefox gyökérkönyvtárában található Cargo.lock fájlban is szerepel, ezért a futásidejű érintettség nem zárható ki. Ellenőrizni kell, hogy a böngésző használja-e a sérülékeny ZipArchive::extract funkciót nem megbízható ZIP-állományokon, mivel a hiba a rendelkezésre állást veszélyeztetheti.
+
+20\. Azonosító: CVE-2026-115909\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A zip 7.2.0 csomag a minidump-writer hibadiagnosztikai komponens függőségeként szerepel, amelynek pontos futásidejű használata nem ismert. A sérülékenység csak a ZipArchive::extract funkció használatakor váltható ki, ezért ellenőrizni kell, hogy ez a kód elérhető-e nem megbízható ZIP-adatokkal a működő rendszerben.

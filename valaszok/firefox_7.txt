@@ -1,0 +1,99 @@
+1. Azonosító: GHSA-2mjx-qc3c-rqvc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat csak beágyazott (vendored) Rust crate-ek saját Cargo.lock fájljaiban szerepel (/third_party/rust/…). Firefox fordításakor a Cargo ezeket nem használja, csak a gyökérben lévő /Cargo.lock fájlt, és abban a rustls nem jelent meg. A Firefox ráadásul nem rustls-t, hanem NSS-t használ a TLS-hez, így ez a hibás kód nincs benne a futó böngészőben.
+
+2. Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a helyzet, mint az 1. találatnál: a csomag csak beágyazott crate-ek fejlesztői lockfájljaiban van, a kiadott Firefox nem tartalmazza. A hiba egyébként helyi, magas jogosultságot igényel, és csak akkor jön elő, ha valaki debug kimenetbe írja a munkamenetet. A bizalmasság az OT-szabályok szerint amúgy is másodlagos.
+
+3. Azonosító: GHSA-2mjx-qc3c-rqvc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rustls 0.23.42 csak a h2 és a minidump-writer crate saját Cargo.lock fájljában szerepel, a Firefox fordításában ezeket nem használják. A Firefox TLS-kezelése NSS-alapú, a rustls nem kerül be a futó binárisba.
+
+4. Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 3. találathoz hasonlóan ez is csak beágyazott crate-ek fejlesztői lockfájljában van, a működő rendszernek nem része. A hiba csak helyben és magas jogosultsággal használható ki.
+
+5. Azonosító: GHSA-pwjx-qhcg-rvj4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rustls-webpki csak a syn crate saját Cargo.lock fájljában szerepel. A syn fordításidejű proc-macro függőség, ez a lockfájl pedig a syn saját fejlesztését szolgálja. A Firefox a tanúsítványokat és a CRL-eket NSS-sel ellenőrzi, nem webpki-vel.
+
+6. Azonosító: GHSA-pwjx-qhcg-rvj4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A csomag csak az icu_calendar crate saját fejlesztői lockfájljában van, a gyökér /Cargo.lock fájlban nem. Ezért nem kerül be a kiadott böngészőbe, és a Firefox tanúsítványellenőrzését (NSS) nem érinti.
+
+7. Azonosító: GHSA-pwjx-qhcg-rvj4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A csomag csak a minidump-unwind és a breakpad-symbols crate saját lockfájljában szerepel, ezeket a Firefox fordítása nem használja. A futó Firefox ezt a webpki kódot nem tartalmazza.
+
+8. Azonosító: GHSA-7gcf-g7xr-8hxj
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Ez az egyetlen találat a gyökér /Cargo.lock fájlban, tehát a serde_with valódi függősége a Firefox-munkaterületnek. A leírásból és a vizsgálatból viszont nem derül ki, hogy a futó böngészőbe kerül-e (és használja-e a KeyValueMap-et), vagy csak egy fordítási/teszt eszköz része. Ha bekerül, a hiba legfeljebb pánikot, vagyis folyamatösszeomlást (DoS) okozhat az operátori felületen, ezért ellenőrizni kell, és szükség esetén a következő tervezett leállásnál frissíteni.
+
+9. Azonosító: GHSA-7gcf-g7xr-8hxj
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 3.16.1-es verzió csak a qlog crate saját Cargo.lock fájljában van, a Firefox ezt a lockfájlt figyelmen kívül hagyja. A ténylegesen fordított serde_with verziót a gyökér lockfájl határozza meg, ezt a 8. találat vizsgálja.
+
+10. Azonosító: GHSA-2qv5-7mw5-j3cg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A spin 0.9.3 csak az async-task crate saját fejlesztői lockfájljában szerepel, a gyökér /Cargo.lock fájlban nem. A futó Firefoxban nincs benne.
+
+11. Azonosító: GHSA-3pv8-6f4r-ffg2
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A tar csak a proc-macro2 és a syn crate saját lockfájljában van. Ezek fordításidejű proc-macro csomagok, a tar pedig náluk fejlesztői/teszt függőség. A működő böngészőnek nem része, és a böngésző nem dolgoz fel vele tar archívumot.
+
+12. Azonosító: GHSA-rjhf-4mh8-9xjq
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A zerocopy 0.6.1 csak a uuid crate saját fejlesztői lockfájljában szerepel, a Firefox fordítása nem használja. A gyökér lockfájlban ez a verzió nem jelent meg.
+
+13. Azonosító: GHSA-xrv3-jmcp-374j
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A zerovec 0.9.4 csak a zerofrom-derive crate (fordításidejű derive makró) saját lockfájljában van. A Firefox által ténylegesen használt zerovec verziót a gyökér /Cargo.lock adja, és ezt a vizsgáló nem jelezte. A hiba ráadásul csak helyben használható ki.
+
+14. Azonosító: GHSA-g98v-hv3f-hcfr
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az atty 0.2.11 csak az arrayref crate saját fejlesztői lockfájljában van, a kiadott böngészőnek nem része. A hiba csak Windows alatt, egyedi globális allokátorral jön elő, és nincs hálózati támadási felülete.
+
+15. Azonosító: GHSA-g98v-hv3f-hcfr
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az atty 0.2.14 sok helyen előfordul, de mindenhol csak beágyazott crate-ek saját lockfájljában, jellemzően fejlesztői vagy teszt függőségként. A gyökér /Cargo.lock fájlban nem szerepel, így a futó Firefoxban sincs benne.
+
+16. Azonosító: GHSA-c2hm-mjxv-89r4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A /gfx/wr/Cargo.lock a WebRender önálló fejlesztői munkaterületéhez tartozik (pl. a wrench teszteszközhöz), a Firefox fordítása nem ezt, hanem a gyökér lockfájlt használja. A lexical a gyökér /Cargo.lock fájlban nem jelent meg, így a működő böngészőnek nem része.
+
+17. Azonosító: GHSA-2326-pfpj-vx3h
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 16. találathoz hasonlóan a lexical-core csak a WebRender önálló fejlesztői lockfájljában szerepel. A kiadott Firefox nem tartalmazza.
+
+18. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rand 0.10.0 csak beágyazott crate-ek (askama_derive, askama_parser, deranged, zmij) saját lockfájljában van, ezek közül több fordításidejű makró. A hiba ráadásul csak egyedi logger és rand::rng() együttes használatakor jön elő, a futó böngészőt nem érinti.
+
+19. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rand 0.7.3 csak az itertools crate saját fejlesztői lockfájljában szerepel, ahol jellemzően teszt/benchmark függőség. A működő rendszernek nem része.
+
+20. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rand 0.8.4 csak a nom crate saját fejlesztői lockfájljában van, a Firefox fordítása ezt nem használja. A gyökér /Cargo.lock fájlban nem jelent meg, így a futó böngészőben nincs benne.

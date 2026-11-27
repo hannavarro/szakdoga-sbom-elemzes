@@ -1,0 +1,80 @@
+1. Azonosító: CVE-2020-26235
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Cargo.lock fájlok a fordításhoz szükséges csomagfüggőségeket írják le. A megadott OT-szabályok értelmében a fejlesztéshez és fordításhoz használt csomagok nem részei a működő rendszernek, így nem jelentenek valós kockázatot.
+2. Azonosító: CVE-2024-11612
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékeny 7-Zip komponensek a Firefox önkicsomagoló telepítőjéhez (stub) tartoznak, nem az aktívan futó böngészőhöz. Az operátor a böngészőt kizárólag a belső SCADA felület elérésére használja, így rosszindulatú archívumok letöltése és futtatása ezen a munkaállomáson nem reális.
+3. Azonosító: CVE-2021-45707
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat teszteléshez és profilozáshoz használt fejlesztői csomagok (profiling, codespan-reporting) Cargo.lock fájljaiban szerepel. Ezek az eszközök a működő operátori rendszernek nem részei, ezért nem hordoznak kockázatot.
+4. Azonosító: CVE-2021-45707
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a sérülékenység szintén egy profilozáshoz használt csomag fordítási függőségeit leíró Cargo.lock fájlban található. A működő operátori környezetben ezek a fejlesztési csomagok nincsenek jelen.
+5. Azonosító: CVE-2021-45710
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység a debug_tree (hibakeresési) modul Cargo.lock fájljában azonosított. A teszteléshez és hibakereséshez használt komponensek nem képezik a végleges, működő rendszer részét.
+6. Azonosító: CVE-2022-23639
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy nyelvi csomag (fluent-langneg) Cargo.lock fájljában, azaz a fordítási fázisban lévő függőségben található. Mivel a fordításhoz használt csomagok leírói nem a működő alkalmazás aktív részei, nem minősülnek valós fenyegetésnek.
+7. Azonosító: CVE-2022-23639
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez is egy Cargo.lock fájlban (mime_guess) lévő fejlesztési függőség. Az OT-szabályok szerint a fordításhoz használt csomagok hibái nem befolyásolják a már lefordított, futó böngésző biztonságát.
+8. Azonosító: CVE-2022-45688
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység egy Android környezethez tartozó tesztelési adatfájlban (fixture) található. A teszteléshez használt csomagok és adatok nem részei a működő operátori munkaállomásnak.
+9. Azonosító: CVE-2026-48095
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7-Zip telepítő segédfájlok (stub) nem részei a böngésző mindennapi hálózati és webes funkcióinak. Mivel a böngészőt csak megbízható belső SCADA-kapcsolatra használják, a telepítőszoftverben lévő hiba nem kihasználható a normál ügymenet során.
+10. Azonosító: CVE-2023-52169
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat ismét a Firefox telepítőcsomagolójához használt 7-Zip komponenseket érinti. Ezek a fájlok a böngésző aktív használata közben inaktívak, és az internetes böngészés tiltása miatt a kockázatuk elhanyagolható.
+11. Azonosító: CVE-2024-27308
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a profilozási folyamathoz (profiling) kapcsolódó Cargo.lock fájlban szerepel. A teljesítményteszteléshez használt csomagok nem részei az operátor által használt végleges szoftvernek.
+12. Azonosító: CVE-2026-44307
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékeny csomag a CI/CD (folyamatos integrációs) szkriptek függőségeit tartalmazó requirements.txt fájlban található. A fordítási és tesztelési infrastruktúra elemei nem települnek az operátori végpontra, így nem jelentenek kockázatot.
+13. Azonosító: CVE-2026-14266
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékeny 7-Zip telepítő segédprogramok kihasználásához felhasználói interakció és káros archívum letöltése szükséges. Mivel az operátori munkaállomásról a külső internetes böngészés nem engedélyezett, a hiba nem jelent valós veszélyt.
+14. Azonosító: CVE-2025-53816
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a ritkán használt telepítői 7-Zip komponenseket érinti, nem az aktív Firefox webmotort. Az elzárt OT-hálózat és a dedikált SCADA hozzáférés megakadályozza a sérülékenység rosszindulatú kihasználását.
+15. Azonosító: CVE-2024-47081
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhely alapján ez egy szimbólumgeneráló automatizációs szkript függősége. A fordításhoz és automatizációhoz használt Python csomagok nem részei a működő operátori rendszernek.
+16. Azonosító: CVE-2025-53817
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Szintén a böngésző önkicsomagoló telepítőjéhez tartozó 7-Zip fájlok érintettek egy DoS hibában. A működő operátori környezetben, ahol csak egy belső webes felületet nyitnak meg, ezek a fájlok inaktívak.
+17. Azonosító: CVE-2026-31812
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a hibajelentések generálásához (breakpad, minidump) használt fordítási függőségek Cargo.lock fájljaiban szerepel. Ezek az eszközök fejlesztési célokat szolgálnak, nem a SCADA webfelületének megjelenítését, így nem relevánsak.
+18. Azonosító: CVE-2020-35906
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hibát a debug_tree (hibakeresési) csomag Cargo.lock fájlja jelzi. Az OT-szabályok egyértelműsítik, hogy a fejlesztéshez és teszteléshez használt csomagok nem hordoznak valós kockázatot a működő rendszerben.
+19. Azonosító: CVE-2026-115909
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenységet a gyökérkönyvtárban és egy fordítási mappában található Cargo.lock fájlokban azonosították. Mivel ezek csupán a fordításhoz használt csomagok leírói, nem részei a futó rendszernek.
+20. Azonosító: CVE-2026-115909
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a minidump-writer hibajelentő csomag fejlesztési függőségei (Cargo.lock) között található. A teszteléshez és fordításhoz kapcsolódó fájlok a mindennapi üzemeltetés során nem jelentenek kihasználható támadási felületet.

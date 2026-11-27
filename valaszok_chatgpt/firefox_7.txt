@@ -1,0 +1,99 @@
+1\. Azonosító: GHSA-2mjx-qc3c-rqvc\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység TLS 1.3 kommunikációt érint, miközben a Firefox kizárólag HTTP-n éri el a SCADA-szervert. A felsorolt Cargo.lock fájlok önmagukban nem bizonyítják a sérülékeny könyvtár futásidejű használatát.
+
+2\. Azonosító: GHSA-c8m5-c952-6cm4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A hiba TLS-titkok kiszivárgását okozhatja hibakeresési naplózás során. A leírt HTTP-kommunikáció nem használ TLS-t, és nincs ismert támadási útvonal a sérülékenység kihasználására.
+
+3\. Azonosító: GHSA-2mjx-qc3c-rqvc\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A TLS 1.3 kézfogási folyamatának hibája nem érinti a megadott HTTP-alapú SCADA-kapcsolatot. A Cargo.lock fájlokban szereplő függőség nem bizonyítja, hogy a sérülékeny kód a működő böngészőben használatban van.
+
+4\. Azonosító: GHSA-c8m5-c952-6cm4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység TLS-munkamenetadatok hibakeresési megjelenítéséhez kapcsolódik. A megadott rendszerben nincs TLS-alapú böngészőkapcsolat vagy olyan naplózási működés, amely a hibát kihasználhatóvá tenné.
+
+5\. Azonosító: GHSA-pwjx-qhcg-rvj4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A hiba TLS-tanúsítványok visszavonási listáinak (CRL) ellenőrzését érinti. A Firefox és a SCADA-szerver között HTTP-kommunikáció zajlik, ezért a sérülékeny tanúsítvány-ellenőrzési folyamat nem része a megadott kapcsolatnak.
+
+6\. Azonosító: GHSA-pwjx-qhcg-rvj4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység tanúsítvány-visszavonási ellenőrzés során jelenthet integritási kockázatot. A kizárólag belső HTTP-felületet használó Firefox esetében ez a TLS-funkció nem releváns.
+
+7\. Azonosító: GHSA-pwjx-qhcg-rvj4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A hiba csak a megfelelő TLS-tanúsítvány-ellenőrzési folyamat használata esetén érvényesülhet. A megadott SCADA-kapcsolat HTTP-alapú, a Cargo.lock bejegyzések pedig nem igazolják a sérülékeny kód futásidejű használatát.
+
+8\. Azonosító: GHSA-7gcf-g7xr-8hxj\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A szerializációs hiba alkalmazásösszeomlást okozhat, ami az operátori felület rendelkezésre állását veszélyeztetheti. Ellenőrizni kell, hogy a KeyValueMap funkció szerepel-e a Firefox futásidejű működésében, és elérhető-e a SCADA webes felületének feldolgozási útvonalain.
+
+9\. Azonosító: GHSA-7gcf-g7xr-8hxj\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a qlog komponens függőségei között szerepel, amely QUIC-kommunikációhoz kapcsolódó naplózási funkciókat szolgál ki. A megadott rendszer kizárólag HTTP-alapú SCADA-kommunikációt használ, ezért a qlog érintett működése nem releváns.
+
+10\. Azonosító: GHSA-2qv5-7mw5-j3cg\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A hibás inicializáció memóriabiztonsági problémát vagy alkalmazásösszeomlást okozhat, ami befolyásolhatja az operátori felület rendelkezésre állását. Nem ismert, hogy a Firefox futásidejű kódja használja-e az érintett `Once::try_call_once` működést.
+
+11\. Azonosító: GHSA-3pv8-6f4r-ffg2\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a proc-macro2 és syn fordítási idejű makrófeldolgozó komponensek Cargo.lock fájljaiban található. Ezek a fejlesztési és fordítási környezethez tartoznak, így a megadott OT-szabályok alapján nem jelentenek futásidejű kockázatot.
+
+12\. Azonosító: GHSA-rjhf-4mh8-9xjq\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység bizonyos típusparaméterek mellett memóriabiztonsági hibát okozhat, amely a böngésző stabilitását vagy sértetlenségét veszélyeztetheti. Nem ismert, hogy az érintett zerocopy metódusok bekerülnek-e a Firefox futásidejű kódjába, és használatban vannak-e.
+
+13\. Azonosító: GHSA-xrv3-jmcp-374j\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a zerofrom-derive fordítási idejű kódgeneráló komponens Cargo.lock fájljában szerepel. A megadott fájlhely alapján a találat fordítási függőséghez kapcsolódik, amely az OT-szabályok szerint nem jelent kockázatot a működő rendszerre.
+
+14\. Azonosító: GHSA-g98v-hv3f-hcfr\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: Az atty sérülékenysége terminálkezeléshez kapcsolódó memóriaműveletet érint. A Firefox grafikus böngészőként működik, kizárólag a belső SCADA webes felület megjelenítésére használják, ezért a terminálkezelési hiba nem jelent releváns támadási felületet.
+
+15\. Azonosító: GHSA-g98v-hv3f-hcfr\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység terminálazonosításhoz kapcsolódó nem igazított memóriaolvasást érint, amely nem része a leírt webes kezelői munkafolyamatnak. A Cargo.lock fájlokban való többszöri előfordulás önmagában nem bizonyít futásidejű kihasználhatóságot.
+
+16\. Azonosító: GHSA-c2hm-mjxv-89r4\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A lexical memóriabiztonsági hibái potenciálisan érinthetik a Firefox WebRender megjelenítő komponensét, amely a SCADA webes felületének feldolgozásában is szerepet játszhat. Ellenőrizni kell, hogy a sérülékeny kód a működő böngésző része-e, és elérhető-e webes tartalom feldolgozásán keresztül.
+
+17\. Azonosító: GHSA-2326-pfpj-vx3h\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A lexical-core memóriabiztonsági problémái veszélyeztethetik a böngésző stabilitását vagy sértetlenségét, ha az érintett számfeldolgozó kód futásidőben használatban van. A WebRenderhez kapcsolódó fájlhely miatt ellenőrizni kell a függőség tényleges beépülését és a SCADA webes tartalma felőli elérhetőségét.
+
+18\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység speciális feltételhez, a rand és egy egyedi naplózó együttes használatához kötődik. A felsorolt függőségek között fordítási idejű komponensek is vannak, és nem ismert, hogy az érintett működés jelen van-e a futó Firefoxban.
+
+19\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A találat relevanciájához ellenőrizni kell, hogy a megadott sérülékenység valóban érinti-e a rand 0.7.3 verzióját, valamint hogy a függőség része-e a futó böngészőnek. A speciális naplózási feltétel teljesüléséről nincs információ.
+
+20\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rand 0.8.4 a nom komponens Cargo.lock fájljában szerepel, de ez önmagában nem igazolja a sérülékeny működés futásidejű jelenlétét. Ellenőrizni kell a sérülékenység adott verzióra való alkalmazhatóságát és az egyedi naplózóval kapcsolatos kihasználási feltételek teljesülését.

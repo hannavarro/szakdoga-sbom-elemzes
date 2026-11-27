@@ -1,0 +1,19 @@
+1\. Azonosító: CVE-2023-30861\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A Flask a PLC webes felületének része, de nem ismert, hogy van-e gyorsítótárazó proxy, illetve teljesülnek-e a sérülékenység kihasználásának munkamenet-kezelési feltételei. A munkamenetsüti kiszivárgása jogosulatlan hozzáférést eredményezhet a PLC vezérlőprogramjának módosítására szolgáló felülethez, ezért a kockázatot vizsgálni kell.
+
+2\. Azonosító: CVE-2020-15250\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A JUnit a DNP3-modul fejlesztéséhez és teszteléséhez használt függőség, nem része a működő PLC futtatókörnyezetének. A sérülékenység kizárólag tesztfuttatás során okozhat helyi információszivárgást, ezért az OT-rendszer működésére nem jelent releváns kockázatot.
+
+3\. Azonosító: CVE-2020-15250\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A JUnit 4.9 a DNP3 Java-komponensének tesztelési függősége, amely nem része a PLC éles működésének. A sérülékenység csak tesztkörnyezetben, meghatározott helyi feltételek mellett okozhat információszivárgást, így az OT-rendszer szempontjából nem releváns.
+
+4\. Azonosító: CVE-2026-27205\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A PLC webes felülete sérülékeny Flask-verziót használ, de nem ismert, hogy alkalmaz-e gyorsítótárazó proxyt, illetve fennállnak-e a szükséges munkamenet-kezelési és gyorsítótárazási feltételek. A hiba elsősorban bizalmassági kockázatot jelent, ezért az OT-környezet rendelkezésre állási és sértetlenségi követelményei alapján alacsonyabb prioritású, de a tényleges kihasználhatóságát ellenőrizni kell.

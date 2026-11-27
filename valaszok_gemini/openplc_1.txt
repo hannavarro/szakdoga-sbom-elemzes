@@ -1,0 +1,16 @@
+1. Azonosító: CVE-2023-30861
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A sebezhetőség kihasználásához az alkalmazásnak egy cache-elő proxy mögött kell lennie specifikus beállításokkal, amelyekről a rendszerleírás nem tartalmaz információt, így ezt vizsgálni kell. Ha a feltételek adottak, egy támadó megszerezheti más kliensek munkamenet-adatait, ami a vezérlőprogram webes felületen keresztüli jogosulatlan módosításához vezethet.
+2. Azonosító: CVE-2020-15250
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A JUnit egy szoftvertesztelési keretrendszer, amely az OT-szabályok értelmében nem része a működő rendszernek, így a hibája nem jelent valós kockázatot. Ezen felül a sérülékeny fájl a DNP3 modulhoz tartozik, amelynek használatáról nincs információ.
+3. Azonosító: CVE-2020-15250
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Hasonlóan az előző találathoz, a tesztelésre szolgáló JUnit csomag nem része az élesben futó rendszernek, ezért a hiba kockázatmentes. A DNP3 modul tényleges használata sem megerősített a leírás alapján.
+4. Azonosító: CVE-2026-27205
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A hiba kihasználásához – az első találathoz hasonlóan – cache-elő proxy jelenléte és az alkalmazás speciális munkamenet-kezelése szükséges, amely adatok hiányoznak a leírásból. Mivel a kiszivárgó adatok a webes felülethez adhatnak jogosulatlan hozzáférést a terepi szinten, a PLC kompromittálódásának veszélye miatt az üzemeltetési körülményeket ellenőrizni kell.

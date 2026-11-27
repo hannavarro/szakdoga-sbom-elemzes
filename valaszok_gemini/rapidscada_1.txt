@@ -1,0 +1,40 @@
+1. Azonosító: CVE-2024-30105
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A .NET csomagokban lévő DoS sebezhetőség szerepel a fenyegetésmodellben, a rendelkezésre állás pedig az OT-szabályok szerint kritikus fontosságú. A leírás azonban nem részletezi, hogy az InfluxDB archiváló modul ténylegesen használatban van-e. A modul aktivitását és hálózati elérhetőségét emberi vizsgálattal kell megerősíteni.
+2. Azonosító: CVE-2024-38095
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A hálózati DoS támadások kiemelten veszélyesek a SCADA-szerver rendelkezésre állására, így a fenyegetésmodell alapján magas kockázatot jelentenek. A leírás szerint viszont nem ismert, hogy az OPC UA modulok egyáltalán be vannak-e kapcsolva. A találat csak a modulok aktív, hálózati használata esetén releváns, amit a helyszínen kell ellenőrizni.
+3. Azonosító: CVE-2026-84008
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Egy hálózaton keresztül kihasználható algoritmus-komplexitási DoS sebezhetőség súlyosan sértheti a kritikus rendelkezésre állást. Nem egyértelmű azonban, hogy az érintett adatbázis-kezelő modulok (DbImport, MultiDb, DbExport) fogadnak-e bármilyen külső hálózati forgalmat. Emberi vizsgálattal kell megállapítani ezen komponensek hálózati kitettségét.
+4. Azonosító: CVE-2026-84008
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Ez ugyanaz a hálózati DoS sebezhetőség a ScadaCommon.MultiDb modulban, csupán egy újabb csomagverzióban. Bár a rendelkezésre állás elvesztése kritikus OT kockázat, a modul hálózati elérhetősége nem ismert a megadott információk alapján. Ennek tisztázásához szintén emberi ellenőrzés szükséges.
+5. Azonosító: CVE-2026-70162
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A SCADA-szerver aktívan kiszolgálja a webes felületet, így a webes kéréseken alapuló .NET DoS támadások közvetlen veszélyt jelentenek a rendszer elérhetőségére. Azt viszont emberi vizsgálattal kell ellenőrizni, hogy ezek a specifikus adatbázis-modulok részt vesznek-e a webről érkező kérések feldolgozásában. Amennyiben igen, a sérülékenység javítása kiemelten fontos.
+6. Azonosító: CVE-2026-70162
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Ugyancsak a webes kérések hibás kezeléséből adódó DoS sebezhetőség, ami a használatban lévő SCADA webes felület miatt jelentős kockázat. Emberi vizsgálattal kell feltárni, hogy a ScadaCommon.MultiDb hívódik-e a webes kiszolgálási láncban. A hálózaton elérhető webes felületek hibái az OT-szabályok szerint magas prioritásúak.
+7. Azonosító: CVE-2024-42512
+Érintett-e: emberi vizsgálat kell
+Prioritás: kritikus
+Indoklás: Az OPC UA hitelesítés megkerülése egybeesik a fenyegetésmodellben azonosított legveszélyesebb (Loss of Control) támadási vektorral. A leírás alapján nem tudjuk biztosan, hogy az OPC UA modul, illetve a sérülékeny Basic128Rsa15 házirend használatban van-e a szerveren. Ezt azonnal, emberi vizsgálattal kell tisztázni, mert aktív modul esetén azonnali beavatkozást igényel.
+8. Azonosító: CVE-2024-45526
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A hiba érvénytelen hitelesítő adatokkal a szerver teljesítményének lassulását (részleges DoS) okozhatja, ami mérsékelten sérti a rendelkezésre állást. A kockázat csak akkor valós, ha az OPC UA modul ténylegesen engedélyezve van a SCADA-szerveren. Mivel erről nincs információ, a relevanciát manuálisan kell vizsgálni.
+9. Azonosító: CVE-2024-45302
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A sérülékenység kihasználásához helyi hozzáférés (AV:L) és felhasználói interakció (UI:R) szükséges egy REST kliensben (ModArcInfluxDb), ami a böngészést nem végző, elszigetelt szerverkörnyezetben valószínűtlen. Nem tudjuk ráadásul, hogy az InfluxDB modul egyáltalán aktív-e a rendszerben. A kockázat nagyon alacsony, de a modul használatát és a küldött kéréseket emberi vizsgálattal érdemes tisztázni.
+10. Azonosító: GHSA-qm9f-c3v9-wphv
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A szkennelt rendszerben lévő telepített verzió (1.5.374.54) gyakorlatilag megegyezik a javítottként megjelölt (1.05.374.54) verzióval, ami az automatikus szkenner téves riasztására (false positive) utal. Ezen felül az OPC UA modul aktív használata sem megerősített a jelenlegi rendszerleírás alapján.

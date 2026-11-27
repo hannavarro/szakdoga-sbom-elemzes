@@ -1,0 +1,99 @@
+1\. Azonosító: GHSA-82j2-j2ch-gfr8\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység hibás CRL-adatok TLS-alapú feldolgozásakor okozhat szolgáltatásmegtagadást, de a Firefox a SCADA-szervert HTTP-n éri el. A Cargo.lock fájlban szereplő függőség nem bizonyítja, hogy a sérülékeny kód a működő böngészőben használatban van.
+
+2\. Azonosító: GHSA-82j2-j2ch-gfr8\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a syn Rust-csomag Cargo.lock fájljában szerepel, amely fordítási célú függőségekhez kapcsolódik. A sérülékenység TLS-tanúsítvány-visszavonási adatok feldolgozását érinti, miközben a SCADA-kapcsolat HTTP-alapú.
+
+3\. Azonosító: GHSA-82j2-j2ch-gfr8\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység kihasználásához hibás CRL-adatok feldolgozása szükséges, ami nem része a leírt HTTP-alapú SCADA-kommunikációnak. Az icu_calendar Cargo.lock fájljában található bejegyzés önmagában nem jelent futásidejű érintettséget.
+
+4\. Azonosító: GHSA-82j2-j2ch-gfr8\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat hibakereséshez és összeomlások elemzéséhez kapcsolódó Rust-csomagok Cargo.lock fájljaiban szerepel. A sérülékeny CRL-feldolgozás nem része a megadott HTTP-alapú operátori kommunikációnak.
+
+5\. Azonosító: GHSA-9hpw-r23r-xgm5\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: Az adatverseny a böngésző stabilitását vagy memóriabiztonságát érintheti, ha a sérülékeny Iter vagy IterMut műveletet futás közben használják. A Cargo.lock bejegyzésből nem állapítható meg, hogy a csomag bekerül-e a működő Firefoxba, illetve az érintett műveletek végrehajtódnak-e.
+
+6\. Azonosító: GHSA-9hpw-r23r-xgm5\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A thread_local adatversenye potenciálisan futásidejű hibát okozhat, de kizárólag bizonyos iterátorműveletek használatakor. Nem ismert, hogy a jexl-parser és jexl-eval függőségei a működő böngésző részét képezik-e, ezért az érintettséget ellenőrizni kell.
+
+7\. Azonosító: GHSA-f85w-wvc7-crwc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A use-after-free memóriakorrupciót okozhat, ami a böngésző sértetlenségét és rendelkezésre állását veszélyeztetheti. Nem ismert, hogy a sérülékeny bumpalo-verzió és a Vec::into_iter() művelet ténylegesen használatban van-e a Firefox futásidejű működése során.
+
+8\. Azonosító: GHSA-f85w-wvc7-crwc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A bumpalo use-after-free hibája memóriabiztonsági kockázatot jelenthet, ha az érintett műveletet a böngésző futás közben meghívja. A bumpalo és profiling Cargo.lock fájljai alapján nem igazolható a sérülékeny verzió futásidejű használata.
+
+9\. Azonosító: GHSA-f85w-wvc7-crwc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A use-after-free hiba potenciálisan memóriahibát vagy összeomlást okozhat, ami az operátori felület rendelkezésre állását érintheti. A fluent-langneg Cargo.lock fájljából nem derül ki, hogy a sérülékeny bumpalo-kód bekerül-e a futó böngészőbe és használatban van-e.
+
+10\. Azonosító: GHSA-f85w-wvc7-crwc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység memóriakorrupcióhoz vezethet, ha a bumpalo érintett Vec::into_iter() műveletét végrehajtják. Nem ismert, hogy a mime_guess függőségeként jelzett verzió része-e a működő Firefoxnak, ezért további ellenőrzés szükséges.
+
+11\. Azonosító: GHSA-f85w-wvc7-crwc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A gfx/wr könyvtár a Firefox grafikus megjelenítéséhez kapcsolódik, ezért egy futás közben kihasználható use-after-free hiba a böngésző sértetlenségét és rendelkezésre állását veszélyeztetheti. Ellenőrizni kell, hogy a WebRender ténylegesen a jelzett bumpalo-verziót és annak sérülékeny műveletét használja-e.
+
+12\. Azonosító: GHSA-8gj8-hv75-gp94\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A SegQueue hibája memóriabiztonsági problémát okozhat, amely a böngésző stabilitását veszélyeztetheti. A grafikus alrendszerhez kapcsolódó Cargo.lock bejegyzés miatt ellenőrizni kell, hogy a sérülékeny crossbeam-verzió és az érintett adatszerkezet használatban van-e.
+
+13\. Azonosító: GHSA-rwf4-gx62-rqfw\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: Az MsQueue hibás memóriaműveleti sorrendje párhuzamos végrehajtás esetén hibás működést vagy memóriabiztonsági problémát okozhat. Nem ismert, hogy a Firefox grafikus alrendszere használja-e az érintett MsQueue-műveleteket a jelzett csomagverzióval.
+
+14\. Azonosító: GHSA-6888-wf7j-34jq\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A SegQueue sérülékenysége memóriabiztonsági problémát okozhat, de a találat csak a fluent-langneg Cargo.lock fájljában szerepel. Nem bizonyított, hogy az érintett crossbeam-queue verzió és művelet a működő böngészőben használatban van.
+
+15\. Azonosító: GHSA-wfg4-322g-9vqv\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: Az inicializálatlan memória olvasása hibás működéshez vagy információszivárgáshoz vezethet, de a leírás nem igazolja a sérülékeny kód futásidejű használatát. A Firefox kizárólag a belső SCADA-felületet éri el, ezért a külső támadási kitettsége korlátozott.
+
+16\. Azonosító: GHSA-9qxh-258v-666c\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: Az owning_ref memóriabiztonsági hibái a böngésző stabilitását és sértetlenségét veszélyeztethetik, ha a sérülékeny kód végrehajtódik. A memmap2 Cargo.lock bejegyzése nem bizonyítja a futásidejű érintettséget, és a megadott adatok szerint nincs javított verzió.
+
+17\. Azonosító: GHSA-vfvv-c25p-m7mm\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység tetszőleges kódfuttatást is lehetővé tehet, ami az operátori munkaállomás kompromittálásán keresztül a SCADA-hozzáférést is veszélyeztetheti. Nem ismert azonban, hogy az rkyv sérülékeny verziója és az érintett clear műveletek futás közben használatban vannak-e.
+
+18\. Azonosító: GHSA-c8m5-c952-6cm4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység TLS-titkok kiszivárgását okozhatja speciális Debug-formázás során, de a leírt SCADA-kapcsolat HTTP-t használ. A minreq Cargo.lock bejegyzése nem igazolja, hogy a sérülékeny rustls-kód a böngésző futásidejű működésében érintett.
+
+19\. Azonosító: GHSA-2mjx-qc3c-rqvc\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A hiba a TLS 1.3 kézfogási üzeneteinek feldolgozását érinti, míg az operátori Firefox a SCADA-szerverrel HTTP-n kommunikál. A syn Cargo.lock fájljában található függőség nem jelent igazolt futásidejű TLS-kitettséget.
+
+20\. Azonosító: GHSA-c8m5-c952-6cm4\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A TLS-munkamenettitkok kiszivárgásához az érintett rustls-kód és a speciális Debug-formázás használata szükséges, ami nem része a megadott HTTP-alapú SCADA-kommunikációnak. A syn fordítási célú csomagjának Cargo.lock bejegyzése önmagában nem jelent futásidejű kockázatot.

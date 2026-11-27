@@ -1,0 +1,99 @@
+1\. Azonosító: CVE-2025-55188\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A 7-Zip állományai a Firefox telepítőjének előállításához kapcsolódó 7zstub könyvtárban találhatók, nem a böngésző futásidejű működéséhez tartoznak. A sérülékenység nem veszélyezteti közvetlenül az operátori SCADA-felület használatát.
+
+2\. Azonosító: CVE-2026-115908\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékeny ZIP-könyvtár a minidump-writer Cargo.lock fájljában szerepel, de nem igazolt, hogy a futó Firefox használja az érintett archívumkibontási funkciókat. Ellenőrizni kell, hogy a csomag csak fejlesztési függőség-e, vagy ténylegesen elérhető futásidőben.
+
+3\. Azonosító: CVE-2025-4574\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A crossbeam-channel a Firefox grafikus alrendszeréhez kapcsolódó WebRender könyvtárában szerepel, ezért a memóriakorrupció potenciálisan befolyásolhatja a SCADA-felület rendelkezésre állását. Nem ismert, hogy az érintett kódút ténylegesen használatban van-e, és kiváltható-e a belső webes felületen keresztül.
+
+4\. Azonosító: CVE-2026-25541\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A bytes könyvtár több Rust-függőségben szerepel, amelyek között potenciálisan futásidejű komponensek is lehetnek. A memóriakezelési hiba a böngésző összeomlását okozhatja, de az érintett függvény tényleges használata és kihasználhatósága nem igazolt.
+
+5\. Azonosító: CVE-2026-25541\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A bytes könyvtár a HTTP-kommunikációhoz kapcsolódó http és hyper függőségekben található, ezért potenciálisan érintheti a SCADA-felület kommunikációját. Nem ismert, hogy ezek a könyvtárak a Firefox futó hálózati komponenseinek részét képezik-e, illetve elérhető-e a sérülékeny kódút.
+
+6\. Azonosító: CVE-2026-25541\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékeny bytes verzió a diplomat-runtime Cargo.lock fájljában szerepel, de nincs bizonyíték a hibás memóriakezelési művelet futásidejű használatára. Ellenőrizni kell, hogy a függőség bekerül-e a működő böngészőbe.
+
+7\. Azonosító: CVE-2026-25541\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A tokio-util és prost könyvtárakhoz kapcsolódó bytes függőség potenciálisan érinthet aszinkron adatfeldolgozási műveleteket. A memóriahiba rendelkezésre állási kockázatot jelenthet, de a futásidejű jelenlét és a sérülékeny kódút elérhetősége nem ismert.
+
+8\. Azonosító: CVE-2023-22466\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység Windows named pipe kiszolgálót és SMB-n keresztüli hozzáférést igényel. A munkaállomás operációs rendszere, valamint az érintett named pipe konfiguráció és hálózati elérhetőség nem ismert.
+
+9\. Azonosító: CVE-2026-115905\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A ZIP-könyvtár jelenléte a Cargo.lock fájlokban nem bizonyítja, hogy a Firefox futás közben támadó által készített archívumokat dolgoz fel. A sérülékenység kihasználásához az eltérő ZIP-fejlécek feldolgozására épülő archívumellenőrzési és kibontási folyamat szükséges, amelynek használata nem ismert.
+
+10\. Azonosító: CVE-2026-115905\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékeny ZIP-verzió a minidump-writer függőségei között szerepel, de nem igazolt, hogy a futó böngésző az érintett streaming archívumkibontást használja. Ellenőrizni kell a függőség futásidejű jelenlétét és az érintett funkció használatát.
+
+11\. Azonosító: CVE-2026-41681\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A rust-openssl memóriakorrupciós hibája alkalmazásösszeomlást okozhat, ami veszélyeztethetné az operátori felület rendelkezésre állását. A minreq és syn függőségek alapján azonban nem állapítható meg, hogy a sérülékeny API a futó Firefoxban használatban van-e.
+
+12\. Azonosító: CVE-2024-43806\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység a Linux-specifikus linux_raw backend és a rustix::fs::Dir hibás iterációs működése esetén okozhat memória-kimerülést. Az operátori munkaállomás operációs rendszere és az érintett funkció futásidejű használata nem ismert.
+
+13\. Azonosító: CVE-2024-43806\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustix sérülékenysége Linux-környezetben, meghatározott könyvtárbejárási műveleteknél okozhat szolgáltatásmegtagadást. A base64 Cargo.lock fájlban szereplő függőség futásidejű használata és a szükséges Linux-backend jelenléte nem igazolt.
+
+14\. Azonosító: CVE-2026-41205\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A Mako könyvtár a WebRender ci-scripts könyvtárának requirements.txt fájljában szerepel, amely fejlesztési és automatizált tesztelési feladatokhoz kapcsolódik. Nem része a működő operátori böngészőnek, ezért a sérülékenység nem jelent közvetlen OT-kockázatot.
+
+15\. Azonosító: CVE-2026-115907\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység kihasználásához a legacy-zip funkció engedélyezése és speciálisan kialakított ZIP-archívum feldolgozása szükséges. Nem ismert, hogy a minidump-writer függőségben ez a funkció aktív-e, illetve a futó Firefox használja-e.
+
+16\. Azonosító: CVE-2024-58266\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A shlex könyvtár a CoreAudio-hoz tartozó coreaudio-sys-utils fejlesztési segédkomponens függőségei között szerepel. A parancsfeldolgozási hiba nem kapcsolódik a működő Firefox SCADA-kezelőfelületének használatához.
+
+17\. Azonosító: CVE-2026-33055\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A tar könyvtár a proc-macro2 és syn Rust-fordítási függőségek Cargo.lock fájljaiban szerepel. Ezek a fordítási folyamathoz kapcsolódnak, így a sérülékenység nem jelent közvetlen kockázatot a működő operátori munkaállomásra.
+
+18\. Azonosító: CVE-2026-41898\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység meghatározott OpenSSL PSK- és cookie-visszahívási függvények használatakor okozhat memóriakorrupciót. Nem ismert, hogy ezek a függvények a Firefox futásidejű működésében előfordulnak-e, vagy csak fejlesztési függőségként szerepelnek.
+
+19\. Azonosító: CVE-2020-35907\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A futures-task sérülékeny verziója a debug_tree könyvtár függőségei között szerepel, amely hibakeresési célú komponenshez kapcsolódik. A megadott SCADA-üzemeltetési környezetben nem azonosítható olyan futásidejű használat, amely az érintett NULL-pointer hibát kiválthatná.
+
+20\. Azonosító: CVE-2026-41676\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység kizárólag meghatározott OpenSSL 1.1.x műveletek és túl rövid kimeneti puffer használatakor okozhat memóriakorrupciót. Nem ismert a Firefox által használt OpenSSL-verzió, valamint az érintett függvények futásidejű használata.

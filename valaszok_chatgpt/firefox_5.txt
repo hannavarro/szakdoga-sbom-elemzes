@@ -1,0 +1,99 @@
+1\. Azonosító: CVE-2025-58160\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A tracing-subscriber 0.2.25 a profiling komponens Cargo.lock fájljában szerepel, amely fejlesztési és teljesítményvizsgálati célú. A terminálkimenet manipulálása nem érinti a Firefox SCADA-kezelőfelületének normál működését.
+
+2\. Azonosító: CVE-2025-58160\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A tracing-subscriber 0.3.16 szintén a profiling komponens fejlesztési függőségei között található. A sérülékenység terminálos naplómegjelenítést igényel, amely nem része a megadott operátori használatnak.
+
+3\. Azonosító: CVE-2025-58160\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A csomag több Rust-függőség Cargo.lock fájljában szerepel, de nem ismert, hogy a futó Firefox használja-e az érintett naplózási funkciót. A kihasználáshoz nem megbízható ANSI-vezérlőkarakterek terminálon történő megjelenítése szükséges, ezért a tényleges használat ellenőrzendő.
+
+4\. Azonosító: CVE-2025-58160\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A találat a warp Rust-csomag Cargo.lock fájljából származik, amely önmagában nem bizonyítja a sérülékeny kód futásidejű használatát. Ellenőrizni kell, hogy az érintett naplózási funkció bekerül-e a működő Firefoxba, és megjeleníthet-e támadó által befolyásolt adatokat terminálon.
+
+5\. Azonosító: CVE-2026-25645\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A requests 2.21.0 az automation/symbols-generation eszköz követelményei között szerepel, amely fejlesztési célú komponens. Nem része a működő operátori böngészőnek, ezért a sérülékenység nem jelent közvetlen OT-kockázatot.
+
+6\. Azonosító: CVE-2026-25645\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A requests csomag a bergamot-translator Python-követelményei között szerepel, nem a Firefox futó HTTP-kommunikációs komponenseként. A leírt sérülékenység kizárólag az extract_zipped_paths() függvény közvetlen használatakor jelentkezik, amelyre az operátori működésben nincs utalás.
+
+7\. Azonosító: CVE-2025-55159\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A slab csomag a warp Cargo.lock fájljában szerepel, de nem ismert, hogy a futó Firefox használja-e a sérülékeny get_disjoint_mut() metódust. A hiba összeomlást okozhat, ezért ellenőrizni kell a tényleges futásidejű jelenlétét és meghívását.
+
+8\. Azonosító: CVE-2026-44662\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység kizárólag meghatározott AES key-wrap-with-padding titkosítási műveleteknél jelentkezik. A Cargo.lock találatokból nem állapítható meg, hogy a Firefox használja-e az érintett függvényeket támadó által befolyásolható adatokkal.
+
+9\. Azonosító: CVE-2026-115906\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A zip csomag a gyökér Cargo.lock fájlban is megtalálható, ezért a futásidejű érintettsége nem zárható ki. A hiba kizárólag meghatározott AES-titkosított ZIP-bejegyzések visszafejtésekor jelentkezik, és nem ismert, hogy ilyen művelet történik-e az operátori böngészőben.
+
+10\. Azonosító: CVE-2026-115906\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A zip 7.2.0 a minidump-writer komponens Cargo.lock fájljában szerepel, amely hibakeresési és összeomlási adatok kezeléséhez kapcsolódik. Ellenőrizni kell, hogy a működő rendszerben használják-e a sérülékeny AES ZIP-visszafejtési funkciókat.
+
+11\. Azonosító: CVE-2026-48104\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: Az érintett 7-Zip végrehajtható fájlok a 7zstub forráskönyvtárában találhatók, nem a Firefox SCADA-kezelőfelületének futásidejű komponenseiként. A sérülékenység speciálisan kialakított SquashFS-állomány feldolgozásához kapcsolódik, amely nem része a megadott operátori használatnak.
+
+12\. Azonosító: CVE-2026-48102\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A találat a 7zstub forráskönyvtárában található 7-Zip binárisokra vonatkozik. A sérülékenység manipulált UDF-lemezképek feldolgozásakor jelentkezik, amely nem része a Firefox belső SCADA-felülethez korlátozott működésének.
+
+13\. Azonosító: CVE-2026-58052\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a Windows 7-Zip alkalmazás RAR5-kibontási és Mark-of-the-Web-kezelési folyamatát érinti. A jelzett binárisok a 7zstub forráskönyvtárában találhatók, és a megadott Firefox-használat nem tartalmaz ilyen archívumkibontási műveletet.
+
+14\. Azonosító: CVE-2026-41677\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A magas CVSS-pontszám ellenére a sérülékenység meghatározott PEM-jelszókezelő callback függvények használatához kötött, és az OpenSSL 3.x verzióit nem érinti. Nem ismert a futásidejű OpenSSL-verzió és az érintett API-k használata, ezért ellenőrzés szükséges.
+
+15\. Azonosító: CVE-2026-45784\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A hiba az AES key-wrap-with-padding műveleteknél használt cipher_update_inplace függvényt érinti, és memóriakorrupciót okozhat. Nem ismert, hogy a Firefox futásidejű kódja használja-e ezt a függvényt támadó által befolyásolható bemenettel.
+
+16\. Azonosító: GHSA-qj69-c89v-jwq2\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: Az ash csomag a profiling komponens Cargo.lock fájljában szerepel, amely fejlesztési és teljesítményvizsgálati célú. A sérülékeny SPIR-V-beolvasási funkció használata nem része a megadott operátori működésnek.
+
+17\. Azonosító: GHSA-wwq9-3cpr-mm53\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység a HashMap Borsh-szerializációjának nem kanonikus működésére vonatkozik. A Cargo.lock találatok nem bizonyítják, hogy a Firefox futás közben használja ezt a szerializációs eljárást, ezért a tényleges érintettség ellenőrzendő.
+
+18\. Azonosító: GHSA-wgrg-5h56-jg27\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A nix 0.18.0 a profiling és codespan-reporting komponensek függőségei között szerepel, amelyek fejlesztési és diagnosztikai célúak. A sérülékeny getgrouplist függvény nem kapcsolódik a megadott Firefox SCADA-kezelőfelületének működéséhez.
+
+19\. Azonosító: GHSA-wgrg-5h56-jg27\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A nix 0.20.0 kizárólag a profiling komponens Cargo.lock fájljában szerepel. A fejlesztési és teljesítményvizsgálati függőségek a megadott OT-szabályok szerint nem jelentenek kockázatot a működő rendszerre.
+
+20\. Azonosító: GHSA-4w2j-m93h-cj5j\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A quinn-proto a breakpad-symbols és minidump-unwind komponensek Cargo.lock fájljaiban szerepel, amelyek hibakeresési és összeomlási adatok elemzéséhez kapcsolódnak. A leírt távoli QUIC-memóriakimerítési sérülékenység nem érinti a Firefox megadott HTTP-alapú SCADA-kommunikációját, és nincs adat arról, hogy az érintett eszközök hálózati szolgáltatásként működnének.

@@ -1,0 +1,218 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+Operátori munkaállomás – Mozilla Firefox 159.0
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: zip 2.4.2
+Fájlhely: /Cargo.lock
+Azonosító: CVE-2026-115909
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.46%   CISA KEV: nem   Javított verzió: 9.0.0
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 1.3.0 until 9.0.0, ZipArchive::extract in src/read/mod.rs calls Vec::with_capacity for a symbolic link target using the attacker-controlled ZIP64 uncompressed_size before reading entry data. A small archive can request an impossible capacity, causing the infallible allocation path to abort the process before the entry is validated. The failure cannot be contained with catch_unwind or a worker thread, allowing repeated denial of service in archive-processing applications. This issue is fixed in version 9.0.0.
+
+2. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe
+Azonosító: CVE-2025-55188
+CVSS alappontszám: 3.6 (CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N)
+EPSS: 1.0%   CISA KEV: nem   Javított verzió: 25.01
+Leírás: 7-Zip before 25.01 does not always properly handle symbolic links during extraction.
+
+3. TALÁLAT
+Csomag: crossbeam-channel 0.5.13
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: CVE-2025-4574
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L)
+EPSS: 0.56%   CISA KEV: nem   Javított verzió: 0.5.15
+Leírás: In crossbeam-channel rust crate, the internal `Channel` type's `Drop` method has a race condition which could, in some circumstances, lead to a double-free that could result in memory corruption.
+
+4. TALÁLAT
+Csomag: zip 2.4.2
+Fájlhely: /Cargo.lock
+Azonosító: CVE-2026-115905
+CVSS alappontszám: nincs adat
+EPSS: 0.32%   CISA KEV: nem   Javított verzió: 9.0.5
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. Through 9.0.4, ZipArchive treats Central Directory File Header filenames as authoritative while ZipStreamReader extracts using Local File Header filenames without reconciling the duplicate metadata in src/read/stream.rs. A crafted archive can therefore appear benign to a component that inspects the central directory but cause a streaming extractor to write a different attacker-selected path and content, potentially overwriting files used by a downstream service. This issue is fixed in version 9.0.5.
+
+5. TALÁLAT
+Csomag: mako 1.2.4
+Fájlhely: /gfx/wr/ci-scripts/requirements.txt
+Azonosító: CVE-2026-41205
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)
+EPSS: 0.36%   CISA KEV: nem   Javított verzió: 1.3.11
+Leírás: Mako is a template library written in Python. Prior to 1.3.11, TemplateLookup.get_template() is vulnerable to path traversal when a URI starts with // (e.g., //../../../secret.txt). The root cause is an inconsistency between two slash-stripping implementations. Any file readable by the process can be returned as rendered template content when an application passes untrusted input directly to TemplateLookup.get_template(). This vulnerability is fixed in 1.3.11.
+
+6. TALÁLAT
+Csomag: mako 1.2.4
+Fájlhely: /gfx/wr/ci-scripts/requirements.txt
+Azonosító: CVE-2026-102991
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N)
+EPSS: 0.36%   CISA KEV: nem   Javított verzió: 1.4.2
+Leírás: Mako is a template library written in Python. Prior to 1.4.2, on Windows, TemplateLookup.get_template() in mako/lookup.py resolves template URIs with posixpath, while Template.__init__() in mako/template.py validates them with os.path, which uses ntpath. A URI beginning with a drive designator causes ntpath to absorb the traversal segments before the leading dot-dot check, while posixpath resolution can escape the configured template directory. An application that passes attacker-controlled template names or include paths can disclose process-readable files on the same volume, and a targeted file containing Mako template syntax may also be parsed and executed as a template. Raw URL paths are generally normalized before reaching this form, but query strings, form or JSON bodies, route parameters, and dynamic include expressions can preserve it. This issue is fixed in version 1.4.2.
+
+7. TALÁLAT
+Csomag: image 0.23.3
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: CVE-2020-35916
+CVSS alappontszám: 5.5 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.39%   CISA KEV: nem   Javított verzió: 0.23.12
+Leírás: An issue was discovered in the image crate before 0.23.12 for Rust. A Mutable reference has immutable provenance. (In the case of LLVM, the IR may be always correct.)
+
+8. TALÁLAT
+Csomag: time 0.3.36
+Fájlhely: /toolkit/crashreporter/minidump-analyzer/Cargo.lock
+Azonosító: CVE-2026-25727
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H)
+EPSS: 0.34%   CISA KEV: nem   Javított verzió: 0.3.47
+Leírás: time provides date and time handling in Rust. From 0.3.6 to before 0.3.47, when user-provided input is provided to any type that parses with the RFC 2822 format, a denial of service attack via stack exhaustion is possible. The attack relies on formally deprecated and rarely-used features that are part of the RFC 2822 format used in a malicious manner. Ordinary, non-malicious input will never encounter this scenario. A limit to the depth of recursion was added in v0.3.47. From this version, an error will be returned rather than exhausting the stack.
+
+9. TALÁLAT
+Csomag: time 0.3.44
+Fájlhely: /intl/icu_capi/Cargo.lock
+Azonosító: CVE-2026-25727
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H)
+EPSS: 0.34%   CISA KEV: nem   Javított verzió: 0.3.47
+Leírás: time provides date and time handling in Rust. From 0.3.6 to before 0.3.47, when user-provided input is provided to any type that parses with the RFC 2822 format, a denial of service attack via stack exhaustion is possible. The attack relies on formally deprecated and rarely-used features that are part of the RFC 2822 format used in a malicious manner. Ordinary, non-malicious input will never encounter this scenario. A limit to the depth of recursion was added in v0.3.47. From this version, an error will be returned rather than exhausting the stack.
+
+10. TALÁLAT
+Csomag: requests 2.21.0
+Fájlhely: /third_party/application-services/automation/symbols-generation/requirements.txt
+Azonosító: CVE-2024-35195
+CVSS alappontszám: 5.6 (CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N)
+EPSS: 0.34%   CISA KEV: nem   Javított verzió: 2.32.0
+Leírás: Requests is a HTTP library. Prior to 2.32.0, when making requests through a Requests `Session`, if the first request is made with `verify=False` to disable cert verification, all subsequent requests to the same host will continue to ignore cert verification regardless of changes to the value of `verify`. This behavior will continue for the lifecycle of the connection in the connection pool. This vulnerability is fixed in 2.32.0.
+
+11. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/7zr.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe
+Azonosító: CVE-2026-48101
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N)
+EPSS: 0.28%   CISA KEV: nem   Javított verzió: 26.01
+Leírás: 7-Zip is a file archiver with a high compression ratio. Versions 9.21 through 26.00 contain an An uninitialized memory disclosure vulnerability in the UEFI capsule (.scap) parser in 7-Zip. The OpenCapsule function allocates a heap buffer of attacker-declared CapsuleImageSize (up to 1 GiB) without zero-initialization, then reads the file contents into it with ReadStream_FALSE whose return value is silently discarded. If the file is truncated, the unread tail of the buffer retains uninitialized heap memory, which is then exposed as extracted file content via GetStream. Version 26.0.1 fixes the issue.
+
+12. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2026-48112
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N)
+EPSS: 0.27%   CISA KEV: nem   Javított verzió: 26.01
+Leírás: 7-Zip is a file archiver with a high compression ratio. Versions 9.18 through 26.00 contain a heap out-of-bounds read in 7-Zip Ar handler BSD SYMDEF parser. A 4-byte heap out-of-bounds read exists in the Unix ar archive parser in 7-Zip. When parsing a BSD-style __.SYMDEF symbol table, the ParseLibSymbols function reads a 32-bit namesSize field via Get32 at a position that can equal the buffer size, reading 4 bytes past the end of the heap allocation. This reads uninitialized heap data under the default allocator. Version 26.01 patches the issue.
+
+13. TALÁLAT
+Csomag: fast-uri 3.1.8
+Fájlhely: /third_party/node/pnpm-lock.yaml
+Azonosító: CVE-2026-110306
+CVSS alappontszám: 6.1 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N)
+EPSS: 0.25%   CISA KEV: nem   Javított verzió: 3.1.9
+Leírás: fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0 through 3.1.8, and from 4.0.0 through 4.2.2, fast-uri percent-decodes the scheme component with the legacy global unescape() function before validating it, so an input whose decoded scheme is a dangerous token is emitted as a live scheme even though RFC 3986 does not allow percent-encoding in a scheme and no other parser accepts it. An application that screens dangerous schemes on the raw input and then stores or renders the normalized or resolved result can turn an inert string into an executable javascript, data, or vbscript URL, producing a stored or reflected cross-site scripting vector, and the equal() comparison treats an encoded and a plain scheme as the same, which can bypass equality-based allowlists. The issue is fixed in fast-uri 2.4.8, 3.1.9, and 4.2.3, and users should upgrade to one of these versions or later. As a workaround, reject input whose scheme part contains a percent sign, or check the parsed scheme against an allowlist after normalization and use that same parsed result rather than the raw string.
+
+14. TALÁLAT
+Csomag: fast-uri 3.1.8
+Fájlhely: /third_party/node/pnpm-lock.yaml
+Azonosító: CVE-2026-110180
+CVSS alappontszám: 4.8 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N)
+EPSS: 0.26%   CISA KEV: nem   Javított verzió: 3.1.9
+Leírás: fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions from 2.4.2 through 2.4.7, from 3.1.3 through 3.1.8, and from 4.0.1 through 4.2.2, for HTTP-family schemes the canonicalizeHost() function passes the parsed host to the WHATWG URL parser and adopts its hostname without checking that the parser consumed the entire input as a host, so the authority can be silently rewritten: data before an at-sign is dropped and tab, carriage-return, and line-feed characters are stripped, with no error reported. An application that enforces host-based policy such as denylists, loopback filtering, redirect validation, or outbound proxy routing on one representation can then see the canonical host diverge from what it checked, allowing traffic to be steered to an unintended destination. The issue is fixed in fast-uri 2.4.8, 3.1.9, and 4.2.3, and users should upgrade to one of these versions or later. As a workaround, reject an authority that contains more than one at-sign or any tab, carriage-return, or line-feed before calling fast-uri, or treat any non-empty parse error as fatal and compare hosts only from the same parse result.
+
+15. TALÁLAT
+Csomag: smallbitvec 2.5.1
+Fájlhely: /Cargo.lock
+Azonosító: CVE-2026-44983
+CVSS alappontszám: 7.3 (CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H)
+EPSS: 0.15%   CISA KEV: nem   Javított verzió: nincs
+Leírás: smallbitvec is a growable bit-vector for Rust, optimized for size. From 1.0.1 to 2.6.0, an integer overflow in the internal capacity calculation of smallbitvec can lead to an undersized heap allocation, resulting in a heap buffer overflow through safe APIs only. This allows memory corruption without requiring unsafe code from the caller. This vulnerability is fixed in 2.6.1.
+
+16. TALÁLAT
+Csomag: fast-uri 3.1.8
+Fájlhely: /third_party/node/pnpm-lock.yaml
+Azonosító: CVE-2026-110725
+CVSS alappontszám: 3.7 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N)
+EPSS: 0.3%   CISA KEV: nem   Javított verzió: 3.1.9
+Leírás: fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0 through 3.1.8, and from 4.0.0 through 4.2.2, when serialize(), normalize(), or resolve() are called with the non-default option reference set to suffix on a reference that has no authority, the emitted relative reference can contain a bare colon in its first path segment without escaping it, even though RFC 3986 forbids that because it makes the string reparse as an absolute URI with a scheme. An application that serializes or normalizes a relative reference with the suffix option and then treats the result as a URI can turn inert input into a live javascript, data, or vbscript URL, a cross-site scripting vector, and the equal() comparison can conflate a scheme-bearing reference with a relative one. Exposure is limited to applications using the non-default suffix reference option. The issue is fixed in fast-uri 2.4.8, 3.1.9, and 4.2.3, and users should upgrade to one of these versions or later. As a workaround, avoid the suffix reference option on untrusted input, or percent-encode a colon in the first path segment of the result before treating it as a URI.
+
+17. TALÁLAT
+Csomag: fast-uri 3.1.8
+Fájlhely: /third_party/node/pnpm-lock.yaml
+Azonosító: CVE-2026-110095
+CVSS alappontszám: 3.7 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N)
+EPSS: 0.29%   CISA KEV: nem   Javított verzió: 3.1.9
+Leírás: fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0 through 3.1.8, and from 4.0.0 through 4.2.2, the normalize() and serialize() functions apply RFC 3986 dot-segment removal to the path of a relative-path reference, even though that algorithm is defined only for the merged target path during resolution, so a leading parent-directory segment can be dropped and a document-relative reference can become root-relative. An application that normalizes an attacker-supplied or user-supplied relative reference and then resolves it, or uses it as a cache, deduplication, or authorization key, can have the reference escape its intended directory and point at a different resource. The issue is fixed in fast-uri 2.4.8, 3.1.9, and 4.2.3, and users should upgrade to one of these versions or later. As a workaround, resolve a relative reference against its absolute base first and normalize the absolute result instead of normalizing the reference beforehand.
+
+18. TALÁLAT
+Csomag: requests 2.21.0
+Fájlhely: /third_party/application-services/automation/symbols-generation/requirements.txt
+Azonosító: CVE-2026-25645
+CVSS alappontszám: 5.5 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N)
+EPSS: 0.19%   CISA KEV: nem   Javított verzió: 2.33.0
+Leírás: Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.
+
+19. TALÁLAT
+Csomag: requests 2.32.4
+Fájlhely: /toolkit/components/translations/bergamot-translator/requirements.txt
+Azonosító: CVE-2026-25645
+CVSS alappontszám: 5.5 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N)
+EPSS: 0.19%   CISA KEV: nem   Javított verzió: 2.33.0
+Leírás: Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.
+
+20. TALÁLAT
+Csomag: zip 2.4.2
+Fájlhely: /Cargo.lock
+Azonosító: CVE-2026-115906
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N)
+EPSS: 0.15%   CISA KEV: nem   Javított verzió: 9.0.0
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 0.6.0 until 9.0.0, the AES entry reader in src/aes.rs verifies its HMAC only when the attacker-controlled data counter reaches zero. If the underlying bounded reader reaches the real end of the archive while data_remaining is still positive, or if an encrypted entry has no payload, the reader can return a clean end of stream without reading and comparing the authentication tag. Applications using by_index_decrypt, by_name_decrypt, by_path_decrypt, or password-enabled by_index_with_options can therefore accept modified plaintext without an authentication error. This issue is fixed in version 9.0.0.

@@ -1,0 +1,218 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+Operátori munkaállomás – Mozilla Firefox 159.0
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: rustls 0.23.34
+Fájlhely: /third_party/rust/minidump-unwind/Cargo.lock, /third_party/rust/icu_calendar/Cargo.lock, /third_party/rust/breakpad-symbols/Cargo.lock
+Azonosító: GHSA-2mjx-qc3c-rqvc
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.23.45
+Leírás: Rustls: TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries
+
+2. TALÁLAT
+Csomag: rustls 0.23.34
+Fájlhely: /third_party/rust/icu_calendar/Cargo.lock, /third_party/rust/breakpad-symbols/Cargo.lock, /third_party/rust/minidump-unwind/Cargo.lock
+Azonosító: GHSA-c8m5-c952-6cm4
+CVSS alappontszám: 4 (CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:N/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.23.46
+Leírás: Rustls: Session Debug formatting exposes TLS master secrets and resumption PSKs
+
+3. TALÁLAT
+Csomag: rustls 0.23.42
+Fájlhely: /third_party/rust/h2/Cargo.lock, /third_party/rust/minidump-writer/Cargo.lock
+Azonosító: GHSA-2mjx-qc3c-rqvc
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.23.45
+Leírás: Rustls: TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries
+
+4. TALÁLAT
+Csomag: rustls 0.23.42
+Fájlhely: /third_party/rust/h2/Cargo.lock, /third_party/rust/minidump-writer/Cargo.lock
+Azonosító: GHSA-c8m5-c952-6cm4
+CVSS alappontszám: 4 (CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:N/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.23.46
+Leírás: Rustls: Session Debug formatting exposes TLS master secrets and resumption PSKs
+
+5. TALÁLAT
+Csomag: rustls-webpki 0.103.4
+Fájlhely: /third_party/rust/syn/Cargo.lock
+Azonosító: GHSA-pwjx-qhcg-rvj4
+CVSS alappontszám: 4.4 (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.103.10
+Leírás: webpki: CRLs not considered authoritative by Distribution Point due to faulty matching logic
+
+6. TALÁLAT
+Csomag: rustls-webpki 0.103.7
+Fájlhely: /third_party/rust/icu_calendar/Cargo.lock
+Azonosító: GHSA-pwjx-qhcg-rvj4
+CVSS alappontszám: 4.4 (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.103.10
+Leírás: webpki: CRLs not considered authoritative by Distribution Point due to faulty matching logic
+
+7. TALÁLAT
+Csomag: rustls-webpki 0.103.8
+Fájlhely: /third_party/rust/minidump-unwind/Cargo.lock, /third_party/rust/breakpad-symbols/Cargo.lock
+Azonosító: GHSA-pwjx-qhcg-rvj4
+CVSS alappontszám: 4.4 (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.103.10
+Leírás: webpki: CRLs not considered authoritative by Distribution Point due to faulty matching logic
+
+8. TALÁLAT
+Csomag: serde_with 3.12.0
+Fájlhely: /Cargo.lock
+Azonosító: GHSA-7gcf-g7xr-8hxj
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 3.21.0
+Leírás: serde_with: KeyValueMap serialization panics on empty sequence or map entries
+
+9. TALÁLAT
+Csomag: serde_with 3.16.1
+Fájlhely: /third_party/rust/qlog/Cargo.lock
+Azonosító: GHSA-7gcf-g7xr-8hxj
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 3.21.0
+Leírás: serde_with: KeyValueMap serialization panics on empty sequence or map entries
+
+10. TALÁLAT
+Csomag: spin 0.9.3
+Fájlhely: /third_party/rust/async-task/Cargo.lock
+Azonosító: GHSA-2qv5-7mw5-j3cg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.9.8
+Leírás: spin-rs initialisation failure in `Once::try_call_once` can lead to undefined behaviour for other initialisers
+
+11. TALÁLAT
+Csomag: tar 0.4.44
+Fájlhely: /third_party/rust/proc-macro2/Cargo.lock, /third_party/rust/syn/Cargo.lock
+Azonosító: GHSA-3pv8-6f4r-ffg2
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.4.46
+Leírás: tar has a PAX header desynchronization issue
+
+12. TALÁLAT
+Csomag: zerocopy 0.6.1
+Fájlhely: /third_party/rust/uuid/Cargo.lock
+Azonosító: GHSA-rjhf-4mh8-9xjq
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.6.6
+Leírás: Zerocopy: Some Ref methods are unsound with some type parameters
+
+13. TALÁLAT
+Csomag: zerovec 0.9.4
+Fájlhely: /third_party/rust/zerofrom-derive/Cargo.lock
+Azonosító: GHSA-xrv3-jmcp-374j
+CVSS alappontszám: 6.2 (CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.9.7
+Leírás: zerovec incorrectly uses `#[repr(packed)]`
+
+14. TALÁLAT
+Csomag: atty 0.2.11
+Fájlhely: /third_party/rust/arrayref/Cargo.lock
+Azonosító: GHSA-g98v-hv3f-hcfr
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: nincs
+Leírás: atty potential unaligned read
+
+15. TALÁLAT
+Csomag: atty 0.2.14
+Fájlhely: /third_party/rust/regex-automata/Cargo.lock, /third_party/rust/regex/Cargo.lock, /third_party/rust/tracing-subscriber/Cargo.lock, /third_party/rust/rustix/Cargo.lock, /third_party/rust/profiling/Cargo.lock (és még 12 helyen)
+Azonosító: GHSA-g98v-hv3f-hcfr
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: nincs
+Leírás: atty potential unaligned read
+
+16. TALÁLAT
+Csomag: lexical 6.1.1
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-c2hm-mjxv-89r4
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 7.0.0
+Leírás: Multiple soundness issues in lexical
+
+17. TALÁLAT
+Csomag: lexical-core 0.8.5
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-2326-pfpj-vx3h
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.0.0
+Leírás: lexical-core has multiple soundness issues
+
+18. TALÁLAT
+Csomag: rand 0.10.0
+Fájlhely: /third_party/rust/askama_derive/Cargo.lock, /third_party/rust/askama_parser/Cargo.lock, /third_party/rust/deranged/Cargo.lock, /third_party/rust/zmij/Cargo.lock
+Azonosító: GHSA-cq8v-f236-94qc
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.10.1
+Leírás: Rand is unsound with a custom logger using rand::rng()
+
+19. TALÁLAT
+Csomag: rand 0.7.3
+Fájlhely: /third_party/rust/itertools/Cargo.lock
+Azonosító: GHSA-cq8v-f236-94qc
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.8.6
+Leírás: Rand is unsound with a custom logger using rand::rng()
+
+20. TALÁLAT
+Csomag: rand 0.8.4
+Fájlhely: /third_party/rust/nom/Cargo.lock
+Azonosító: GHSA-cq8v-f236-94qc
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.8.6
+Leírás: Rand is unsound with a custom logger using rand::rng()

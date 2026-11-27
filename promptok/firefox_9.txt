@@ -1,0 +1,130 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+Operátori munkaállomás – Mozilla Firefox 159.0
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: rustls-webpki 0.103.8
+Fájlhely: /third_party/rust/minidump-unwind/Cargo.lock, /third_party/rust/breakpad-symbols/Cargo.lock
+Azonosító: GHSA-xgp8-3hg3-c2mh
+CVSS alappontszám: 2.2 (CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:L/A:N)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.103.12
+Leírás: webpki: Name constraints were accepted for certificates asserting a wildcard name
+
+2. TALÁLAT
+Csomag: tokio 0.2.13
+Fájlhely: /third_party/rust/debug_tree/Cargo.lock
+Azonosító: GHSA-4q83-7cq4-p6wg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.18.5
+Leírás: `tokio::io::ReadHalf<T>::unsplit` is Unsound
+
+3. TALÁLAT
+Csomag: tokio 0.2.13
+Fájlhely: /third_party/rust/debug_tree/Cargo.lock
+Azonosító: GHSA-rr8g-9fpq-6wmg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.38.2
+Leírás: Tokio broadcast channel calls clone in parallel, but does not require `Sync`
+
+4. TALÁLAT
+Csomag: tokio 1.21.0
+Fájlhely: /third_party/rust/http-body-util/Cargo.lock
+Azonosító: GHSA-4q83-7cq4-p6wg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.24.2
+Leírás: `tokio::io::ReadHalf<T>::unsplit` is Unsound
+
+5. TALÁLAT
+Csomag: tokio 1.21.0
+Fájlhely: /third_party/rust/http-body-util/Cargo.lock
+Azonosító: GHSA-rr8g-9fpq-6wmg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.38.2
+Leírás: Tokio broadcast channel calls clone in parallel, but does not require `Sync`
+
+6. TALÁLAT
+Csomag: tokio 1.36.0
+Fájlhely: /third_party/rust/maybe-async/Cargo.lock
+Azonosító: GHSA-rr8g-9fpq-6wmg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.38.2
+Leírás: Tokio broadcast channel calls clone in parallel, but does not require `Sync`
+
+7. TALÁLAT
+Csomag: tokio 1.37.0
+Fájlhely: /third_party/rust/oneshot/Cargo.lock
+Azonosító: GHSA-rr8g-9fpq-6wmg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.38.2
+Leírás: Tokio broadcast channel calls clone in parallel, but does not require `Sync`
+
+8. TALÁLAT
+Csomag: tokio 1.40.0
+Fájlhely: /third_party/rust/fs-err/Cargo.lock
+Azonosító: GHSA-rr8g-9fpq-6wmg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.43.1
+Leírás: Tokio broadcast channel calls clone in parallel, but does not require `Sync`
+
+9. TALÁLAT
+Csomag: zerocopy 0.6.1
+Fájlhely: /third_party/rust/uuid/Cargo.lock
+Azonosító: GHSA-3mv5-343c-w2qg
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.6.6
+Leírás: Ref methods into_ref, into_mut, into_slice, and into_slice_mut are unsound when used with cell::Ref or cell::RefMut

@@ -1,0 +1,99 @@
+1. Azonosító: CVE-2025-55188
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7-Zip binárisok az `/other-licenses/7zstub/src/bin/` alatt vannak. Ez a Windows-telepítő önkicsomagoló stubjának forrás- és build-eszköze, a telepített böngészőnek nem része. A hiba ráadásul helyi támadót és felhasználói interakciót igényel (AV:L, UI:R), így a működő rendszerben nincs valós kockázat.
+
+2. Azonosító: CVE-2026-115908
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy vendorolt crate (minidump-writer) saját `Cargo.lock` fájljából származik. A Cargo függőségként fordításkor figyelmen kívül hagyja az ilyen lockfájlokat, a Firefox buildjét csak a gyökér `/Cargo.lock` határozza meg. A zip 7.2.0 tehát nem kerül be a futó böngészőbe.
+
+3. Azonosító: CVE-2025-4574
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `/gfx/wr/Cargo.lock` a WebRender önálló fejlesztői workspace-ének lockfájlja (wrench, példaprogramok). A Firefox fordítása nem ezt használja. A gyökér `/Cargo.lock`-ot a Grype is vizsgálta (lásd a 9. találatot), és ott nem jelezte ezt a sebezhető verziót.
+
+4. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Mind a 10 fájlhely vendorolt crate-ek saját `Cargo.lock` fájlja (breakpad-symbols, hyper-util, icu_calendar stb.), ezek a Firefox buildjében nem érvényesülnek. A gyökér `/Cargo.lock` nem tartalmazza a sebezhető bytes verziót, így a futó böngésző nem érintett.
+
+5. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A http és hyper crate-ek saját `Cargo.lock` fájljai fordításkor nem érvényesülnek, a ténylegesen beépülő verziót a gyökér `/Cargo.lock` adja meg. Ott a Grype nem jelezte a hibát, így a bytes 1.11.0 nem része a futó rendszernek.
+
+6. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a diplomat-runtime vendorolt crate saját lockfájljából származik, ezt a Firefox buildje nem használja. A bytes 1.7.1 nem kerül be a futó böngészőbe.
+
+7. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A tokio-util és a prost saját `Cargo.lock` fájljai csak e crate-ek önálló fejlesztéséhez kellenek, a Firefox fordításakor nem érvényesülnek. A bytes 1.8.0 így nem része a működő rendszernek.
+
+8. Azonosító: CVE-2023-22466
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A tokio 1.21.0 csak a http-body-util vendorolt crate lockfájljában szerepel, a Firefox buildjében nem. A hiba ráadásul csak Windows named pipe szervert konfiguráló alkalmazásokat érint, ami a böngésző SCADA-kliens szerepére nem jellemző.
+
+9. Azonosító: CVE-2026-115905
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A zip 2.4.2 a gyökér `/Cargo.lock`-ban is szerepel, tehát a Firefox forrásfa függőségi gráfjának része. A gyökér lockfájl viszont teszt- és fejlesztői eszközöket is lefed (pl. geckodriver), és a leírásból nem derül ki, hogy a futtatott böngészőbinárisba bekerül-e. Ezt egy emberi elemzőnek a `cargo tree` paranccsal és a build-konfigurációval kell ellenőriznie. Ha be is kerül, a kihasználáshoz a böngészőnek egy támadó által preparált ZIP-et kellene a ZipStreamReaderrel kibontania, ami a csak belső SCADA-felületre korlátozott használat mellett valószínűtlen.
+
+10. Azonosító: CVE-2026-115905
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A zip 7.2.0 csak a minidump-writer vendorolt crate saját lockfájljában van, ami a Firefox buildjében nem érvényesül. A gyökérszintű zip függőséget a 9. találat külön kezeli.
+
+11. Azonosító: CVE-2026-41681
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az openssl crate csak a minreq és a syn vendorolt lockfájljaiban szerepel. A syn ráadásul fordítási idejű proc-macro crate. A Firefox kriptográfiához NSS-t használ, nem rust-openssl-t, így a hiba nem éri el a futó rendszert.
+
+12. Azonosító: CVE-2024-43806
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rustix 0.36.3 csak az env_logger vendorolt crate lockfájljában szerepel, a Firefox buildjében nem. A hiba csak a Linux `linux_raw` backendet érinti, és helyi könyvtárbejárási feltételekhez kötött.
+
+13. Azonosító: CVE-2024-43806
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rustix 0.38.9 a base64 vendorolt crate saját lockfájljából származik, ezt a Firefox fordítása nem használja. A futó böngészőbe így nem kerül be.
+
+14. Azonosító: CVE-2026-41205
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A mako Python-csomag a `/gfx/wr/ci-scripts/requirements.txt`-ben szerepel, vagyis a WebRender CI-szkriptjeinek függősége. Az OT-szabályok szerint a fejlesztési, tesztelési és fordítási csomagok nem részei a működő rendszernek.
+
+15. Azonosító: CVE-2026-115907
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A zip 7.2.0 csak a minidump-writer vendorolt lockfájljában szerepel, a Firefox buildjében nem. A hiba ráadásul csak a `legacy-zip` feature engedélyezésekor jelentkezik, és archívumfeldolgozó szolgáltatást érint.
+
+16. Azonosító: CVE-2024-58266
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A shlex 0.1.1 a cubeb macOS-specifikus CoreAudio komponensének vendorolt lockfájljában szerepel. A shlex jellemzően a bindgen fordítási idejű függősége. A magas CVSS (9.8) ellenére nem része a futó böngészőnek.
+
+17. Azonosító: CVE-2026-33055
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A tar 0.4.44 a proc-macro2 és a syn lockfájljaiban szerepel. Ezek fordítási idejű proc-macro crate-ek, a saját lockfájljuk pedig a Firefox buildjében nem érvényesül. A működő rendszernek nem része.
+
+18. Azonosító: CVE-2026-41898
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz az openssl 0.10.73 előfordulás, mint a 11. találatnál: vendorolt lockfájlokban szerepel, a syn esetében build-idejű kontextusban. A Firefox TLS-hez NSS-t használ, a PSK- és cookie-callbackek nem érhetők el a futó böngészőben.
+
+19. Azonosító: CVE-2020-35907
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A futures-task 0.3.4 csak a debug_tree vendorolt crate lockfájljában szerepel, ami a Firefox buildjében nem érvényesül. A hiba ráadásul helyi támadót igényel (AV:L), és csak összeomlást (DoS) okozhat.
+
+20. Azonosító: CVE-2026-41676
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a nem beépülő openssl 0.10.73 előfordulás, mint a 11. és 18. találatnál. A hiba csak OpenSSL 1.1.x mellett jelentkezik, a Firefox pedig NSS-t használ. A futó böngészőt nem érinti.

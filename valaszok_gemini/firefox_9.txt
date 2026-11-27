@@ -1,0 +1,45 @@
+1. TALÁLAT
+Azonosító: GHSA-xgp8-3hg3-c2mh
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A csomag hibakereső és összeomlás-jelentő (minidump, breakpad) modulokhoz tartozik, amelyek az OT-szabályok szerint fejlesztési/tesztelési eszközökként nem jelentenek valós kockázatot a működő rendszerben. Ráadásul a Firefox kizárólag a belső SCADA-szerverrel kommunikál, így a külső, manipulált tanúsítványokon alapuló támadások kockázata gyakorlatilag nulla.
+2. TALÁLAT
+Azonosító: GHSA-4q83-7cq4-p6wg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlútvonal (debug_tree) alapján ez a csomag egyértelműen fejlesztési és hibakeresési célokat szolgál. A megadott OT-szabályok értelmében a fejlesztéshez és teszteléshez használt csomagok hibái nem minősülnek valós kockázatnak a termelési környezetben.
+3. TALÁLAT
+Azonosító: GHSA-rr8g-9fpq-6wmg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az előző találathoz hasonlóan ez is a debug_tree csomaghoz tartozik, ami egy fejlesztői eszköz. Az OT-specifikus irányelvek szerint az ilyen nem éles, kiegészítő szoftverelemek sérülékenységeivel nem kell foglalkozni.
+4. TALÁLAT
+Azonosító: GHSA-4q83-7cq4-p6wg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Bár az http-body-util csomag a hálózati kommunikációhoz köthető, a Firefoxot szigorúan csak a belső SCADA webes felület elérésére használják. Mivel nincs külső internetes böngészés, egy külső támadó nem tud rosszindulatú HTTP-válaszokat küldeni a böngészőnek a hiba kihasználására.
+5. TALÁLAT
+Azonosító: GHSA-rr8g-9fpq-6wmg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a Tokio aszinkron könyvtárban található, amelynek webalapú kihasználásához speciálisan felépített, rosszindulatú tartalomra lenne szükség. A dedikált, kizárólag belső SCADA szerverhez kapcsolódó böngészőhasználat miatt a támadási felület itt nem létezik.
+6. TALÁLAT
+Azonosító: GHSA-rr8g-9fpq-6wmg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A maybe-async modulhoz tartozó sérülékenység szintén interaktív, webalapú kommunikációval (pl. kártékony weblap megnyitásával) lenne kiváltható. A böngésző internettől való elszigeteltsége és egycélú használata miatt ez a kitettség a gyakorlatban kizárható.
+7. TALÁLAT
+Azonosító: GHSA-rr8g-9fpq-6wmg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a sérülékenység a Tokio oneshot modulját érinti, de a kihasználási vektor ugyanúgy kártékony webes kód vagy forgalom lenne. Mivel a böngészőt csak egy megbízható belső forráshoz (SCADA-szerver) használják, ez nem jelent fenyegetést a rendszerre.
+8. TALÁLAT
+Azonosító: GHSA-rr8g-9fpq-6wmg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az fs-err (fájlrendszer hiba-kezelés) csomag hibájának aktiválása speciális webalapú kiváltást vagy manipulált helyi műveleteket igényelne. Az operátori gép szigorúan korlátozott, internet nélküli használati profilja miatt ez a kockázat elhanyagolható.
+9. TALÁLAT
+Azonosító: GHSA-3mv5-343c-w2qg
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A zerocopy csomag memóriakezelési hibájának sikeres kihasználásához az kellene, hogy az operátor kártékony weboldalt nyisson meg vagy kártékony fájlt dolgozzon fel. Az OT-szabályok által kikényszerített "csak belső SCADA" korlátozás ezt a támadási felületet teljesen megszünteti.

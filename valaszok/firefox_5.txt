@@ -1,0 +1,99 @@
+1. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a beágyazott `profiling` crate saját `Cargo.lock` fájljából jön. Ez a crate önálló fejlesztéséhez és teszteléséhez rögzíti a függőségeket, a telepített Firefoxba nem kerül be, így az OT-szabályok szerint nem jelent valós kockázatot. A hiba csak terminálra írt naplókat érint, az operátori munkaállomáson futó böngészőnél ilyen használat nincs.
+
+2. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a CVE és ugyanaz a fájl (`/third_party/rust/profiling/Cargo.lock`), mint az 1. találatnál, csak a verzió más. A beágyazott crate fejlesztői lockfájljáról van szó, nem a futó Firefox összetevőjéről. Az ANSI-injekció egyébként is csak terminálos naplózásnál lép fel.
+
+3. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Mindhárom fájlhely (`tokio-util`, `oneshot`, `clap-verbosity-flag`) beágyazott crate-ek saját lockfájlja, amely fejlesztési és tesztelési függőségeket ír le. Ezek nem részei a működő rendszernek. A sérülékenység terminálkimenetet érint, ami a böngésző üzemszerű használatában nem fordul elő.
+
+4. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `warp` HTTP-keretrendszer saját `Cargo.lock` fájljából származik. A `warp` a Firefoxban a tesztelést szolgáló WebDriver-eszközlánchoz kapcsolódik, a telepített böngészőnek nem része. Fejlesztési vagy tesztcsomagról van szó, ami a szabályok szerint nem valós kockázat.
+
+5. Azonosító: CVE-2026-25645
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Python-függőség egy szimbólumgeneráló automatizálási szkript `requirements.txt` fájljában. Ez build- és fejlesztési eszköz, a futó Firefoxban nincs Python-futtatókörnyezet. A hiba ráadásul helyi hozzáférést (AV:L) és a `extract_zipped_paths()` közvetlen hívását igényli.
+
+6. Azonosító: CVE-2026-25645
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `bergamot-translator` fordítómotor build-környezetének Python-függősége, a telepített böngészőbe nem kerül be. A sérülékenység csak a `extract_zipped_paths()` közvetlen hívásakor és helyi támadóval használható ki. A működő rendszert nem érinti.
+
+7. Azonosító: CVE-2025-55159
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `warp` crate saját lockfájljából jön, ez tesztelési és fejlesztési függőség, nem a futó böngésző része. Kihasználni csak a `get_disjoint_mut` hibás indexekkel való hívásával lehetne, amire üzemszerű használatban nincs bemenet.
+
+8. Azonosító: CVE-2026-44662
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `rust-openssl` crate csak a `minreq` és a `syn` beágyazott crate-ek saját lockfájljaiban szerepel. A Firefox kriptográfiája NSS-re épül, nem OpenSSL-re, így ez a csomag a telepített böngészőben nincs jelen. A hiba ráadásul csak AES key-wrap-with-padding titkosítás használatakor jön elő.
+
+9. Azonosító: CVE-2026-115906
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Ez az egyetlen találat, amely a gyökér `/Cargo.lock` fájlban is szerepel, tehát a Firefox workspace ténylegesen feloldja a csomagot. A leírásból viszont nem derül ki, hogy a `zip` crate a telepített böngésző binárisaiba kerül-e, vagy csak build- és tesztelési eszközök (például geckodriver) használják. Azt is ellenőrizni kell, hogy a jelszóvédett AES-ZIP visszafejtő API-k bárhol meghívódnak-e, de mivel a böngészőt csak a belső SCADA-felülethez használják, a kockázat mindenképp alacsony.
+
+10. Azonosító: CVE-2026-115906
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `minidump-writer` crate saját lockfájljából jön, ahol a `zip` jellemzően tesztfüggőség. A ténylegesen buildelt verziót a gyökér `Cargo.lock` határozza meg, azt a 9. találat már lefedi. Ez a bejegyzés a működő rendszert nem érinti.
+
+11. Azonosító: CVE-2026-48104
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `7zr.exe` és a `lzma.exe` az `other-licenses/7zstub` alatt a Windows-telepítő csomagolásakor használt build-eszközök, az operátori munkaállomásra telepített Firefox nem tartalmazza őket. A hiba kihasználásához a támadónak egy megpatkolt SquashFS-képet kellene megnyittatnia ezekkel az eszközökkel, ami üzemszerűen nem történik meg.
+
+12. Azonosító: CVE-2026-48102
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanazokról a build-idejű 7-Zip binárisokról van szó, mint a 11. találatnál, ezek a futó böngészőnek nem részei. A hiba csak kézzel készített UDF- vagy ISO-kép megnyitásakor jön elő, és legfeljebb információszivárgáshoz vagy DoS-hoz vezet.
+
+13. Azonosító: CVE-2026-58052
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Mark-of-the-Web megkerülése csak akkor releváns, ha valaki ezekkel a 7-Zip binárisokkal bont ki RAR5-archívumot Windowson. Ezek az eszközök csak a build-környezetben vannak, az operátori munkaállomásra nem kerülnek. A Firefoxot ráadásul nem használják internetes böngészésre, így külső archívum letöltése sem jellemző.
+
+14. Azonosító: CVE-2026-41677
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A magas CVSS-pontszám (9.1) ellenére a `rust-openssl` csak beágyazott crate-ek fejlesztői lockfájljaiban szerepel, a Firefox pedig NSS-t használ, nem OpenSSL-t. A hiba csak hibásan megírt PEM-jelszócallback esetén jön elő, OpenSSL 3.x alatt pedig egyáltalán nem.
+
+15. Azonosító: CVE-2026-45784
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a nem futó `rust-openssl` csomag, mint a 8. és a 14. találatnál, ezúttal a `cipher_update_inplace` függvényben. A csomag nincs a telepített böngészőben, a hiba helyi hozzáférést és AES key-wrap-with-padding használatot igényel.
+
+16. Azonosító: GHSA-qj69-c89v-jwq2
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az `ash` (Vulkan-binding) csak a `profiling` crate saját fejlesztői lockfájljában szerepel, a működő böngészőnek nem része. Az érintett `read_spv()` függvény SPIR-V fájlok beolvasására szolgál, hálózatról nem érhető el.
+
+17. Azonosító: GHSA-wwq9-3cpr-mm53
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `tokio-util` és a `fluent-bundle` beágyazott crate-ek lockfájljaiból jön, nem a gyökér `Cargo.lock` fájlból. A hiba csak a Borsh-szerializációt érinti, amit a Firefox nem használ, így sem a bizalmasságra, sem a rendelkezésre állásra nincs hatása.
+
+18. Azonosító: GHSA-wgrg-5h56-jg27
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `nix` 0.18.0 csak a `profiling` és a `codespan-reporting` crate-ek fejlesztői lockfájljaiban szerepel. Az érintett `getgrouplist` függvény Unix-csoportlekérdezésre szolgál, hálózati támadási felülete nincs. A működő rendszert nem érinti.
+
+19. Azonosító: GHSA-wgrg-5h56-jg27
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a hiba, mint a 18. találatnál, a `nix` 0.20.0 verziójában, szintén a `profiling` crate saját lockfájljából. Fejlesztési függőségről van szó, a telepített Firefoxban nincs jelen.
+
+20. Azonosító: GHSA-4w2j-m93h-cj5j
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `quinn-proto` csak a `breakpad-symbols` és a `minidump-unwind` crate-ek saját lockfájljaiban szerepel, ezek összeomlás-elemző és fejlesztői eszközök függőségei. A Firefox HTTP/3- és QUIC-implementációja a `neqo`, nem a `quinn`, így a távoli DoS a böngészőben nem jelentkezik. A szabályok szerint ez nem valós kockázat.

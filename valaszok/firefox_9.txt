@@ -1,0 +1,44 @@
+**1. Azonosító:** GHSA-xgp8-3hg3-c2mh
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A találat két beépített Rust-csomag (minidump-unwind, breakpad-symbols) saját Cargo.lock fájljából jön. Ezek a csomagok önálló fejlesztéséhez és teszteléséhez rögzítik a függőségeket, a Firefox fordításakor viszont a gyökérben lévő Cargo.lock érvényes, így ez a verzió nem része a futó böngészőnek. A Firefox a tanúsítványokat egyébként is NSS-sel ellenőrzi, a SCADA-felületet HTTP-n (TLS nélkül) éri el, és a hiba amúgy is csak magas jogosultsággal, kis hatással használható ki (CVSS 2.2).
+
+**2. Azonosító:** GHSA-4q83-7cq4-p6wg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A tokio 0.2.13 csak a debug_tree nevű hibakereső segédcsomag saját Cargo.lock fájljában szerepel. Ez fejlesztési és tesztelési függőség, a működő rendszer nem tartalmazza, ezért az OT-szabályok szerint nem jelent valós kockázatot. Az unsoundness ráadásul csak akkor jön elő, ha a kód hibásan használja a `ReadHalf::unsplit` API-t, hálózaton keresztül nem váltható ki.
+
+**3. Azonosító:** GHSA-rr8g-9fpq-6wmg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ez ugyanaz a debug_tree-hez tartozó Cargo.lock, tehát fejlesztési függőség, és nem kerül a telepített böngészőbe. A broadcast csatorna hibája csak akkor jelentkezik, ha a program nem `Sync` típust küld a csatornán. Ez programozói hiba, kívülről nem lehet kihasználni.
+
+**4. Azonosító:** GHSA-4q83-7cq4-p6wg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A tokio 1.21.0 a http-body-util beépített csomag saját Cargo.lock fájljából származik. Ez a fájl a csomag önálló fordítását és tesztelését szolgálja, a Firefox buildje nem használja. A hiba csak a `ReadHalf::unsplit` API hibás használatakor jön elő, nem hálózati támadási felület.
+
+**5. Azonosító:** GHSA-rr8g-9fpq-6wmg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A forrás ugyanaz a http-body-util-hoz tartozó Cargo.lock, ezért ez sem része a futó rendszernek. A hiba csak akkor jön elő, ha a program nem `Sync` típust küld a broadcast csatornán. Az operátori munkaállomáson nem lehet kihasználni.
+
+**6. Azonosító:** GHSA-rr8g-9fpq-6wmg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A tokio 1.36.0 csak a maybe-async beépített csomag saját Cargo.lock fájljában szerepel. Ez a csomag fejlesztési és tesztelési zárolása, a Firefox fordításakor nem érvényes. A sérülékenység programozói hibát feltételez, hálózaton nem váltható ki.
+
+**7. Azonosító:** GHSA-rr8g-9fpq-6wmg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A tokio 1.37.0 a oneshot beépített csomag saját Cargo.lock fájljából jön, ami nem kerül a telepített böngészőbe. A hiba csak a broadcast csatorna hibás, nem `Sync` típussal történő használatakor jelentkezik. Az OT-szabályok szerint a fejlesztési függőségek hibái nem jelentenek valós kockázatot.
+
+**8. Azonosító:** GHSA-rr8g-9fpq-6wmg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A tokio 1.40.0 csak az fs-err beépített csomag saját Cargo.lock fájljában van. Ez a fájl a csomag önálló teszteléséhez kell, a Firefox fordítását nem befolyásolja. A hiba nem hálózati támadási felület, és a működő rendszert nem érinti.
+
+**9. Azonosító:** GHSA-3mv5-343c-w2qg
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A zerocopy 0.6.1 az uuid beépített csomag saját Cargo.lock fájljából származik, így nem része a futó böngészőnek. A hiba csak akkor jön elő, ha a kód az `into_ref`, `into_mut`, `into_slice` vagy `into_slice_mut` metódust `cell::Ref`/`cell::RefMut` típussal hívja meg, kívülről nem váltható ki. A Firefox ráadásul csak a belső SCADA-felület elérésére szolgál, ezért ezen a gépen sincs reális támadási út.

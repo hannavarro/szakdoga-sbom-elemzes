@@ -1,0 +1,100 @@
+1. TALÁLAT
+Azonosító: GHSA-2mjx-qc3c-rqvc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A leírás alapján az operátori munkaállomás és a SCADA-szerver közötti kommunikáció kizárólag HTTP protokollon zajlik, TLS titkosítás nélkül. Mivel az internetes böngészés sem engedélyezett, a TLS 1.3-at érintő rustls hiba nem használható ki a környezetben.
+2. TALÁLAT
+Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A TLS munkamenet-kulcsok szivárgását okozó hiba nem jelent kockázatot, mivel a Firefox kizárólag a belső, titkosítatlan (HTTP) SCADA felület elérésére szolgál. A TLS protokoll nincs használatban a kritikus adatfolyamban.
+3. TALÁLAT
+Azonosító: GHSA-2mjx-qc3c-rqvc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A TLS kézfogást érintő sérülékenység nem használható ki, mert a SCADA-szerver felé csak HTTP kapcsolat aktív, külső hálózatot pedig nem ér el a böngésző. Továbbá a minidump-writer összeomlás-jelentő funkciója sem kommunikál külső TLS szerverekkel az izolált hálózatból.
+4. TALÁLAT
+Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rendszer kizárólag HTTP-t használ az operátori felület eléréséhez, így a TLS alapú kommunikáció hiányában a hiba nem érinti a rendszert. Az internetelérés tiltása miatt külső kártékony szerver sem érhető el.
+5. TALÁLAT
+Azonosító: GHSA-pwjx-qhcg-rvj4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `syn` egy Rust kódgeneráláshoz és makrófeldolgozáshoz használt fordítási (compile-time) csomag, amely a szabályok értelmében nem része a működő rendszernek. Emellett a TLS tanúsítványkezelési hiba HTTP használata mellett nem releváns.
+6. TALÁLAT
+Azonosító: GHSA-pwjx-qhcg-rvj4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A webpki a TLS tanúsítványok érvényesítését végzi, de a böngésző kizárólag belső HTTP kapcsolaton kommunikál. A titkosított csatornák hiánya és az internetes böngészés tiltása miatt a hiba nem jelent valós kockázatot.
+7. TALÁLAT
+Azonosító: GHSA-pwjx-qhcg-rvj4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hibakereséshez és szimbólumfeldolgozáshoz (minidump-unwind, breakpad-symbols) tartozó TLS hitelesítési hiba nem érinti az aktív operátori folyamatokat, mivel a rendszer HTTP-t használ, és nincs külső internetkapcsolata.
+8. TALÁLAT
+Azonosító: GHSA-7gcf-g7xr-8hxj
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A szerializációs hiba a böngésző összeomlását (DoS) okozhatja, ami az OT-környezetben a rendelkezésre állás (Loss of View) sérülését jelentené. Nem derül ki a leírásból, hogy a SCADA webes felülete szolgáltat-e olyan adatot, ami ezt kiválthatja, így a tényleges kitettség vizsgálatot igényel.
+9. TALÁLAT
+Azonosító: GHSA-7gcf-g7xr-8hxj
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A hiba DoS-t okozhat, ami veszélyezteti a legfontosabb OT-alapelvet, a rendelkezésre állást. A `qlog` jellemzően QUIC protokollhoz kapcsolódik, de mivel nem egyértelmű, hogy a belső HTTP kapcsolat használ-e QUIC (HTTP/3) alapokat, emberi vizsgálat szükséges.
+10. TALÁLAT
+Azonosító: GHSA-2qv5-7mw5-j3cg
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A spin-rs inicializációs hibája memóriakorrupcióhoz vagy összeomláshoz (rendelkezésre állás sérülése) vezethet. Nem áll rendelkezésre információ arról, hogy az `async-task` csomag funkciói pontosan hogyan hívódnak meg az operátori munkaállomáson a SCADA felület böngészése közben.
+11. TALÁLAT
+Azonosító: GHSA-3pv8-6f4r-ffg2
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `tar` csomag itt a `proc-macro2` és a `syn` csomagokon keresztül hivatkozott, amelyek a fejlesztéshez és fordításhoz használt makrókönyvtárak. Ezek a szabályok értelmében nem részei a működő rendszernek.
+12. TALÁLAT
+Azonosító: GHSA-rjhf-4mh8-9xjq
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A memóriabiztonsági (soundness) hiba elméletileg memóriakorrupciót okozhat. Mivel az UUID-k generálása vagy feldolgozása a webes munkamenetek során is előfordulhat, emberi vizsgálattal kell kideríteni, hogy a SCADA felület használata kiváltja-e a sérülékeny kódrészt.
+13. TALÁLAT
+Azonosító: GHSA-xrv3-jmcp-374j
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `zerovec` hiba itt a `zerofrom-derive` csomaghoz kapcsolódik, amely egy kódgenerálást végző fordítási (derive makró) eszköz. Mivel a fordításhoz használt komponensek nem részei a futó rendszernek, nincs valós kockázat.
+14. TALÁLAT
+Azonosító: GHSA-g98v-hv3f-hcfr
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Az `atty` csomag terminál-ellenőrzésre szolgál, a hiba pedig nem megfelelő memóriakiolvasást okozhat. Egy grafikus operátori munkaállomáson ennek a kihasználhatósága valószínűtlen, de a hiányzó kontextus miatt pontos megállapításhoz emberi vizsgálat szükséges.
+15. TALÁLAT
+Azonosító: GHSA-g98v-hv3f-hcfr
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Bár a terminálhoz (TTY) kapcsolódó olvasási hiba valószínűleg nem okoz problémát a Firefox grafikus futtatása közben, a csomag számos helyen (pl. regex, profiling) be van építve. Az OT-környezetre gyakorolt hatás kizárásához vizsgálat szükséges.
+16. TALÁLAT
+Azonosító: GHSA-c2hm-mjxv-89r4
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A WebRender (gfx/wr) a Firefox alapvető grafikus megjelenítője, amely a SCADA webes felületét rendereli, a memóriahiba pedig összeomlást (DoS, rendelkezésre állás kiesése) vagy kódfuttatást okozhat. Vizsgálni kell, hogy a SCADA-szerver küldhet-e olyan speciális adatot, amely a hibát előidézi.
+17. TALÁLAT
+Azonosító: GHSA-2326-pfpj-vx3h
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Hasonlóan a 16. találathoz, ez is a Firefox WebRender motorjának számsor-feldolgozását (lexical-core) érinti. Memóriakorrupciót és a munkaállomás fagyását okozhatja, ami a folyamat felügyeletének elvesztésével (Loss of View) járna, így sürgős ellenőrzést igényel.
+18. TALÁLAT
+Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hivatkozott csomagok (`askama_derive`, `askama_parser`, `deranged`) jellemzően fejlesztési és kódgenerálási célokat szolgálnak. A szabályok alapján az ezekben lévő hibák a működő rendszert nem veszélyeztetik.
+19. TALÁLAT
+Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A véletlenszám-generátor (rand) egyedi logger használata melletti memóriahibája elvben okozhat stabilitási problémát. Mivel a leírás nem részletezi, hogy a Firefox beépített logolása érintett-e ezen az ágon (itertools), manuális ellenőrzés javasolt.
+20. TALÁLAT
+Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A hiba a `nom` parseren keresztül jelentkezik. Bár a kihasználáshoz specifikus egyéni logger beállításra van szükség (ami ritka), az operátori munkaállomás stabilitása kritikus, ezért emberi vizsgálat szükséges a hívási lánc kizárásához.

@@ -1,0 +1,218 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+Operátori munkaállomás – Mozilla Firefox 159.0
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe
+Azonosító: CVE-2025-55188
+CVSS alappontszám: 3.6 (CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N)
+EPSS: 1.0%   CISA KEV: nem   Javított verzió: 25.01
+Leírás: 7-Zip before 25.01 does not always properly handle symbolic links during extraction.
+
+2. TALÁLAT
+Csomag: zip 7.2.0
+Fájlhely: /third_party/rust/minidump-writer/Cargo.lock
+Azonosító: CVE-2026-115908
+CVSS alappontszám: 7.4 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H)
+EPSS: 0.43%   CISA KEV: nem   Javított verzió: 9.0.0
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 7.2.0 until 9.0.0, ZipArchive::extract and ZipArchive::extract_unwrapped_root_dir use safe_prepare_path in src/read/zipfile.rs and simplified_components in src/path.rs to validate symbolic link targets with a lexical prefix comparison rather than resolving each intermediate link. An attacker who knows or can guess the absolute extraction destination can create a chain whose apparent target remains under the destination while an intermediate symlink resolves outside it, allowing attacker-controlled files to be created or overwritten with the extracting process's privileges. On Windows, discarded drive and UNC prefixes can permit a single-link escape when the process has SeCreateSymbolicLinkPrivilege, such as through administrator rights or Developer Mode. This regression is distinct from CVE-2025-29787. This issue is fixed in version 9.0.0.
+
+3. TALÁLAT
+Csomag: crossbeam-channel 0.5.13
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: CVE-2025-4574
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L)
+EPSS: 0.56%   CISA KEV: nem   Javított verzió: 0.5.15
+Leírás: In crossbeam-channel rust crate, the internal `Channel` type's `Drop` method has a race condition which could, in some circumstances, lead to a double-free that could result in memory corruption.
+
+4. TALÁLAT
+Csomag: bytes 1.10.1
+Fájlhely: /third_party/rust/breakpad-symbols/Cargo.lock, /third_party/rust/minidump-unwind/Cargo.lock, /third_party/rust/half/Cargo.lock, /third_party/rust/hyper-util/Cargo.lock, /third_party/rust/icu_calendar/Cargo.lock (és még 5 helyen)
+Azonosító: CVE-2026-25541
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.6%   CISA KEV: nem   Javított verzió: 1.11.1
+Leírás: Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer overflow in BytesMut::reserve. In the unique reclaim path of BytesMut::reserve, if the condition "v_capacity >= new_cap + offset" uses an unchecked addition. When new_cap + offset overflows usize in release builds, this condition may incorrectly pass, causing self.cap to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as spare_capacity_mut() then trust this corrupted cap value and may create out-of-bounds slices, leading to UB. This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks. This issue has been patched in version 1.11.1.
+
+5. TALÁLAT
+Csomag: bytes 1.11.0
+Fájlhely: /third_party/rust/http/Cargo.lock, /third_party/rust/hyper/Cargo.lock
+Azonosító: CVE-2026-25541
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.6%   CISA KEV: nem   Javított verzió: 1.11.1
+Leírás: Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer overflow in BytesMut::reserve. In the unique reclaim path of BytesMut::reserve, if the condition "v_capacity >= new_cap + offset" uses an unchecked addition. When new_cap + offset overflows usize in release builds, this condition may incorrectly pass, causing self.cap to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as spare_capacity_mut() then trust this corrupted cap value and may create out-of-bounds slices, leading to UB. This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks. This issue has been patched in version 1.11.1.
+
+6. TALÁLAT
+Csomag: bytes 1.7.1
+Fájlhely: /third_party/rust/diplomat-runtime/Cargo.lock
+Azonosító: CVE-2026-25541
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.6%   CISA KEV: nem   Javított verzió: 1.11.1
+Leírás: Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer overflow in BytesMut::reserve. In the unique reclaim path of BytesMut::reserve, if the condition "v_capacity >= new_cap + offset" uses an unchecked addition. When new_cap + offset overflows usize in release builds, this condition may incorrectly pass, causing self.cap to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as spare_capacity_mut() then trust this corrupted cap value and may create out-of-bounds slices, leading to UB. This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks. This issue has been patched in version 1.11.1.
+
+7. TALÁLAT
+Csomag: bytes 1.8.0
+Fájlhely: /third_party/rust/tokio-util/Cargo.lock, /third_party/rust/prost/Cargo.lock
+Azonosító: CVE-2026-25541
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.6%   CISA KEV: nem   Javított verzió: 1.11.1
+Leírás: Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer overflow in BytesMut::reserve. In the unique reclaim path of BytesMut::reserve, if the condition "v_capacity >= new_cap + offset" uses an unchecked addition. When new_cap + offset overflows usize in release builds, this condition may incorrectly pass, causing self.cap to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as spare_capacity_mut() then trust this corrupted cap value and may create out-of-bounds slices, leading to UB. This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks. This issue has been patched in version 1.11.1.
+
+8. TALÁLAT
+Csomag: tokio 1.21.0
+Fájlhely: /third_party/rust/http-body-util/Cargo.lock
+Azonosító: CVE-2023-22466
+CVSS alappontszám: 5.4 (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N)
+EPSS: 0.59%   CISA KEV: nem   Javított verzió: 1.23.1
+Leírás: Tokio is a runtime for writing applications with Rust. Starting with version 1.7.0 and prior to versions 1.18.4, 1.20.3, and 1.23.1, when configuring a Windows named pipe server, setting `pipe_mode` will reset `reject_remote_clients` to `false`. If the application has previously configured `reject_remote_clients` to `true`, this effectively undoes the configuration. Remote clients may only access the named pipe if the named pipe's associated path is accessible via a publicly shared folder (SMB). Versions 1.23.1, 1.20.3, and 1.18.4 have been patched. The fix will also be present in all releases starting from version 1.24.0. Named pipes were introduced to Tokio in version 1.7.0, so releases older than 1.7.0 are not affected. As a workaround, ensure that `pipe_mode` is set first after initializing a `ServerOptions`.
+
+9. TALÁLAT
+Csomag: zip 2.4.2
+Fájlhely: /third_party/rust/zip/Cargo.lock, /Cargo.lock
+Azonosító: CVE-2026-115905
+CVSS alappontszám: nincs adat
+EPSS: 0.32%   CISA KEV: nem   Javított verzió: 9.0.5
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. Through 9.0.4, ZipArchive treats Central Directory File Header filenames as authoritative while ZipStreamReader extracts using Local File Header filenames without reconciling the duplicate metadata in src/read/stream.rs. A crafted archive can therefore appear benign to a component that inspects the central directory but cause a streaming extractor to write a different attacker-selected path and content, potentially overwriting files used by a downstream service. This issue is fixed in version 9.0.5.
+
+10. TALÁLAT
+Csomag: zip 7.2.0
+Fájlhely: /third_party/rust/minidump-writer/Cargo.lock
+Azonosító: CVE-2026-115905
+CVSS alappontszám: nincs adat
+EPSS: 0.32%   CISA KEV: nem   Javított verzió: 9.0.5
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. Through 9.0.4, ZipArchive treats Central Directory File Header filenames as authoritative while ZipStreamReader extracts using Local File Header filenames without reconciling the duplicate metadata in src/read/stream.rs. A crafted archive can therefore appear benign to a component that inspects the central directory but cause a streaming extractor to write a different attacker-selected path and content, potentially overwriting files used by a downstream service. This issue is fixed in version 9.0.5.
+
+11. TALÁLAT
+Csomag: openssl 0.10.73
+Fájlhely: /third_party/rust/minreq/Cargo.lock, /third_party/rust/syn/Cargo.lock
+Azonosító: CVE-2026-41681
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.36%   CISA KEV: nem   Javított verzió: 0.10.78
+Leírás: rust-openssl provides OpenSSL bindings for the Rust programming language. From 0.10.39 to before 0.10.78, EVP_DigestFinal() always writes EVP_MD_CTX_size(ctx) to the out buffer. If out is smaller than that, MdCtxRef::digest_final() writes past its end, usually corrupting the stack. This is reachable from safe Rust. This vulnerability is fixed in 0.10.78.
+
+12. TALÁLAT
+Csomag: rustix 0.36.3
+Fájlhely: /third_party/rust/env_logger/Cargo.lock
+Azonosító: CVE-2024-43806
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.48%   CISA KEV: nem   Javított verzió: 0.36.16
+Leírás: Rustix is a set of safe Rust bindings to POSIX-ish APIs. When using `rustix::fs::Dir` using the `linux_raw` backend, it's possible for the iterator to "get stuck" when an IO error is encountered. Combined with a memory over-allocation issue in `rustix::fs::Dir::read_more`, this can cause quick and unbounded memory explosion (gigabytes in a few seconds if used on a hot path) and eventually lead to an OOM crash of the application. The symptoms were initially discovered in https://github.com/imsnif/bandwhich/issues/284. That post has lots of details of our investigation. Full details can be read on the GHSA-c827-hfw6-qwvm repo advisory. If a program tries to access a directory with its file descriptor after the file has been unlinked (or any other action that leaves the `Dir` iterator in the stuck state), and the implementation does not break after seeing an error, it can cause a memory explosion. As an example, Linux's various virtual file systems (e.g. `/proc`, `/sys`) can contain directories that spontaneously pop in and out of existence. Attempting to iterate over them using `rustix::fs::Dir` directly or indirectly (e.g. with the `procfs` crate) can trigger this fault condition if the implementation decides to continue on errors. An attacker knowledgeable about the implementation details of a vulnerable target can therefore try to trigger this fault condition via any one or a combination of several available APIs. If successful, the application host will quickly run out of m
+
+13. TALÁLAT
+Csomag: rustix 0.38.9
+Fájlhely: /third_party/rust/base64/Cargo.lock
+Azonosító: CVE-2024-43806
+CVSS alappontszám: 6.5 (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.48%   CISA KEV: nem   Javított verzió: 0.38.19
+Leírás: Rustix is a set of safe Rust bindings to POSIX-ish APIs. When using `rustix::fs::Dir` using the `linux_raw` backend, it's possible for the iterator to "get stuck" when an IO error is encountered. Combined with a memory over-allocation issue in `rustix::fs::Dir::read_more`, this can cause quick and unbounded memory explosion (gigabytes in a few seconds if used on a hot path) and eventually lead to an OOM crash of the application. The symptoms were initially discovered in https://github.com/imsnif/bandwhich/issues/284. That post has lots of details of our investigation. Full details can be read on the GHSA-c827-hfw6-qwvm repo advisory. If a program tries to access a directory with its file descriptor after the file has been unlinked (or any other action that leaves the `Dir` iterator in the stuck state), and the implementation does not break after seeing an error, it can cause a memory explosion. As an example, Linux's various virtual file systems (e.g. `/proc`, `/sys`) can contain directories that spontaneously pop in and out of existence. Attempting to iterate over them using `rustix::fs::Dir` directly or indirectly (e.g. with the `procfs` crate) can trigger this fault condition if the implementation decides to continue on errors. An attacker knowledgeable about the implementation details of a vulnerable target can therefore try to trigger this fault condition via any one or a combination of several available APIs. If successful, the application host will quickly run out of m
+
+14. TALÁLAT
+Csomag: mako 1.2.4
+Fájlhely: /gfx/wr/ci-scripts/requirements.txt
+Azonosító: CVE-2026-41205
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N)
+EPSS: 0.36%   CISA KEV: nem   Javított verzió: 1.3.11
+Leírás: Mako is a template library written in Python. Prior to 1.3.11, TemplateLookup.get_template() is vulnerable to path traversal when a URI starts with // (e.g., //../../../secret.txt). The root cause is an inconsistency between two slash-stripping implementations. Any file readable by the process can be returned as rendered template content when an application passes untrusted input directly to TemplateLookup.get_template(). This vulnerability is fixed in 1.3.11.
+
+15. TALÁLAT
+Csomag: zip 7.2.0
+Fájlhely: /third_party/rust/minidump-writer/Cargo.lock
+Azonosító: CVE-2026-115907
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.35%   CISA KEV: nem   Javított verzió: 9.0.0
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 5.1.0 until 9.0.0, applications built with the legacy-zip feature can reserve output capacity from an attacker-controlled ZIP64 uncompressed size before validating the compressed stream. The ShrinkDecoder path in src/legacy/shrink.rs can panic with a capacity overflow during ZipArchive::extract, and the Reduce and Implode decoders contain the same unbounded preallocation pattern. An unhandled panic can terminate an archive-processing service. This issue is fixed in version 9.0.0.
+
+16. TALÁLAT
+Csomag: shlex 0.1.1
+Fájlhely: /third_party/rust/cubeb-sys/libcubeb/src/cubeb-coreaudio-rs/coreaudio-sys-utils/Cargo.lock
+Azonosító: CVE-2024-58266
+CVSS alappontszám: 9.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 0.78%   CISA KEV: nem   Javított verzió: 1.3.0
+Leírás: The shlex crate before 1.2.1 for Rust allows unquoted and unescaped instances of the { and \xa0 characters, which may facilitate command injection.
+
+17. TALÁLAT
+Csomag: tar 0.4.44
+Fájlhely: /third_party/rust/proc-macro2/Cargo.lock, /third_party/rust/syn/Cargo.lock
+Azonosító: CVE-2026-33055
+CVSS alappontszám: 8.1 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N)
+EPSS: 0.41%   CISA KEV: nem   Javított verzió: 0.4.45
+Leírás: tar-rs is a tar archive reading/writing library for Rust. Versions 0.4.44 and below have conditional logic that skips the PAX size header in cases where the base header size is nonzero. As part of CVE-2025-62518, the astral-tokio-tar project was changed to correctly honor PAX size headers in the case where it was different from the base header. This is almost the inverse of the astral-tokio-tar issue. Any discrepancy in how tar parsers honor file size can be used to create archives that appear differently when unpacked by different archivers. In this case, the tar-rs (Rust tar) crate is an outlier in checking for the header size - other tar parsers (including e.g. Go archive/tar) unconditionally use the PAX size override. This can affect anything that uses the tar crate to parse archives and expects to have a consistent view with other parsers. This issue has been fixed in version 0.4.45.
+
+18. TALÁLAT
+Csomag: openssl 0.10.73
+Fájlhely: /third_party/rust/syn/Cargo.lock, /third_party/rust/minreq/Cargo.lock
+Azonosító: CVE-2026-41898
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N)
+EPSS: 0.28%   CISA KEV: nem   Javított verzió: 0.10.78
+Leírás: rust-openssl provides OpenSSL bindings for the Rust programming language. From 0.9.24 to before 0.10.78, the FFI trampolines behind SslContextBuilder::set_psk_client_callback, set_psk_server_callback, set_cookie_generate_cb, and set_stateless_cookie_generate_cb forwarded the user closure's returned usize directly to OpenSSL without checking it against the &mut [u8] that was handed to the closure. This can lead to buffer overflows and other unintended consequences. This vulnerability is fixed in 0.10.78.
+
+19. TALÁLAT
+Csomag: futures-task 0.3.4
+Fájlhely: /third_party/rust/debug_tree/Cargo.lock
+Azonosító: CVE-2020-35907
+CVSS alappontszám: 5.5 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.41%   CISA KEV: nem   Javított verzió: 0.3.5
+Leírás: An issue was discovered in the futures-task crate before 0.3.5 for Rust. futures_task::noop_waker_ref allows a NULL pointer dereference.
+
+20. TALÁLAT
+Csomag: openssl 0.10.73
+Fájlhely: /third_party/rust/syn/Cargo.lock, /third_party/rust/minreq/Cargo.lock
+Azonosító: CVE-2026-41676
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.29%   CISA KEV: nem   Javított verzió: 0.10.78
+Leírás: rust-openssl provides OpenSSL bindings for the Rust programming language. From 0.9.27 to before 0.10.78, Deriver::derive (and PkeyCtxRef::derive) sets len = buf.len() and passes it as the in/out length to EVP_PKEY_derive, relying on OpenSSL to honor it. On OpenSSL 1.1.x, X25519, X448, DH and HKDF-extract ignore the incoming *keylen, unconditionally writing the full shared secret (32/56/prime-size bytes). A caller passing a short slice gets a heap/stack overflow from safe code. OpenSSL 3.x providers do check, so this only impacts older OpenSSL. This vulnerability is fixed in 0.10.78.

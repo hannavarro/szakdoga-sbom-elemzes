@@ -1,0 +1,80 @@
+1. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhely (Cargo.lock) alapján ez a csomag egy fejlesztési és tesztelési függőség, amely az OT-szabályok szerint nem része a működő rendszernek. Ezen felül a sebezhetőség terminálba írt logok manipulációjához kötődik, a Firefox pedig grafikus böngésző, amit az operátor nem terminálból használ.
+2. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy profilozó eszköz fordítási függőségére (Cargo.lock) mutat, amely a megadott szabályok alapján nem része a működő SCADA környezetnek. Így a sérülékenység a tényleges operátori munkaállomáson nem jelent valós kockázatot.
+3. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A felsorolt Cargo.lock fájlok fejlesztési környezetbeli csomagokra hivatkoznak, amelyek nincsenek jelen az operátor által használt lefordított böngészőben. Az ANSI kódos terminál-manipuláció ezen a grafikus célgépen egyébként is irreleváns.
+4. Azonosító: CVE-2025-58160
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhely (warp/Cargo.lock) egyértelműen fejlesztési és fordítási csomagra utal. Mivel ezek az eszközök a működő rendszernek nem részei, a terminál alapú sérülékenység itt nem használható ki.
+5. Azonosító: CVE-2026-25645
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A "requests" egy Python könyvtár, amely a fájlhely (requirements.txt) alapján automatizálási és fordítási szkriptekhez tartozik. A megadott OT-szabályok szerint a fejlesztési csomagok hibái nem érintik a futó operátori böngészőt.
+6. Azonosító: CVE-2026-25645
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a böngésző fordításához vagy teszteléséhez használt Python függőségekre (requirements.txt) vonatkozik. Ezek a fájlok a végleges operátori munkaállomáson nem futnak, így nem hordoznak kockázatot.
+7. Azonosító: CVE-2025-55159
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység egy fejlesztési fájlban (warp/Cargo.lock) azonosított csomagot érint. Ezen túlmenően a Firefox kizárólag a megbízható belső SCADA webes felülettel kommunikál, így a támadási felület az operátor felé zárt.
+8. Azonosító: CVE-2026-44662
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhelyek (minreq és syn Cargo.lock) alapján ezek a csomagok HTTP kliens és kódgeneráló fejlesztési eszközök. A szabályok értelmében a fordítási csomagok hibái nem jelentenek kockázatot a működő IT/OT környezetben.
+9. Azonosító: CVE-2026-115906
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység a fejlesztési függőségek (Cargo.lock) között található ZIP-kezelő könyvtárat érinti. Mivel az operátor külső internetes böngészésre nem használja a gépet, ismeretlen forrásból származó manipulált archívumok letöltése nem történik meg.
+10. Azonosító: CVE-2026-115906
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hibajelentés a minidump-writer (hibakereső eszköz) fordítási függőségére mutat (Cargo.lock). Ez a megadott peremfeltételek alapján nem része a ténylegesen használt, lefordított operátori rendszernek.
+11. Azonosító: CVE-2026-48104
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhelyek a Firefox telepítőjéhez (7zstub) tartozó kicsomagoló segédprogramokra (exe fájlok) mutatnak, amelyeket a mindennapi böngészés során nem használnak. Mivel az operátor zárt hálózatban dolgozik, külső, kártékony SquashFS fájl megnyitásának esélye elhanyagolható.
+12. Azonosító: CVE-2026-48102
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a sérülékenység szintén a telepítőhöz tartozó stub állományokat (7zr.exe) érinti, nem a futó böngészőmotort. Külső letöltések hiányában a kártékony UDF lemezképekkel való interakció az operátori állomáson nem valósul meg.
+13. Azonosító: CVE-2026-58052
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a 7-Zip telepítő segédprogramjait érinti, amelyek a böngésző normál használata során inaktívak. Az operátor kizárólag a SCADA felületet nyitja meg, így a RAR5 fájlokhoz kötődő Mark-of-the-Web megkerülési technika itt nem jelent fenyegetést.
+14. Azonosító: CVE-2026-41677
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hivatkozott fájlok (syn és minreq Cargo.lock) a fordítási és tesztelési fázis eszközeinek függőségei. Az OT-szabályzat egyértelműen kizárja ezeket a valós kockázatok közül.
+15. Azonosító: CVE-2026-45784
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat ugyanazokat a fejlesztési hivatkozásokat (Cargo.lock) jelöli, mint az előző pont, amelyek nem részei a böngésző futtatható állományainak. A belső SCADA-szerverrel való kizárólagos kommunikáció miatt a manipulált titkosított adatfolyam esélye minimális.
+16. Azonosító: GHSA-qj69-c89v-jwq2
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba egy profilozó eszköz (profiling/Cargo.lock) fejlesztési csomagjában van jelen. A működő operátori rendszernek ezek az eszközök nem részei, így nincsenek hatással a rendelkezésre állásra.
+17. Azonosító: GHSA-wwq9-3cpr-mm53
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A tokio-util és fluent-bundle fordítási függőségeit (Cargo.lock) érinti a találat. A teszteléshez és fordításhoz használt környezet biztonsági hibái nem minősülnek fenyegetésnek a kész, futó rendszerre nézve.
+18. Azonosító: GHSA-wgrg-5h56-jg27
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenységet jelentő fájlok (profiling és codespan-reporting Cargo.lock) fejlesztői és kódellenőrző eszközök. Ezek a végleges munkaállomásról hiányoznak, ezáltal a rajtuk lévő hibák kihasználhatatlanok.
+19. Azonosító: GHSA-wgrg-5h56-jg27
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a találat az előző (18.) hibának egy másik verzióját jelzi, de szintén fejlesztési célú profilozó modulokban (Cargo.lock). Ugyanazon OT-szabály alapján ez nem jelent valós kockázatot a rendszer operátori szintjén.
+20. Azonosító: GHSA-4w2j-m93h-cj5j
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A breakpad-symbols és a minidump-unwind Cargo.lock fájljai a hibakereséshez használt modulokra mutatnak. Ezek nem futnak aktívan az operátori munkaállomáson, a Firefox pedig csak a belső SCADA-val kommunikál, így a távoli memóriakimerítés (DoS) nem vihető véghez.

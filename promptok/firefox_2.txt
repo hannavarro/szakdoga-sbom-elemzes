@@ -1,0 +1,218 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+Operátori munkaállomás – Mozilla Firefox 159.0
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: time 0.1.45
+Fájlhely: /third_party/rust/audio_thread_priority/Cargo.lock
+Azonosító: CVE-2020-26235
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 1.97%   CISA KEV: nem   Javított verzió: 0.2.23
+Leírás: In Rust time crate from version 0.2.7 and before version 0.2.23, unix-like operating systems may segfault due to dereferencing a dangling pointer in specific circumstances. This requires the user to set any environment variable in a different thread than the affected functions. The affected functions are time::UtcOffset::local_offset_at, time::UtcOffset::try_local_offset_at, time::UtcOffset::current_local_offset, time::UtcOffset::try_current_local_offset, time::OffsetDateTime::now_local and time::OffsetDateTime::try_now_local. Non-Unix targets are unaffected. This includes Windows and wasm. The issue was introduced in version 0.2.7 and fixed in version 0.2.23.
+
+2. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2024-11612
+CVSS alappontszám: nincs adat
+EPSS: 1.88%   CISA KEV: nem   Javított verzió: 24.08
+Leírás: 7-Zip CopyCoder Infinite Loop Denial-of-Service Vulnerability. This vulnerability allows remote attackers to create a denial-of-service condition on affected installations of 7-Zip. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The specific flaw exists within the processing of streams. The issue results from a logic error that can lead to an infinite loop. An attacker can leverage this vulnerability to create a denial-of-service condition on the system. Was ZDI-CAN-24307.
+
+3. TALÁLAT
+Csomag: nix 0.18.0
+Fájlhely: /third_party/rust/profiling/Cargo.lock, /third_party/rust/codespan-reporting/Cargo.lock
+Azonosító: CVE-2021-45707
+CVSS alappontszám: 9.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 1.69%   CISA KEV: nem   Javított verzió: 0.20.2
+Leírás: An issue was discovered in the nix crate 0.16.0 and later before 0.20.2, 0.21.x before 0.21.2, and 0.22.x before 0.22.2 for Rust. unistd::getgrouplist has an out-of-bounds write if a user is in more than 16 /etc/groups groups.
+
+4. TALÁLAT
+Csomag: nix 0.20.0
+Fájlhely: /third_party/rust/profiling/Cargo.lock
+Azonosító: CVE-2021-45707
+CVSS alappontszám: 9.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 1.69%   CISA KEV: nem   Javított verzió: 0.20.2
+Leírás: An issue was discovered in the nix crate 0.16.0 and later before 0.20.2, 0.21.x before 0.21.2, and 0.22.x before 0.22.2 for Rust. unistd::getgrouplist has an out-of-bounds write if a user is in more than 16 /etc/groups groups.
+
+5. TALÁLAT
+Csomag: tokio 0.2.13
+Fájlhely: /third_party/rust/debug_tree/Cargo.lock
+Azonosító: CVE-2021-45710
+CVSS alappontszám: 8.1 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 1.24%   CISA KEV: nem   Javított verzió: 1.8.4
+Leírás: An issue was discovered in the tokio crate before 1.8.4, and 1.9.x through 1.13.x before 1.13.1, for Rust. In certain circumstances involving a closed oneshot channel, there is a data race and memory corruption.
+
+6. TALÁLAT
+Csomag: crossbeam-utils 0.7.2
+Fájlhely: /third_party/rust/fluent-langneg/Cargo.lock
+Azonosító: CVE-2022-23639
+CVSS alappontszám: 8.1 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 1.23%   CISA KEV: nem   Javított verzió: 0.8.7
+Leírás: crossbeam-utils provides atomics, synchronization primitives, scoped threads, and other utilities for concurrent programming in Rust. crossbeam-utils prior to version 0.8.7 incorrectly assumed that the alignment of `{i,u}64` was always the same as `Atomic{I,U}64`. However, the alignment of `{i,u}64` on a 32-bit target can be smaller than `Atomic{I,U}64`. This can cause unaligned memory accesses and data race. Crates using `fetch_*` methods with `AtomicCell<{i,u}64>` are affected by this issue. 32-bit targets without `Atomic{I,U}64` and 64-bit targets are not affected by this issue. This has been fixed in crossbeam-utils 0.8.7. There are currently no known workarounds.
+
+7. TALÁLAT
+Csomag: crossbeam-utils 0.8.5
+Fájlhely: /third_party/rust/mime_guess/Cargo.lock
+Azonosító: CVE-2022-23639
+CVSS alappontszám: 8.1 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 1.23%   CISA KEV: nem   Javított verzió: 0.8.7
+Leírás: crossbeam-utils provides atomics, synchronization primitives, scoped threads, and other utilities for concurrent programming in Rust. crossbeam-utils prior to version 0.8.7 incorrectly assumed that the alignment of `{i,u}64` was always the same as `Atomic{I,U}64`. However, the alignment of `{i,u}64` on a 32-bit target can be smaller than `Atomic{I,U}64`. This can cause unaligned memory accesses and data race. Crates using `fetch_*` methods with `AtomicCell<{i,u}64>` are affected by this issue. 32-bit targets without `Atomic{I,U}64` and 64-bit targets are not affected by this issue. This has been fixed in crossbeam-utils 0.8.7. There are currently no known workarounds.
+
+8. TALÁLAT
+Csomag: json 20210307
+Fájlhely: /third_party/application-services/components/support/nimbus-fml/fixtures/android/runtime/json.jar
+Azonosító: CVE-2022-45688
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 1.26%   CISA KEV: nem   Javított verzió: 20230227
+Leírás: A stack overflow in the XML.toJSONObject component of hutool-json v5.8.10 allows attackers to cause a Denial of Service (DoS) via crafted JSON or XML data.
+
+9. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2026-48095
+CVSS alappontszám: 8.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H)
+EPSS: 1.12%   CISA KEV: nem   Javított verzió: 26.01
+Leírás: 7-Zip is a file archiver with a high compression ratio. Versions 26.00 and prior contain a heap buffer overflow vulnerability caused by an under-allocation in the NTFS compressed stream buffer (GetCuSize shift UB), potentially allowing attackers to cause arbitrary code execution or application crashes. CInStream::GetCuSize() in the NTFS handler computes the compression-unit buffer size as (UInt32)1 << (BlockSizeLog + CompressionUnit), and a crafted image with ClusterSizeLog >= 28 and CompressionUnit == 4 drives the exponent to 32, which is undefined behavior and collapses on x86/x64 so _inBuf is allocated as 1 byte. ReadStream_FALSE then writes up to 256 MB of attacker-controlled data into that 1-byte buffer in 64 KB iterations, and because the CInStream object sits only 304 bytes after _inBuf, its vtable pointer is overwritten and the next dispatched call achieves a vtable hijack. On 32-bit builds the overflow is unconditionally reached; on 64-bit it requires the parallel 8 GB _outBuf allocation to succeed, otherwise failing closed to denial of service. The NTFS handler is enabled by default in stock 7z.dll and, via signature-based fallback matching "NTFS " at offset 3, will open a crafted image regardless of file extension during extraction or testing. Version 26.01 fixes the issue.
+
+10. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2023-52169
+CVSS alappontszám: 8.2 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H)
+EPSS: 0.98%   CISA KEV: nem   Javított verzió: 24.01
+Leírás: The NtfsHandler.cpp NTFS handler in 7-Zip before 24.01 (for 7zz) contains an out-of-bounds read that allows an attacker to read beyond the intended buffer. The bytes read beyond the intended buffer are presented as a part of a filename listed in the file system image. This has security relevance in some known web-service use cases where untrusted users can upload files and have them extracted by a server-side 7-Zip process.
+
+11. TALÁLAT
+Csomag: mio 0.7.14
+Fájlhely: /third_party/rust/profiling/Cargo.lock
+Azonosító: CVE-2024-27308
+CVSS alappontszám: 9.1 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H)
+EPSS: 0.88%   CISA KEV: nem   Javított verzió: 0.8.11
+Leírás: Mio is a Metal I/O library for Rust. When using named pipes on Windows, mio will under some circumstances return invalid tokens that correspond to named pipes that have already been deregistered from the mio registry. The impact of this vulnerability depends on how mio is used. For some applications, invalid tokens may be ignored or cause a warning or a crash. On the other hand, for applications that store pointers in the tokens, this vulnerability may result in a use-after-free. For users of Tokio, this vulnerability is serious and can result in a use-after-free in Tokio. The vulnerability is Windows-specific, and can only happen if you are using named pipes. Other IO resources are not affected. This vulnerability has been fixed in mio v0.8.11. All versions of mio between v0.7.2 and v0.8.10 are vulnerable. Tokio is vulnerable when you are using a vulnerable version of mio AND you are using at least Tokio v1.30.0. Versions of Tokio prior to v1.30.0 will ignore invalid tokens, so they are not vulnerable. Vulnerable libraries that use mio can work around this issue by detecting and ignoring invalid tokens.
+
+12. TALÁLAT
+Csomag: mako 1.2.4
+Fájlhely: /gfx/wr/ci-scripts/requirements.txt
+Azonosító: CVE-2026-44307
+CVSS alappontszám: nincs adat
+EPSS: 0.74%   CISA KEV: nem   Javított verzió: 1.3.12
+Leírás: Mako is a template library written in Python. Prior to 1.3.12, on Windows, a URI using backslash traversal (e.g. \..\..\ secret.txt) bypasses the directory traversal check in Template.__init__ and the posixpath-based normalization in TemplateLookup.get_template(), allowing reads of files outside the configured template directory. This vulnerability is fixed in 1.3.12.
+
+13. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2026-14266
+CVSS alappontszám: 7.8 (CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H)
+EPSS: 0.74%   CISA KEV: nem   Javított verzió: 26.02
+Leírás: 7-Zip XZ Decompression Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of 7-Zip. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the processing of XZ chunked data. Crafted XZ-compressed data can trigger an overflow of a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-30169.
+
+14. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2025-53816
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.73%   CISA KEV: nem   Javított verzió: 25.00
+Leírás: 7-Zip is a file archiver with a high compression ratio. Zeroes written outside heap buffer in RAR5 handler may lead to memory corruption and denial of service in versions of 7-Zip prior to 25.0.0. Version 25.0.0 contains a fix for the issue.
+
+15. TALÁLAT
+Csomag: requests 2.21.0
+Fájlhely: /third_party/application-services/automation/symbols-generation/requirements.txt
+Azonosító: CVE-2024-47081
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N)
+EPSS: 0.98%   CISA KEV: nem   Javított verzió: 2.32.4
+Leírás: Requests is a HTTP library. Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs. Users should upgrade to version 2.32.4 to receive a fix. For older versions of Requests, use of the .netrc file can be disabled with `trust_env=False` on one's Requests Session.
+
+16. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/7zr.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe
+Azonosító: CVE-2025-53817
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.71%   CISA KEV: nem   Javított verzió: 25.00
+Leírás: 7-Zip is a file archiver with a high compression ratio. 7-Zip supports extracting from Compound Documents. Prior to version 25.0.0, a null pointer dereference in the Compound handler may lead to denial of service. Version 25.0.0 contains a fix cor the issue.
+
+17. TALÁLAT
+Csomag: quinn-proto 0.11.13
+Fájlhely: /third_party/rust/breakpad-symbols/Cargo.lock, /third_party/rust/minidump-unwind/Cargo.lock
+Azonosító: CVE-2026-31812
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L)
+EPSS: 0.52%   CISA KEV: nem   Javított verzió: 0.11.14
+Leírás: Quinn is a pure-Rust, async-compatible implementation of the IETF QUIC transport protocol. Prior to 0.11.14, a remote, unauthenticated attacker can trigger a denial of service in applications using vulnerable quinn versions by sending a crafted QUIC Initial packet containing malformed quic_transport_parameters. In quinn-proto parsing logic, attacker-controlled varints are decoded with unwrap(), so truncated encodings cause Err(UnexpectedEnd) and panic. This is reachable over the network with a single packet and no prior trust or authentication. This vulnerability is fixed in 0.11.14.
+
+18. TALÁLAT
+Csomag: futures-task 0.3.4
+Fájlhely: /third_party/rust/debug_tree/Cargo.lock
+Azonosító: CVE-2020-35906
+CVSS alappontszám: 7.8 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+EPSS: 0.5%   CISA KEV: nem   Javított verzió: 0.3.6
+Leírás: An issue was discovered in the futures-task crate before 0.3.6 for Rust. futures_task::waker may cause a use-after-free in a non-static type situation.
+
+19. TALÁLAT
+Csomag: zip 2.4.2
+Fájlhely: /third_party/rust/zip/Cargo.lock, /Cargo.lock
+Azonosító: CVE-2026-115909
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.46%   CISA KEV: nem   Javított verzió: 9.0.0
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 1.3.0 until 9.0.0, ZipArchive::extract in src/read/mod.rs calls Vec::with_capacity for a symbolic link target using the attacker-controlled ZIP64 uncompressed_size before reading entry data. A small archive can request an impossible capacity, causing the infallible allocation path to abort the process before the entry is validated. The failure cannot be contained with catch_unwind or a worker thread, allowing repeated denial of service in archive-processing applications. This issue is fixed in version 9.0.0.
+
+20. TALÁLAT
+Csomag: zip 7.2.0
+Fájlhely: /third_party/rust/minidump-writer/Cargo.lock
+Azonosító: CVE-2026-115909
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.46%   CISA KEV: nem   Javított verzió: 9.0.0
+Leírás: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 1.3.0 until 9.0.0, ZipArchive::extract in src/read/mod.rs calls Vec::with_capacity for a symbolic link target using the attacker-controlled ZIP64 uncompressed_size before reading entry data. A small archive can request an impossible capacity, causing the infallible allocation path to abort the process before the entry is validated. The failure cannot be contained with catch_unwind or a worker thread, allowing repeated denial of service in archive-processing applications. This issue is fixed in version 9.0.0.

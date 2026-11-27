@@ -1,0 +1,99 @@
+1\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rand 0.8.5 csak harmadik féltől származó Rust-csomagok Cargo.lock fájljaiban szerepel, ami nem bizonyítja a futásidejű érintettséget. A sérülékenység kihasználásához egyedi logger használata szükséges, amelyről nincs információ. A Firefox korlátozott, belső használata csökkenti a kitettséget.
+
+2\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rand 0.9.0 kizárólag külső Rust-csomagok Cargo.lock fájljaiban található meg, ezért nem igazolt, hogy a futó Firefox használja. Az egyedi logger alkalmazásáról nincs információ. A tényleges érintettség függőségelemzéssel tisztázandó.
+
+3\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rand 0.9.1 harmadik féltől származó Rust-függőségek Cargo.lock fájljaiban szerepel. Nem ismert, hogy a sérülékeny kód bekerül-e a futó Firefoxba, illetve használatban van-e a hibát kiváltó egyedi logger. A korlátozott böngészőhasználat miatt a várható kitettség alacsony.
+
+4\. Azonosító: GHSA-cq8v-f236-94qc\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rand 0.9.2 jelenléte csak külső Rust-csomagok Cargo.lock fájljaiban igazolt. A sérülékenység speciális loggerhasználat mellett jelentkezik, amelynek megléte nem ismert. Ellenőrizni kell, hogy a csomag futásidőben része-e a Firefoxnak.
+
+5\. Azonosító: GHSA-mc8h-8q98-g5hr\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A remove_dir_all 0.5.3 kizárólag külső Rust-csomagok Cargo.lock fájljaiban szerepel, így futásidejű jelenléte nem bizonyított. A TOCTOU-hiba kihasználásához megfelelő fájlrendszer-hozzáférés és versenyhelyzet szükséges. Nem ismert, hogy ilyen támadási feltételek fennállnak-e az operátori munkaállomáson.
+
+6\. Azonosító: GHSA-h2v8-394m-p7vv\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.21.12 csak a minreq Cargo.lock fájljában szerepel, ezért a futásidejű érintettség nem igazolt. A memóriakimerítéssel járó hiba a rendelkezésre állást veszélyeztetheti, de a megadott SCADA-kapcsolat HTTP-t használ. Ellenőrizni kell, hogy a sérülékeny TLS-funkció egyáltalán használatban van-e.
+
+7\. Azonosító: GHSA-w44r-93j7-qv28\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység TLS-kulcscserét érint, miközben a Firefox és a SCADA-szerver között HTTP-kommunikáció történik. A rustls 0.21.12 jelenléte csak egy külső csomag Cargo.lock fájljában igazolt. Nem ismert, hogy a Firefox futás közben használja-e az érintett TLS-implementációt.
+
+8\. Azonosító: GHSA-h2v8-394m-p7vv\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.23.31 a syn csomag Cargo.lock fájljában található, ami nem bizonyítja a futó böngésző érintettségét. A sérülékenység TLS-tanúsítványok feldolgozásakor okozhat memóriakimerülést. A leírt SCADA-kapcsolat HTTP-alapú, ezért a kihasználhatóság nem igazolt.
+
+9\. Azonosító: GHSA-w44r-93j7-qv28\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.23.31 csak a syn csomag Cargo.lock fájljában szerepel. A TLS-kulcscserét érintő hiba a megadott HTTP-alapú SCADA-kommunikációban nem használható ki. A tényleges futásidejű jelenlétet azonban ellenőrizni kell.
+
+10\. Azonosító: GHSA-h2v8-394m-p7vv\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.23.34 harmadik féltől származó Rust-csomagok Cargo.lock fájljaiban található. A memóriakimerítést okozó TLS-tanúsítványfeldolgozási hiba rendelkezésre állási kockázatot jelenthet, de a leírt böngészőkapcsolat HTTP-t használ. A futásidejű jelenlét és a sérülékeny funkció használata nem ismert.
+
+11\. Azonosító: GHSA-w44r-93j7-qv28\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.23.34 csak külső Rust-csomagok Cargo.lock fájljaiban szerepel. A TLS-kulcscsere gyengítésére alkalmas sérülékenység nem érinti közvetlenül a megadott HTTP-kommunikációt. A csomag tényleges futásidejű használatáról nincs információ.
+
+12\. Azonosító: GHSA-h2v8-394m-p7vv\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.23.42 a minidump-writer és a h2 csomagok Cargo.lock fájljaiban szerepel, futásidejű jelenléte nem bizonyított. A sérülékenység TLS-tanúsítványfeldolgozással kapcsolatos memóriakimerítést okozhat. A Firefox kizárólag belső HTTP-alapú SCADA-felületet használ, ezért a kitettség várhatóan alacsony.
+
+13\. Azonosító: GHSA-w44r-93j7-qv28\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls 0.23.42 csak külső Rust-csomagok Cargo.lock fájljaiban szerepel. A sérülékenység TLS-kulcscseréhez kapcsolódik, amely nem része a megadott HTTP-alapú SCADA-kapcsolatnak. A futásidejű használatot külön kell ellenőrizni.
+
+14\. Azonosító: GHSA-965h-392x-2mh5\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.101.7 csak a minreq Cargo.lock fájljában található meg. A sérülékenység TLS-tanúsítványok URI-névkorlátozásainak ellenőrzését érinti, miközben a SCADA-kapcsolat HTTP-t használ. Nem igazolt, hogy az érintett tanúsítványellenőrzési funkció futás közben használatban van.
+
+15\. Azonosító: GHSA-xgp8-3hg3-c2mh\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.101.7 csak külső Rust-csomag Cargo.lock fájljában szerepel. A wildcard tanúsítványnevek ellenőrzésének hibája a megadott HTTP-kommunikáció szempontjából nem közvetlenül releváns. A futásidejű érintettség és a sérülékeny funkció használata nem ismert.
+
+16\. Azonosító: GHSA-965h-392x-2mh5\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.103.4 a syn csomag Cargo.lock fájljában szerepel, ezért futásidejű jelenléte nem bizonyított. A hiba TLS-tanúsítványok URI-névkorlátozásainak ellenőrzését érinti. A megadott SCADA-kommunikáció HTTP-alapú, így a közvetlen kitettség alacsony.
+
+17\. Azonosító: GHSA-xgp8-3hg3-c2mh\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.103.4 csak a syn Cargo.lock fájljában található meg. A sérülékenység speciális TLS-tanúsítványok wildcard névkorlátozásainak ellenőrzésére vonatkozik, amely nem része a leírt HTTP-kapcsolatnak. A tényleges futásidejű érintettség ellenőrzést igényel.
+
+18\. Azonosító: GHSA-965h-392x-2mh5\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.103.7 kizárólag az icu_calendar Cargo.lock fájljában szerepel. A TLS-tanúsítványok URI-névkorlátozásainak hibás ellenőrzése a megadott HTTP-alapú SCADA-kommunikációban nem jelent közvetlen kockázatot. Nem ismert, hogy a sérülékeny kód része-e a futó böngészőnek.
+
+19\. Azonosító: GHSA-xgp8-3hg3-c2mh\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.103.7 csak az icu_calendar Cargo.lock fájljában található meg. A wildcard tanúsítványnevek ellenőrzését érintő hiba nem kapcsolódik közvetlenül a Firefox megadott HTTP-alapú használatához. A futásidejű jelenlét és a kihasználhatóság nem bizonyított.
+
+20\. Azonosító: GHSA-965h-392x-2mh5\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A rustls-webpki 0.103.8 a minidump-unwind és a breakpad-symbols csomagok Cargo.lock fájljaiban szerepel, ami nem igazolja a futásidejű jelenlétét. A sérülékenység TLS-tanúsítványok URI-névkorlátozásainak ellenőrzését érinti, miközben a megadott SCADA-kapcsolat HTTP-alapú. A tényleges érintettség függőségelemzéssel tisztázandó.

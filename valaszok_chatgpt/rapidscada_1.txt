@@ -1,0 +1,49 @@
+**1. Azonosító:** CVE-2024-30105\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység szolgáltatásmegtagadást okozhat, ami veszélyeztetheti a SCADA-szerver rendelkezésre állását. A csomag az InfluxDB archiváló modul függőségei között szerepel, de nem ismert, hogy a modul használatban van-e, és feldolgoz-e támadó által befolyásolható adatokat.
+
+**2. Azonosító:** CVE-2024-38095\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: magas\
+Indoklás: A hálózaton kihasználható DoS-sérülékenység veszélyeztetheti a kritikus SCADA-szerver rendelkezésre állását. A csomag OPC UA modulokban található, amelyek használatáról és hálózati elérhetőségéről nincs információ, ezért az érintettséget ellenőrizni kell.
+
+**3. Azonosító:** CVE-2026-84008\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység hálózati DoS-tes támadást tehet lehetővé, ami a SCADA-szerver rendelkezésre állása szempontjából jelentős. A csomag adatbázis-importáló, -exportáló és közös adatbázis-komponensekben szerepel, de nem ismert, hogy a sérülékeny kód fut-e, illetve hálózaton keresztül elérhető-e.
+
+**4. Azonosító:** CVE-2026-84008\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: Ugyanaz a DoS-sérülékenység érinti a System.Security.Cryptography.Pkcs 9.0.4-es verzióját is. A MultiDb komponens futásidejű használata és a sérülékeny funkció hálózati elérhetősége nem ismert, ezért tényleges kockázata vizsgálatot igényel.
+
+**5. Azonosító:** CVE-2026-70162\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A leírás szerint speciálisan kialakított webes kérésekkel DoS idézhető elő, a SCADA-szerver HTTP-felülete pedig elérhető az operátori hálózatból. Ugyanakkor a jelzett csomag adatbázis-modulokban található, és nem bizonyított, hogy a webes kérések elérik a sérülékeny kódot.
+
+**6. Azonosító:** CVE-2026-70162\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység a SCADA-szerver rendelkezésre állását veszélyeztetheti, amennyiben a támadó webes kérésekkel eléri az érintett funkciót. A System.Security.Cryptography.Pkcs 9.0.4 a MultiDb komponensben szerepel, de nincs információ a sérülékeny kód futásidejű használatáról és HTTP-felülettel való kapcsolatáról.
+
+**7. Azonosító:** CVE-2024-42512\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: magas\
+Indoklás: A sérülékenység az alkalmazáshitelesítés megkerülését teszi lehetővé, ami a kritikus SCADA-szerveren súlyos biztonsági következményekkel járhat. Kihasználásához azonban a Basic128Rsa15 biztonsági házirend engedélyezése szükséges, és sem ennek állapota, sem az OPC UA modulok használata nem ismert.
+
+**8. Azonosító:** CVE-2024-45526\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A sérülékenység érvénytelen hitelesítő adatokkal küldött kérések révén fokozatos teljesítményromlást okozhat az OPC UA szerveren. A kihasználhatóság attól függ, hogy az OPC UA szervermodul működik-e, és elérhető-e a támadó számára, amiről nincs információ.
+
+**9. Azonosító:** CVE-2024-45302\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A CRLF-injektálás csak akkor használható ki, ha támadó által befolyásolható érték kerül a RestSharp által összeállított HTTP-fejlécbe. A csomag az InfluxDB archiváló modulban szerepel, amelynek használata és a szükséges támadási feltétel teljesülése nem ismert.
+
+**10. Azonosító:** GHSA-qm9f-c3v9-wphv\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A találat az OPC UA .NET Standard Stack biztonsági problémáját jelzi, de nem tartalmaz elegendő információt a konkrét támadási feltételekről. Az OPC UA modulok használata nem ismert, és a megadott javított verziószámot is ellenőrizni kell az érintettség megállapításához.

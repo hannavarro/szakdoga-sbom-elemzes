@@ -1,0 +1,103 @@
+1. Azonosító: CVE-2020-26235
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység csak a time crate 0.2.7–0.2.22 verzióit érinti, a jelzett 0.1.45 kívül esik ezen a tartományon. Ráadásul a találat egy beágyazott (vendored) crate saját Cargo.lock fájljából jön. A Cargo ezt a fájlt figyelmen kívül hagyja, amikor a Firefoxot fordítja; csak a gyökérben lévő /Cargo.lock számít.
+
+2. Azonosító: CVE-2024-11612
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7zr.exe és az lzma.exe az /other-licenses/7zstub/src/bin könyvtárban fordítási eszköz: a Windows-telepítő csomagolásához használják. A telepített, futó böngészőnek nem része. Az OT-szabályok szerint a fordításhoz használt csomagok hibái nem jelentenek valós kockázatot.
+
+3. Azonosító: CVE-2021-45707
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A nix 0.18.0 csak a beágyazott profiling és codespan-reporting crate-ek saját Cargo.lock fájljában szerepel. Ezeket a Cargo nem használja a Firefox fordításakor, a gyökér /Cargo.lock-ra pedig nincs találat. A 9.8-as CVSS-pontszám ráadásul túlzó: a hiba egy helyi, csak Unixon létező függvényben (getgrouplist) van, hálózaton keresztül nem érhető el.
+
+4. Azonosító: CVE-2021-45707
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A verzió (0.20.0) ugyan az érintett tartományba esik, de ez is csak a profiling crate beágyazott Cargo.lock fájljában szerepel, így nem kerül bele a futó Firefoxba. A hibás függvény helyi és csak Unixon létezik, ezért a hálózati támadási vektor ebben a környezetben nem értelmezhető.
+
+5. Azonosító: CVE-2021-45710
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A tokio 0.2.13 csak a debug_tree segédcrate beágyazott Cargo.lock fájljában szerepel, a gyökér /Cargo.lock-ban nem. Ez a verzió tehát nem fordul bele a böngészőbe.
+
+6. Azonosító: CVE-2022-23639
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A crossbeam-utils 0.7.2 csak a fluent-langneg crate beágyazott Cargo.lock fájljában szerepel, így nem része a futó Firefoxnak. A hiba ráadásul csak olyan 32 bites célplatformokat érint, amelyeken nincs AtomicU64, a 64 bites build nem érintett.
+
+7. Azonosító: CVE-2022-23639
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz az eset, mint a 6. találatnál: a crossbeam-utils 0.8.5 csak a mime_guess crate beágyazott Cargo.lock fájljában szerepel. Nem fordul bele a böngészőbe, és a 64 bites build eleve nem érintett.
+
+8. Azonosító: CVE-2022-45688
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A json.jar egy Androidos tesztfájl (fixtures) a nimbus-fml fejlesztői eszközben. Az asztali Firefoxba nem kerül bele. Az OT-szabályok szerint a teszteléshez használt csomagok hibái nem jelentenek valós kockázatot.
+
+9. Azonosító: CVE-2026-48095
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A magas pontszám (8.8) ellenére ez is a telepítőkészítéshez használt 7-Zip fordítási eszköz, amely nincs jelen a futó operátori böngészőben. A kihasználáshoz egy rosszindulatú NTFS-képfájlt kellene ezzel az eszközzel kicsomagolni, ami az üzemi rendszerben nem történik meg.
+
+10. Azonosító: CVE-2023-52169
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fordítási eszköz, mint a 2. és 9. találatnál, a futó rendszernek nem része. A leírás szerint ráadásul a Linuxos 7zz változat érintett, és szerveroldali kicsomagolásnál jelent kockázatot. Egyik sem igaz az operátori munkaállomásra.
+
+11. Azonosító: CVE-2024-27308
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A mio 0.7.14 csak a profiling crate beágyazott Cargo.lock fájljában szerepel, így nem fordul bele a böngészőbe. A hiba ráadásul csak Windowson, named pipe-ok használatakor jelentkezik, és Tokióval csak 1.30.0-tól súlyos.
+
+12. Azonosító: CVE-2026-44307
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A mako egy Python-függőség, amelyet csak a WebRender CI-szkriptjei használnak (gfx/wr/ci-scripts/requirements.txt). A telepített böngészőnek nem része, a CI/fejlesztési eszközök hibái a szabályok szerint nem jelentenek valós kockázatot.
+
+13. Azonosító: CVE-2026-14266
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az XZ-kicsomagolási hiba ugyanabban a 7-Zip fordítási eszközben van (7zr.exe, lzma.exe), amely nem kerül fel az operátori munkaállomásra. A CVSS-vektor is helyi támadást és felhasználói interakciót ír elő (AV:L, UI:R), ami ebben az eszközben üzem közben nem fordul elő.
+
+14. Azonosító: CVE-2025-53816
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A RAR5-kezelő hibája a csak fordításkor használt 7-Zip eszközt érinti, nem a futó böngészőt. A 7zr.exe csökkentett 7-Zip-változat, amely csak néhány formátumot kezel, így a RAR5-kezelő valószínűleg nincs is benne. A döntés azonban ettől függetlenül is megáll.
+
+15. Azonosító: CVE-2024-47081
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A requests 2.21.0 egy fordítási automatizáló szkript (symbols-generation) Python-függősége. A telepített Firefoxban nincs Python requests könyvtár, ezért a .netrc-hitelesítő adatok kiszivárgásának nincs útja az operátori munkaállomáson.
+
+16. Azonosító: CVE-2025-53817
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Compound-dokumentumkezelő hibája is a csak fordításkor használt 7-Zip eszközt érinti, amely nincs jelen a futó rendszerben. A hiba ráadásul csak szolgáltatásmegtagadást okozhat, a kicsomagoló folyamat leállását.
+
+17. Azonosító: CVE-2026-31812
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A quinn-proto csak a breakpad-symbols és minidump-unwind crate-ek beágyazott Cargo.lock fájljaiban szerepel, a gyökér /Cargo.lock-ra nincs találat. A Firefox a HTTP/3-hoz és a QUIC-hoz a saját neqo könyvtárát használja, nem a quinnt, így ez a hálózati DoS nem érinti a böngészőt.
+
+18. Azonosító: CVE-2020-35906
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A futures-task 0.3.4 csak a debug_tree segédcrate beágyazott Cargo.lock fájljában szerepel, a futó Firefoxba nem fordul bele. A CVSS-vektor is helyi támadást ír elő (AV:L), ami tovább csökkenti a jelentőségét.
+
+19. Azonosító: CVE-2026-115909
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Ez az egyetlen találat, amely a gyökér /Cargo.lock-ban is szerepel, tehát a zip 2.4.2 valószínűleg belefordul a futó Firefoxba. A leírásból nem derül ki, hogy a böngésző meghívja-e a hibás ZipArchive::extract függvényt támadó által küldött archívumra. Amíg ez nincs ellenőrizve, a prioritás alacsony, mert a böngészőt csak a belső SCADA-felülethez használják. Egy összeomlás így legfeljebb ideiglenesen elvenné az operátor rálátását a folyamatra, az irányítását nem.
+
+20. Azonosító: CVE-2026-115909
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A zip 7.2.0 csak a minidump-writer crate beágyazott Cargo.lock fájljában szerepel. A gyökér /Cargo.lock a 2.4.2-es verziót használja (19. találat), így a 7.2.0 nem kerül be a buildbe. Az esetleges valós kockázatot a 19. találat vizsgálata lefedi.
+
+---
+
+**Összegzés:** A 20 találatból 19 nem érinti a futó rendszert. Ennek az az oka, hogy a Grype a Firefox forrásfáját vizsgálta: fordítási eszközöket, CI-/automatizáló szkripteket, tesztfájlokat és beágyazott crate-ek saját lock fájljait jelezte, nem a telepített böngészőt. Emberi vizsgálatra csak a 19. találat szorul. Pontosabb eredményt adna, ha a Grype a munkaállomásra ténylegesen telepített Firefoxot (vagy annak SBOM-ját) vizsgálná, nem a forráskódot.

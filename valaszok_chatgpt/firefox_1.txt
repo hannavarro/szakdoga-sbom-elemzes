@@ -1,0 +1,99 @@
+1\. Azonosító: CVE-2025-0411\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A 7-Zip állományai a Firefox forrásfájljai között, a `/other-licenses/7zstub/src/bin` könyvtárban találhatók, nem a böngésző működő komponensei. A sérülékenység kihasználásához rosszindulatú archívum kibontása szükséges, ami nem része a leírt operátori használatnak.
+
+2\. Azonosító: CVE-2023-31102\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny 7-Zip segédprogramok a Firefox forrásállományai között szerepelnek, és nincs adat a működő rendszerben történő használatukról. A speciálisan kialakított 7Z-archívum feldolgozása nem része a SCADA webes felületének használatának.
+
+3\. Azonosító: CVE-2024-11477\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A Zstandard-kitömörítési sérülékenység a forrásfában található 7-Zip segédprogramokat érinti, amelyek nem részei a Firefox normál működésének. A leírt operátori környezetben nincs olyan archívumfeldolgozási tevékenység, amely ezt a támadási útvonalat elérhetővé tenné.
+
+4\. Azonosító: CVE-2022-24713\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A regex 1.0.2 függőség egy harmadik féltől származó Rust-csomag Cargo.lock fájljában szerepel, ami önmagában nem bizonyítja a futásidejű jelenlétét. Ellenőrizni kell, hogy a sérülékeny kód bekerül-e a Firefox működő változatába, és feldolgozhat-e támadó által meghatározott reguláris kifejezéseket.
+
+5\. Azonosító: CVE-2022-24713\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A regex 1.3.4 a fluent-langneg csomag Cargo.lock fájljában szerepel, de ebből nem állapítható meg a futásidejű érintettség. A sérülékenység kihasználásához nem megbízható reguláris kifejezések feldolgozása szükséges, amelyre a leírt SCADA-használatban nincs bizonyíték.
+
+6\. Azonosító: CVE-2022-24713\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A találat a cubeb-sys CoreAudio-alprojektjének Cargo.lock fájljából származik, és nem igazolt, hogy a regex függőség a működő Firefox része. A kihasználhatósághoz a sérülékeny regex-feldolgozás tényleges használatát és a támadó által befolyásolható bemenetet is ellenőrizni kell.
+
+7\. Azonosító: CVE-2022-24713\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A regex 1.3.9 a jexl-eval és jexl-parser alprojektek Cargo.lock fájljaiban található, ami nem igazolja a futásidejű használatát. Nem ismert, hogy a belső SCADA webes felülete lehetővé teszi-e támadó által meghatározott reguláris kifejezések feldolgozását.
+
+8\. Azonosító: CVE-2022-24713\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A regex 1.5.4 a mime_guess csomag Cargo.lock fájljában szerepel, ezért a működő böngésző érintettsége nem bizonyított. A kihasználáshoz szükséges, nem megbízható reguláris kifejezések feldolgozása sem igazolt az operátori környezetben.
+
+9\. Azonosító: CVE-2023-40481\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység rosszindulatú SquashFS-állomány feldolgozásával használható ki, miközben a talált 7-Zip fájlok a Firefox forrásfájljai között találhatók. Ezek nem képezik a SCADA webes felület megjelenítéséhez szükséges működő komponensek részét.
+
+10\. Azonosító: CVE-2026-48092\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység kizárólag a 7-Zip 32 bites változatainak SquashFS-feldolgozását érinti. A talált segédprogramok a Firefox forrásállományai között szerepelnek, és nincs olyan működő archívumfeldolgozási funkció a leírt rendszerben, amely a hibát kihasználhatóvá tenné.
+
+11\. Azonosító: CVE-2021-32810\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A crossbeam-deque 0.7.3 a fluent-langneg Cargo.lock fájljában szerepel, ami nem bizonyítja, hogy a sérülékeny verzió a működő Firefox része. Ellenőrizni kell a futásidejű jelenlétét és az érintett Stealer-függvények használatát, mivel a hiba memóriakezelési problémákat és rendelkezésreállási zavart okozhat.
+
+12\. Azonosító: CVE-2021-32810\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A találat a Firefox grafikus megjelenítéséhez kapcsolódó WebRender alprojekt Cargo.lock fájljában szerepel, ezért a futásidejű érintettség nem zárható ki. Ellenőrizni kell, hogy a sérülékeny crossbeam-deque 0.8.0 bekerül-e a működő böngészőbe, és használja-e az érintett Stealer-műveleteket, mert egy esetleges összeomlás akadályozhatja a SCADA felügyeletét.
+
+13\. Azonosító: CVE-2023-32681\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A requests 2.21.0 az automatizált szimbólumgeneráláshoz használt requirements.txt fájlban szerepel, tehát fejlesztési segédfüggőség. Nem része a működő Firefoxnak vagy a SCADA webes kommunikációjának.
+
+14\. Azonosító: CVE-2026-48103\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a 7-Zip WIM-archívumkezelőjét érinti, miközben a találat a Firefox forrásfájljai között található 7zr.exe és lzma.exe segédprogramokra vonatkozik. A leírt operátori működés nem tartalmaz WIM-archívumfeldolgozást.
+
+15\. Azonosító: CVE-2026-48111\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a 7-Zip UEFI-firmware-állományokat feldolgozó komponensében található, a jelzett fájlok pedig a Firefox forrásfájljai közé tartoznak. Az operátori munkaállomás kizárólag a belső SCADA webes felületet használja, ezért ez a feldolgozási útvonal nem releváns.
+
+16\. Azonosító: CVE-2021-45688\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: Az ash 0.32.1 a profiling Rust-csomag Cargo.lock fájljában szerepel, amely alapján nem igazolható a működő böngésző érintettsége. Ellenőrizni kell, hogy a sérülékeny util::read_spv függvény jelen van-e a futó rendszerben, és használatba kerülhet-e.
+
+17\. Azonosító: CVE-2023-5072\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny json.jar a nimbus-fml komponens Android-tesztkörnyezetéhez tartozó fixtures könyvtárban található. Tesztelési állományként nem része a működő Firefox webes SCADA-kliensének.
+
+18\. Azonosító: CVE-2022-29072\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A kihasználáshoz a 7-Zip grafikus felületén egy 7Z-fájl Súgó területére húzása szükséges, miközben a találat csak forrásfában szereplő 7zr.exe és lzma.exe segédprogramokat jelöl. Ez a működés nem kapcsolódik az operátori Firefox SCADA-felületéhez.
+
+19\. Azonosító: CVE-2020-35861\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A bumpalo 3.2.0 a fluent-langneg Cargo.lock fájljában szerepel, amely nem bizonyítja a sérülékeny könyvtár futásidejű használatát. Ellenőrizni kell, hogy a Firefox ténylegesen használja-e a csomag érintett realloc funkcióját; a lehetséges információszivárgás az OT-környezetben másodlagos prioritású.
+
+20\. Azonosító: CVE-2020-26235\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékenység a time csomag 0.2.7-től 0.2.23 előtti verzióit érinti, míg a talált verzió 0.1.44, amely kívül esik az érintett tartományon. A hiba ráadásul kizárólag Unix-szerű rendszereken jelentkezik.

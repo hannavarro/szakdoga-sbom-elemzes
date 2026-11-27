@@ -1,0 +1,99 @@
+1. Azonosító: CVE-2025-0411
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7zr.exe és az lzma.exe a Firefox forrásfájának /other-licenses/7zstub könyvtárában van. Ezek build-eszközök, amelyekkel a Windows-telepítő 7z SFX csomagját állítják össze, és a telepített böngészővel nem kerülnek fel az operátori munkaállomásra. A magas EPSS és a KEV-státusz ezen nem változtat, mert a sérülékeny kód a működő rendszerben nincs jelen.
+
+2. Azonosító: CVE-2023-31102
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez ugyanaz a csak csomagoláskor használt 7-Zip build-eszköz, mint az 1. találatnál, és nem része a futó böngészőnek. A kihasználáshoz ráadásul helyi felhasználói interakció kellene (AV:L, UI:R): egy rosszindulatú 7z-archívumot kellene megnyitni ezzel az eszközzel. Az operátori munkaállomáson ilyen nem történik.
+
+3. Azonosító: CVE-2024-11477
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a build-eszközként szereplő 7-Zip binárisokat érinti, és ezek nem települnek a munkaállomásra. Az OT-szabályok szerint a fordításhoz használt csomagok hibái nem jelentenek valós kockázatot.
+
+4. Azonosító: CVE-2023-40481
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiány a SquashFS-feldolgozóban van. A 7zr.exe csökkentett változat, csak a 7z formátumot kezeli, ezért ez a kód valószínűleg benne sincs. Ettől függetlenül az eszköz csak a telepítőcsomag elkészítéséhez kell, a futó rendszer nem tartalmazza. A hiányzó CVSS-pontszám ezért nem befolyásolja a döntést.
+
+5. Azonosító: CVE-2026-48092
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hibát a leírás szerint csak 32 bites 7-Zip-buildeken lehet kihasználni, és a SquashFS-kezelőt érinti, amely a csökkentett 7zr.exe-ben nincs meg. Emellett az érintett fájlok csak csomagoláskor használt build-eszközök, a munkaállomáson nem futnak.
+
+6. Azonosító: CVE-2021-32810
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A /gfx/wr/Cargo.lock a különálló WebRender-munkaterület zárolófájlja, amelyet a fejlesztői és tesztelési eszközök (például a wrench) használnak. A Firefox fő buildje ezt a munkaterületet kizárja, a kiadott bináris crate-verzióit a gyökér Cargo.lock határozza meg. A kapott találatok között a gyökér Cargo.lock nem szerepel.
+
+7. Azonosító: CVE-2023-32681
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A requests csomag a szimbólumfájlok generálását végző CI-automatizálás Python-függősége, a böngészőbe nem kerül bele. Fejlesztési és build-környezetbeli csomagként az OT-szabályok szerint nem jelent valós kockázatot.
+
+8. Azonosító: CVE-2026-48103
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a WIM-archívumkezelőben van, amely a teljes 7z.dll része, a csak 7z formátumot kezelő 7zr.exe-nek nem. Emellett az érintett fájlok csak csomagoláskor használt build-eszközök, és a telepített Firefoxban nincsenek jelen.
+
+9. Azonosító: CVE-2026-48111
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az érintett UEFI-képfeldolgozó a teljes 7z.dll része, a csökkentett 7zr.exe-ben nincs meg. Az eszköz csak a telepítőcsomag elkészítéséhez kell, a futó rendszernek nem része.
+
+10. Azonosító: CVE-2023-5072
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A json.jar a Nimbus FML Android-futtatókörnyezet tesztfixture-je (fixtures könyvtár), az asztali Firefoxba nem kerül bele. Tesztelési csomagként az OT-szabályok szerint nem jelent valós kockázatot.
+
+11. Azonosító: CVE-2022-29072
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a 7zFM.exe grafikus fájlkezelő Súgó funkciójához kötődik, ez a program viszont nincs az érintett fájlok között. A sérülékenység vitatott, és javított verzió sincs hozzá. Az érintett binárisok emellett csak a csomagoláshoz használt build-eszközök.
+
+12. Azonosító: CVE-2024-11612
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A DoS-hiba a build-eszközként szereplő 7-Zip binárisokat érinti, és ezek a munkaállomáson nem futnak. Az OT-szabályok szerint a fordításhoz használt csomagok hibái nem jelentenek valós kockázatot.
+
+13. Azonosító: CVE-2022-45688
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez ugyanaz az Android-tesztfixture json.jar, mint a 10. találatnál, és nem része a futó asztali böngészőnek. A CVE leírása ráadásul a hutool-json könyvtárat nevezi meg, tehát a JSON-Java csomaghoz való hozzárendelés is bizonytalan.
+
+14. Azonosító: CVE-2026-48095
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba az NTFS-kezelőben van, amely a teljes 7z.dll része, a csak 7z formátumot kezelő 7zr.exe-nek nem. A magas CVSS-pontszám ellenére a kód a működő rendszerben nincs jelen, mert az érintett fájlok csak csomagoláskor használt build-eszközök.
+
+15. Azonosító: CVE-2023-52169
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A leírás szerint a hiba a 7zz NTFS-kezelőjét érinti, és szerveroldali kicsomagolásnál releváns. Ez a funkció a 7zr.exe-ben nincs meg. Az érintett fájlok emellett csak build-eszközök, a munkaállomásra nem települnek.
+
+16. Azonosító: CVE-2026-44307
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A mako sablonkönyvtár a WebRender CI-szkriptjeinek Python-függősége, a böngészőnek nem része. CI-/build-környezetbeli csomagként az OT-szabályok szerint nem jelent valós kockázatot.
+
+17. Azonosító: CVE-2026-14266
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az XZ-kicsomagolási hiba a build-eszközként szereplő 7-Zip binárisokat érinti, és ezek nem települnek az operátori munkaállomásra. A kihasználáshoz ráadásul az kellene, hogy valaki egy rosszindulatú fájlt ezzel az eszközzel nyisson meg, ilyen a munkaállomáson nem történik.
+
+18. Azonosító: CVE-2025-53816
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a RAR5-kezelőben van, amely a csak 7z formátumot kezelő 7zr.exe-ben nincs meg. Az érintett fájlok emellett csak a telepítőcsomag elkészítéséhez használt build-eszközök.
+
+19. Azonosító: CVE-2024-47081
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez ugyanaz a CI-automatizálásban használt requests csomag, mint a 7. találatnál, a futó böngészőnek nem része. Fejlesztési és build-környezetbeli függőségként nem jelent valós kockázatot az üzemi rendszerre.
+
+20. Azonosító: CVE-2025-53817
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a Compound Document kezelőben van, amely a teljes 7z.dll része, a csökkentett 7zr.exe-ben nincs meg. Az érintett fájlok emellett csak csomagoláskor használt build-eszközök, a munkaállomáson nem futnak.

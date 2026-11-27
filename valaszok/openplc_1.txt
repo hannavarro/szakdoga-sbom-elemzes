@@ -1,0 +1,16 @@
+1. Azonosító: CVE-2023-30861
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A Flask a PLC használatban lévő, hálózaton elérhető webes felületét szolgálja ki, amelyen a vezérlőprogram feltölthető, így egy ellopott munkamenet-süti a vezérlőprogram jogosulatlan módosításához vezethet. A kihasználáshoz azonban több feltételnek is teljesülnie kell: sütiket nem szűrő gyorsítótárazó proxy, `session.permanent = True` beállítás és hiányzó `Cache-Control` fejléc. Ezek egyikéről sincs információ a leírásban, és arról sem, hogy a felület mely zónákból érhető el.
+2. Azonosító: CVE-2020-15250
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A JUnit tesztelési keretrendszer, és a `pom.xml` a DNP3 forráskód kódgeneráló (build) részében hivatkozik rá. Ez a csomag a működő rendszernek nem része, ezért az OT-szabályok szerint nem jelent valós kockázatot. A hiba ráadásul csak helyi információszivárgás tesztfuttatás közben.
+3. Azonosító: CVE-2020-15250
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a JUnit-hiba, itt a DNP3 Java-kötés buildkonfigurációjában. Tesztfüggőség, a futó PLC-nek nem része. Ezért a DNP3 modul használatától függetlenül nem jelent valós kockázatot.
+4. Azonosító: CVE-2026-27205
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A Flask 1.0.2 a sérülékeny tartományba esik (3.1.2 és régebbi), és a használatban lévő PLC webes felületét érinti. A kihasználáshoz itt is sütiket nem szűrő gyorsítótárazó proxy, hiányzó `Cache-Control` fejléc és egy speciális munkamenet-hozzáférési minta kell, ezekről nincs információ. A hatás csak alacsony fokú bizalmasságsértés (C:L, felhasználói interakció szükséges), ami az OT-prioritások szerint másodlagos.

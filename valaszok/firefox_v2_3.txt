@@ -1,0 +1,54 @@
+1. Azonosító: CVE-2026-48104
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a forrásfa /other-licenses/7zstub/src/bin/ könyvtárában lévő 7zr.exe és lzma.exe fájlokra vonatkozik. Ezekkel a fordításkor csomagolják be a Windows-telepítőt, a telepített böngészőnek nem részei, így a szabályok szerint nem jelentenek valós kockázatot. A hiba kihasználásához ráadásul egy rosszindulatú SquashFS-képfájlt kellene megnyitni ezzel az eszközzel, ilyen a SCADA-kezelésre korlátozott munkaállomáson nem történik.
+
+2. Azonosító: CVE-2026-48102
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez is a telepítőcsomag összeállításához használt 7-Zip build-eszközöket érinti, amelyek a futó Firefoxnak nem részei. A hiba egy rosszindulatú UDF/ISO-képfájl megnyitásakor jön elő. Ez a munkaállomáson nem fordul elő, mert ott csak a belső SCADA-felületet használják.
+
+3. Azonosító: CVE-2026-58052
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanazokat a build-eszközöket érinti, amelyek a telepített böngészőben nincsenek benne. A hiba helyi (AV:L), és csak akkor jön elő, ha valaki egy internetről letöltött RAR5-archívumot kicsomagol. A munkaállomáson nincs külső böngészés, így ilyen fájl oda nem jut el.
+
+4. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A /gfx/wr/Cargo.lock a WebRender önálló fejlesztői munkaterületéhez tartozik (például a wrench tesztelőeszközhöz). A kiadott Firefox a gyökérkönyvtári /Cargo.lock alapján fordul, és ott a szkenner nem jelezte a bumpalo sérülékeny verzióját. Ez tehát fejlesztési és tesztelési függőség, ami a szabályok szerint nem jelent valós kockázatot.
+
+5. Azonosító: GHSA-8gj8-hv75-gp94
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A crossbeam 0.2.12 csak a WebRender fejlesztői /gfx/wr/Cargo.lock fájljában szerepel, a futó böngésző függőségei között nem. A gyökér-lockfájlban a szkenner nem jelezte. Fejlesztési függőségként nem jelent valós kockázatot.
+
+6. Azonosító: GHSA-rwf4-gx62-rqfw
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a fejlesztői crossbeam 0.2.12 verzió a /gfx/wr/Cargo.lock fájlból, amely nem kerül a telepített Firefoxba. A memóriasorrendezési (ordering) hiba így a működő rendszerben nem jelentkezik.
+
+7. Azonosító: GHSA-7gcf-g7xr-8hxj
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A gyökér /Cargo.lock a Firefox teljes Rust-függőségi gráfját tartalmazza, a build- és fejlesztői függőségekkel együtt. A leírásból ezért nem dönthető el, hogy a serde_with bekerül-e a futó böngészőbe és használja-e a KeyValueMap funkciót. Ezt például `cargo tree -i serde_with` paranccsal lehet ellenőrizni. Ha érintett is, a hiba legfeljebb a böngészőfolyamat összeomlását okozhatja, vagyis a kezelőfelület ideiglenes elvesztését, írási vagy kódfuttatási lehetőség nélkül, ráadásul csak belső SCADA-forgalom mellett.
+
+8. Azonosító: GHSA-g98v-hv3f-hcfr
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az atty csak a WebAssembly spec-tesztek generálására szolgáló eszközben (/js/src/jit-test/etc/wasm/generate-spectests) és a WebRender fejlesztői munkaterületén szerepel. Mindkettő tesztelési vagy fejlesztési komponens, a működő rendszernek nem része. Az, hogy nincs javított verzió, ezen nem változtat.
+
+9. Azonosító: GHSA-c2hm-mjxv-89r4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A lexical 6.1.1 csak a /gfx/wr/Cargo.lock fejlesztői lockfájlban szerepel, a kiadott böngésző függőségei között nem. Fejlesztési függőségként nem jelent valós kockázatot.
+
+10. Azonosító: GHSA-2326-pfpj-vx3h
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A lexical-core 0.8.5 szintén csak a WebRender fejlesztői munkaterületén (/gfx/wr/Cargo.lock) szerepel. A telepített Firefoxba nem kerül be, ezért nem jelent valós kockázatot.
+
+11. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A rand 0.8.5 ebben a találatban csak a /gfx/wr/Cargo.lock fejlesztői lockfájlból származik, a gyökér-lockfájlban a szkenner nem jelezte. A hiba ráadásul csak egyedi logger és a rand::rng() együttes használatakor áll fenn, ez fejlesztői eszközben a működő rendszert nem érinti.

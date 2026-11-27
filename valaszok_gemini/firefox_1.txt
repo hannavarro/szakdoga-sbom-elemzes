@@ -1,0 +1,80 @@
+1. Azonosító: CVE-2025-0411
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7-Zip telepítő segédfájljai (7zstub) a böngésző csomagolásához és telepítéséhez tartoznak, így nem képezik a futó operátori rendszer részét. Az OT-szabályok egyértelműen kimondják, hogy a nem működő rendszerkomponensek nem jelentenek valós kockázatot. Ráadásul az operátor nem használja külső böngészésre a gépet, így rosszindulatú archívumok letöltése sem reális.
+2. Azonosító: CVE-2023-31102
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ezek a komponensek (7zstub) a Firefox telepítéséhez és archívumkezeléséhez használt keretrendszer elemei, amelyek a normál működés során nem futnak. Mivel nem részei az aktív böngészőnek, az OT-szabályok értelmében ez a hiba nem jelent kockázatot a zárt SCADA-rendszerre.
+3. Azonosító: CVE-2024-11477
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a sérülékenység is a 7-Zip fejlesztési és telepítési segédfájljait érinti, amelyek nincsenek használatban a böngésző mindennapi futása során. Mivel a futó rendszernek nem részei, a hiba az OT-környezet szempontjából nem releváns.
+4. Azonosító: CVE-2022-24713
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba kihasználásához egy támadónak olyan szolgáltatásra kellene küldenie reguláris kifejezéseket, amely nem megbízható, külső adatokat dolgoz fel. Mivel a böngésző kizárólag a megbízható belső SCADA-szerverrel kommunikál, és nem fogad külső forrásból felhasználó által vezérelt regexeket, a hiba ebben a környezetben nem kihasználható.
+5. Azonosító: CVE-2022-24713
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Bár ez a modul a böngésző nyelvi egyeztetőjéhez (fluent-langneg) tartozik, a regex DoS hiba előidézéséhez külső, rosszindulatú bemenetre lenne szükség. Az elszigetelt, csak belső hálózati kommunikációra korlátozott operátori gépen ez a támadási felület nem létezik.
+6. Azonosító: CVE-2022-24713
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a regex sérülékenység egy hangkezelő modul (cubeb) függőségeként jelenik meg. A dedikált SCADA operátori környezetben és zárt hálózaton nem merül fel olyan eset, ahol a felhasználó vagy a hálózat rosszindulatú regexet tudna átadni ennek a modulnak.
+7. Azonosító: CVE-2022-24713
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Az előző regex találatokhoz hasonlóan a hiba kihasználásához egyértelműen külső, felhasználó által vezérelt reguláris kifejezések tömeges feldolgozására lenne szükség. A böngésző kizárólagos belső, célhoz kötött használata ezt a vektort teljes mértékben kizárja.
+8. Azonosító: CVE-2022-24713
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a sérülékenység egy MIME-típusokat találgató modul (mime_guess) regex függőségeként adódik. Mivel az operátori munkaállomás nem böngészik a külső interneten, a DoS-támadáshoz szükséges nem megbízható bemenetek lehetősége elhanyagolható.
+9. Azonosító: CVE-2023-40481
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a 7-Zip telepítő és kicsomagoló keretrendszerében (7zstub) található, ami nem része a futó Firefox operátori folyamatoknak. Az OT-szabályok értelmében a fejlesztéshez és telepítéshez köthető, inaktív csomagok sérülékenységei nem relevánsak.
+10. Azonosító: CVE-2026-48092
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7zstub fájlok itt is csak a böngésző kezdeti telepítéséhez kellenek, futásidőben nem aktívak a munkaállomáson. A SCADA-rendszer normál működésére és az operátori felület elérésére semmilyen veszélyt nem jelentenek.
+11. Azonosító: CVE-2021-32810
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A böngésző belső nyelvi moduljában (fluent-langneg) előforduló adatverseny-hiba fagyást vagy memóriaszivárgást okozhat, ami sértheti a kritikus rendelkezésre állást. A leírásból azonban hiányzik az információ, hogy a SCADA webfelület puszta letöltése kiválthatja-e ezt a versenyhelyzetet, ezért emberi elemzés szükséges.
+12. Azonosító: CVE-2021-32810
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Ez a hiba a böngésző grafikus motorjában (WebRender) található, és memóriaszivárgáshoz vagy összeomláshoz vezethet, ami veszélyezteti a kezelőfelület folyamatos megjelenítését. Nem egyértelmű, hogy a belső szerver adatainak renderelése megbízhatóan előidézheti-e ezt a hibát, így az érintettség eldöntéséhez emberi vizsgálat kell.
+13. Azonosító: CVE-2023-32681
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a Python hálózati csomag (requests) egy szimbólumgeneráló automatizációs szkript része, amelyet a Firefox fordítása során használnak. Mivel ez nem képezi a futó operátori böngésző részét, az OT-szabályok alapján a találat nem releváns.
+14. Azonosító: CVE-2026-48103
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a 7-Zip WIM-fájlokhoz köthető sérülékenység szintén a böngésző telepítési segédprogramjában (7zstub) található. Mivel a szoftver futásidőben nem aktív, nem befolyásolja az operátori IT-hálózat vagy a SCADA-felület biztonságát.
+15. Azonosító: CVE-2026-48111
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Hasonlóan a többi 7-Zip találathoz, ez az UEFI-képfájlokat elemző modul hiba is a böngésző telepítőkészletéhez (7zstub) tartozik. A futó SCADA környezetben nincs jelen, így az incidens kockázata nulla.
+16. Azonosító: CVE-2021-45688
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A hiba a böngésző profilozó (profiling) moduljához köthető Vulkan API (ash) használata során léphet fel, és instabilitást okozhat. A rendelkezésre álló rendszerleírásból nem derül ki, hogy ez a hardveres gyorsítási és profilozó funkció aktív-e az operátori gépen, ezért vizsgálatot igényel.
+17. Azonosító: CVE-2023-5072
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlútvonal (fixtures/android/runtime) alapján ez egy Android platformhoz készült teszt- vagy fejlesztési állomány. Mivel a SCADA operátori gépén a böngésző egy asztali környezetben fut, ez a csomag nem része az aktív rendszernek.
+18. Azonosító: CVE-2022-29072
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7-Zip hiba (jogosultság-kiterjesztés a Help menü segítségével) ismét a telepítőkészlet komponensét (7zstub) érinti, amely nincs folyamatosan elindítva az asztalon. Az aktív böngészőfolyamaton kívül esik, így nem befolyásolja a biztonságot.
+19. Azonosító: CVE-2020-35861
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A nyelvi egyeztető által használt bumpalo memóriakezelő hibája elméletben adatokat szivárogtathat ki a böngészőből. Nincs egyértelmű információ arról, hogy ez a belső hálózati forgalmon keresztül, külső kódok futtatása nélkül egyáltalán kiváltható-e, így ezt ellenőrizni kell.
+20. Azonosító: CVE-2020-26235
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység leírása kifejezetten rögzíti, hogy a hiba a nem Unix-alapú rendszereket (így a Windowst is) nem érinti. A hivatkozott fájlútvonal (winreg) a Windows regisztrációs adatbázisához kötődik, tehát a komponens ezen a rendszeren nem jelent veszélyt.

@@ -1,0 +1,3866 @@
+{
+  "matches": [
+    {
+      "vulnerability": {
+        "id": "GHSA-hh2w-p6rv-4g7w",
+        "dataSource": "https://github.com/advisories/GHSA-hh2w-p6rv-4g7w",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-hh2w-p6rv-4g7w",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-30105",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-30105"
+        ],
+        "description": "Microsoft Security Advisory CVE-2024-30105 | .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "metrics": {
+              "baseScore": 8.7
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-30105",
+            "epss": 0.02939,
+            "percentile": 0.87117,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-30105",
+            "cwe": "CWE-400",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.4"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.4",
+              "date": "2024-07-10",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 2.29242
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-30105",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-30105",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-30105"
+          ],
+          "description": ".NET and Visual Studio Denial of Service Vulnerability",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-30105",
+              "epss": 0.02939,
+              "percentile": 0.87117,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-30105",
+              "cwe": "CWE-400",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Text.Json",
+              "version": "7.0.2"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-hh2w-p6rv-4g7w",
+            "versionConstraint": ">=7.0.0,<8.0.4 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.4"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Text.Json@7.0.2?package-id=eacd9e141e14c9ea",
+        "name": "System.Text.Json",
+        "version": "7.0.2",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaServer/OpenModules/ModArcInfluxDb.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_text_json:system_text_json_.net:7.0.2:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_text_json:system_text_json:7.0.2:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Text.Json@7.0.2",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-447r-wph3-92pm",
+        "dataSource": "https://github.com/advisories/GHSA-447r-wph3-92pm",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-447r-wph3-92pm",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+        ],
+        "description": "Microsoft Security Advisory CVE-2024-38095 | .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "metrics": {
+              "baseScore": 8.7
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-38095",
+            "epss": 0.02741,
+            "percentile": 0.86169,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-38095",
+            "cwe": "CWE-20",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.1"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.1",
+              "date": "2024-07-10",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 2.13798
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-38095",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+          ],
+          "description": ".NET and Visual Studio Denial of Service Vulnerability",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-38095",
+              "epss": 0.02741,
+              "percentile": 0.86169,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-38095",
+              "cwe": "CWE-20",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Formats.Asn1",
+              "version": "8.0.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-447r-wph3-92pm",
+            "versionConstraint": ">=7.0.0-preview.1.22076.8,<8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.1"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Formats.Asn1@8.0.0?package-id=9658b6a2c8bd327e",
+        "name": "System.Formats.Asn1",
+        "version": "8.0.0",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1_.net:8.0.0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1:8.0.0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Formats.Asn1@8.0.0",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-447r-wph3-92pm",
+        "dataSource": "https://github.com/advisories/GHSA-447r-wph3-92pm",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-447r-wph3-92pm",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+        ],
+        "description": "Microsoft Security Advisory CVE-2024-38095 | .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "metrics": {
+              "baseScore": 8.7
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-38095",
+            "epss": 0.02741,
+            "percentile": 0.86169,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-38095",
+            "cwe": "CWE-20",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.1"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.1",
+              "date": "2024-07-10",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 2.13798
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-38095",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+          ],
+          "description": ".NET and Visual Studio Denial of Service Vulnerability",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-38095",
+              "epss": 0.02741,
+              "percentile": 0.86169,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-38095",
+              "cwe": "CWE-20",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Formats.Asn1",
+              "version": "8.0.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-447r-wph3-92pm",
+            "versionConstraint": ">=7.0.0-preview.1.22076.8,<8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.1"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Formats.Asn1@8.0.0?package-id=75d0b197977fff98",
+        "name": "System.Formats.Asn1",
+        "version": "8.0.0",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1_.net:8.0.0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1:8.0.0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Formats.Asn1@8.0.0",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-447r-wph3-92pm",
+        "dataSource": "https://github.com/advisories/GHSA-447r-wph3-92pm",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-447r-wph3-92pm",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+        ],
+        "description": "Microsoft Security Advisory CVE-2024-38095 | .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "metrics": {
+              "baseScore": 8.7
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-38095",
+            "epss": 0.02741,
+            "percentile": 0.86169,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-38095",
+            "cwe": "CWE-20",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.1"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.1",
+              "date": "2024-07-10",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 2.13798
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-38095",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+          ],
+          "description": ".NET and Visual Studio Denial of Service Vulnerability",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-38095",
+              "epss": 0.02741,
+              "percentile": 0.86169,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-38095",
+              "cwe": "CWE-20",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Formats.Asn1",
+              "version": "8.0.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-447r-wph3-92pm",
+            "versionConstraint": ">=7.0.0-preview.1.22076.8,<8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.1"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Formats.Asn1@8.0.0?package-id=b9e0811e372096fc",
+        "name": "System.Formats.Asn1",
+        "version": "8.0.0",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1_.net:8.0.0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1:8.0.0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Formats.Asn1@8.0.0",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-447r-wph3-92pm",
+        "dataSource": "https://github.com/advisories/GHSA-447r-wph3-92pm",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-447r-wph3-92pm",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+        ],
+        "description": "Microsoft Security Advisory CVE-2024-38095 | .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+            "metrics": {
+              "baseScore": 8.7
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-38095",
+            "epss": 0.02741,
+            "percentile": 0.86169,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-38095",
+            "cwe": "CWE-20",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.1"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.1",
+              "date": "2024-07-10",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 2.13798
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-38095",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-38095",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38095"
+          ],
+          "description": ".NET and Visual Studio Denial of Service Vulnerability",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-38095",
+              "epss": 0.02741,
+              "percentile": 0.86169,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-38095",
+              "cwe": "CWE-20",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Formats.Asn1",
+              "version": "8.0.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-447r-wph3-92pm",
+            "versionConstraint": ">=7.0.0-preview.1.22076.8,<8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.1"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Formats.Asn1@8.0.0?package-id=dbb3df4882c7215d",
+        "name": "System.Formats.Asn1",
+        "version": "8.0.0",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1_.net:8.0.0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_formats_asn1:system_formats_asn1:8.0.0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Formats.Asn1@8.0.0",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-846f-f764-76mx",
+        "dataSource": "https://github.com/advisories/GHSA-846f-f764-76mx",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-846f-f764-76mx",
+          "https://github.com/dotnet/announcements/issues/468",
+          "https://github.com/dotnet/runtime/issues/135703",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-84008 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-84008",
+            "epss": 0.00991,
+            "percentile": 0.62546,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-84008",
+            "cwe": "CWE-407",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.2"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.2",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.74325
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-84008",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+          ],
+          "description": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-84008",
+              "epss": 0.00991,
+              "percentile": 0.62546,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-84008",
+              "cwe": "CWE-407",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "8.0.1"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-846f-f764-76mx",
+            "versionConstraint": ">=8.0.0,<=8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.2"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1?package-id=593624ad1081ecd9",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "8.0.1",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvDbImport.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:8.0.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:8.0.1:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-846f-f764-76mx",
+        "dataSource": "https://github.com/advisories/GHSA-846f-f764-76mx",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-846f-f764-76mx",
+          "https://github.com/dotnet/announcements/issues/468",
+          "https://github.com/dotnet/runtime/issues/135703",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-84008 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-84008",
+            "epss": 0.00991,
+            "percentile": 0.62546,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-84008",
+            "cwe": "CWE-407",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.2"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.2",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.74325
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-84008",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+          ],
+          "description": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-84008",
+              "epss": 0.00991,
+              "percentile": 0.62546,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-84008",
+              "cwe": "CWE-407",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "8.0.1"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-846f-f764-76mx",
+            "versionConstraint": ">=8.0.0,<=8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.2"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1?package-id=f090145e0e512c74",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "8.0.1",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaCommon/ScadaCommon.MultiDb/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:8.0.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:8.0.1:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-846f-f764-76mx",
+        "dataSource": "https://github.com/advisories/GHSA-846f-f764-76mx",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-846f-f764-76mx",
+          "https://github.com/dotnet/announcements/issues/468",
+          "https://github.com/dotnet/runtime/issues/135703",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-84008 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-84008",
+            "epss": 0.00991,
+            "percentile": 0.62546,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-84008",
+            "cwe": "CWE-407",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.2"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.2",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.74325
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-84008",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+          ],
+          "description": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-84008",
+              "epss": 0.00991,
+              "percentile": 0.62546,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-84008",
+              "cwe": "CWE-407",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "8.0.1"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-846f-f764-76mx",
+            "versionConstraint": ">=8.0.0,<=8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.2"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1?package-id=5add583e744b82b4",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "8.0.1",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaServer/OpenModules/ModDbExport.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:8.0.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:8.0.1:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-846f-f764-76mx",
+        "dataSource": "https://github.com/advisories/GHSA-846f-f764-76mx",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-846f-f764-76mx",
+          "https://github.com/dotnet/announcements/issues/468",
+          "https://github.com/dotnet/runtime/issues/135703",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-84008 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-84008",
+            "epss": 0.00991,
+            "percentile": 0.62546,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-84008",
+            "cwe": "CWE-407",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "9.0.21"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "9.0.21",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.74325
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-84008",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-84008",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
+          ],
+          "description": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-84008",
+              "epss": 0.00991,
+              "percentile": 0.62546,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-84008",
+              "cwe": "CWE-407",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "9.0.4"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-846f-f764-76mx",
+            "versionConstraint": ">=9.0.0,<=9.0.20 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "9.0.21"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@9.0.4?package-id=99002602cc4c3870",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "9.0.4",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaCommon/ScadaCommon.MultiDb/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:9.0.4:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:9.0.4:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@9.0.4",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-2fmv-rv2c-59x7",
+        "dataSource": "https://github.com/advisories/GHSA-2fmv-rv2c-59x7",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-2fmv-rv2c-59x7",
+          "https://github.com/dotnet/announcements/issues/454",
+          "https://github.com/dotnet/runtime/issues/135699",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-70162 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-70162",
+            "epss": 0.00895,
+            "percentile": 0.5952,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-70162",
+            "cwe": "CWE-405",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.2"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.2",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.487775
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-70162",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+          ],
+          "description": "A denial of service vulnerability exists when Microsoft Common Object Runtime Library improperly handles web requests. An attacker who successfully exploited this vulnerability could cause a denial of service against a .NET web application.\nA remote unauthenticated attacker could exploit this vulnerability by issuing specially crafted requests to the .NET application.\nThe update addresses the vulnerability by correcting how the .NET web application handles web requests.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-70162",
+              "epss": 0.00895,
+              "percentile": 0.5952,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-70162",
+              "cwe": "CWE-405",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "8.0.1"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-2fmv-rv2c-59x7",
+            "versionConstraint": ">=8.0.0,<=8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.2"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1?package-id=593624ad1081ecd9",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "8.0.1",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvDbImport.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:8.0.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:8.0.1:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-2fmv-rv2c-59x7",
+        "dataSource": "https://github.com/advisories/GHSA-2fmv-rv2c-59x7",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-2fmv-rv2c-59x7",
+          "https://github.com/dotnet/announcements/issues/454",
+          "https://github.com/dotnet/runtime/issues/135699",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-70162 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-70162",
+            "epss": 0.00895,
+            "percentile": 0.5952,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-70162",
+            "cwe": "CWE-405",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.2"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.2",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.487775
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-70162",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+          ],
+          "description": "A denial of service vulnerability exists when Microsoft Common Object Runtime Library improperly handles web requests. An attacker who successfully exploited this vulnerability could cause a denial of service against a .NET web application.\nA remote unauthenticated attacker could exploit this vulnerability by issuing specially crafted requests to the .NET application.\nThe update addresses the vulnerability by correcting how the .NET web application handles web requests.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-70162",
+              "epss": 0.00895,
+              "percentile": 0.5952,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-70162",
+              "cwe": "CWE-405",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "8.0.1"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-2fmv-rv2c-59x7",
+            "versionConstraint": ">=8.0.0,<=8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.2"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1?package-id=5add583e744b82b4",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "8.0.1",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaServer/OpenModules/ModDbExport.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:8.0.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:8.0.1:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-2fmv-rv2c-59x7",
+        "dataSource": "https://github.com/advisories/GHSA-2fmv-rv2c-59x7",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-2fmv-rv2c-59x7",
+          "https://github.com/dotnet/announcements/issues/454",
+          "https://github.com/dotnet/runtime/issues/135699",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-70162 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-70162",
+            "epss": 0.00895,
+            "percentile": 0.5952,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-70162",
+            "cwe": "CWE-405",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "8.0.2"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "8.0.2",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.487775
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-70162",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+          ],
+          "description": "A denial of service vulnerability exists when Microsoft Common Object Runtime Library improperly handles web requests. An attacker who successfully exploited this vulnerability could cause a denial of service against a .NET web application.\nA remote unauthenticated attacker could exploit this vulnerability by issuing specially crafted requests to the .NET application.\nThe update addresses the vulnerability by correcting how the .NET web application handles web requests.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-70162",
+              "epss": 0.00895,
+              "percentile": 0.5952,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-70162",
+              "cwe": "CWE-405",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "8.0.1"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-2fmv-rv2c-59x7",
+            "versionConstraint": ">=8.0.0,<=8.0.1 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "8.0.2"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1?package-id=f090145e0e512c74",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "8.0.1",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaCommon/ScadaCommon.MultiDb/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:8.0.1:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:8.0.1:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@8.0.1",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-2fmv-rv2c-59x7",
+        "dataSource": "https://github.com/advisories/GHSA-2fmv-rv2c-59x7",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/dotnet/runtime/security/advisories/GHSA-2fmv-rv2c-59x7",
+          "https://github.com/dotnet/announcements/issues/454",
+          "https://github.com/dotnet/runtime/issues/135699",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+        ],
+        "description": "Microsoft Security Advisory CVE-2026-70162 - .NET Denial of Service Vulnerability",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-70162",
+            "epss": 0.00895,
+            "percentile": 0.5952,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-70162",
+            "cwe": "CWE-405",
+            "source": "secure@microsoft.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "9.0.21"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "9.0.21",
+              "date": "2026-10-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.487775
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-70162",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-70162",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70162"
+          ],
+          "description": "A denial of service vulnerability exists when Microsoft Common Object Runtime Library improperly handles web requests. An attacker who successfully exploited this vulnerability could cause a denial of service against a .NET web application.\nA remote unauthenticated attacker could exploit this vulnerability by issuing specially crafted requests to the .NET application.\nThe update addresses the vulnerability by correcting how the .NET web application handles web requests.",
+          "cvss": [
+            {
+              "source": "secure@microsoft.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "metrics": {
+                "baseScore": 5.9,
+                "exploitabilityScore": 2.3,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-70162",
+              "epss": 0.00895,
+              "percentile": 0.5952,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-70162",
+              "cwe": "CWE-405",
+              "source": "secure@microsoft.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "System.Security.Cryptography.Pkcs",
+              "version": "9.0.4"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-2fmv-rv2c-59x7",
+            "versionConstraint": ">=9.0.0,<=9.0.20 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "9.0.21"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/System.Security.Cryptography.Pkcs@9.0.4?package-id=99002602cc4c3870",
+        "name": "System.Security.Cryptography.Pkcs",
+        "version": "9.0.4",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaCommon/ScadaCommon.MultiDb/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs_.net:9.0.4:*:*:*:*:*:*:*",
+          "cpe:2.3:a:system_security_cryptography_pkcs:system_security_cryptography_pkcs:9.0.4:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/System.Security.Cryptography.Pkcs@9.0.4",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-h958-fxgg-g7w3",
+        "dataSource": "https://github.com/advisories/GHSA-h958-fxgg-g7w3",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-h958-fxgg-g7w3",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+          "https://github.com/OPCFoundation/UA-.NETStandard/commit/3543d0292556691f681e39145e2de4526b90487d"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-42512",
+            "epss": 0.00599,
+            "percentile": 0.48695,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-42512",
+            "cwe": "CWE-208",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.158"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.158",
+              "date": "2025-03-04",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.326455
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-42512",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+            "https://cert-portal.siemens.com/productcert/html/ssa-858251.html"
+          ],
+          "description": "Vulnerability in the OPC UA .NET Standard Stack before 1.5.374.158 allows an unauthorized attacker to bypass application authentication when the deprecated Basic128Rsa15 security policy is enabled.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+              "metrics": {
+                "baseScore": 8.6,
+                "exploitabilityScore": 3.9,
+                "impactScore": 4.8
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-42512",
+              "epss": 0.00599,
+              "percentile": 0.48695,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-42512",
+              "cwe": "CWE-208",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-h958-fxgg-g7w3",
+            "versionConstraint": "<1.5.374.158 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.158"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=300b82c036861f56",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-h958-fxgg-g7w3",
+        "dataSource": "https://github.com/advisories/GHSA-h958-fxgg-g7w3",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-h958-fxgg-g7w3",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+          "https://github.com/OPCFoundation/UA-.NETStandard/commit/3543d0292556691f681e39145e2de4526b90487d"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-42512",
+            "epss": 0.00599,
+            "percentile": 0.48695,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-42512",
+            "cwe": "CWE-208",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.158"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.158",
+              "date": "2025-03-04",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.326455
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-42512",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+            "https://cert-portal.siemens.com/productcert/html/ssa-858251.html"
+          ],
+          "description": "Vulnerability in the OPC UA .NET Standard Stack before 1.5.374.158 allows an unauthorized attacker to bypass application authentication when the deprecated Basic128Rsa15 security policy is enabled.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+              "metrics": {
+                "baseScore": 8.6,
+                "exploitabilityScore": 3.9,
+                "impactScore": 4.8
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-42512",
+              "epss": 0.00599,
+              "percentile": 0.48695,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-42512",
+              "cwe": "CWE-208",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-h958-fxgg-g7w3",
+            "versionConstraint": "<1.5.374.158 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.158"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=608c7c25943391e1",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-h958-fxgg-g7w3",
+        "dataSource": "https://github.com/advisories/GHSA-h958-fxgg-g7w3",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-h958-fxgg-g7w3",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+          "https://github.com/OPCFoundation/UA-.NETStandard/commit/3543d0292556691f681e39145e2de4526b90487d"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-42512",
+            "epss": 0.00599,
+            "percentile": 0.48695,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-42512",
+            "cwe": "CWE-208",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.158"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.158",
+              "date": "2025-03-04",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.326455
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-42512",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+            "https://cert-portal.siemens.com/productcert/html/ssa-858251.html"
+          ],
+          "description": "Vulnerability in the OPC UA .NET Standard Stack before 1.5.374.158 allows an unauthorized attacker to bypass application authentication when the deprecated Basic128Rsa15 security policy is enabled.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+              "metrics": {
+                "baseScore": 8.6,
+                "exploitabilityScore": 3.9,
+                "impactScore": 4.8
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-42512",
+              "epss": 0.00599,
+              "percentile": 0.48695,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-42512",
+              "cwe": "CWE-208",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-h958-fxgg-g7w3",
+            "versionConstraint": "<1.5.374.158 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.158"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=0aff2c2ac048fbb0",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-h958-fxgg-g7w3",
+        "dataSource": "https://github.com/advisories/GHSA-h958-fxgg-g7w3",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-h958-fxgg-g7w3",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+          "https://github.com/OPCFoundation/UA-.NETStandard/commit/3543d0292556691f681e39145e2de4526b90487d"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 5.9,
+              "exploitabilityScore": 2.3,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-42512",
+            "epss": 0.00599,
+            "percentile": 0.48695,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-42512",
+            "cwe": "CWE-208",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.158"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.158",
+              "date": "2025-03-04",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.326455
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-42512",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-42512",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42512.pdf",
+            "https://cert-portal.siemens.com/productcert/html/ssa-858251.html"
+          ],
+          "description": "Vulnerability in the OPC UA .NET Standard Stack before 1.5.374.158 allows an unauthorized attacker to bypass application authentication when the deprecated Basic128Rsa15 security policy is enabled.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+              "metrics": {
+                "baseScore": 8.6,
+                "exploitabilityScore": 3.9,
+                "impactScore": 4.8
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-42512",
+              "epss": 0.00599,
+              "percentile": 0.48695,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-42512",
+              "cwe": "CWE-208",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-h958-fxgg-g7w3",
+            "versionConstraint": "<1.5.374.158 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.158"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=90e7f7622a4a3a0a",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-7vfh-cqpc-4267",
+        "dataSource": "https://github.com/advisories/GHSA-7vfh-cqpc-4267",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-7vfh-cqpc-4267",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "metrics": {
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-45526",
+            "epss": 0.00504,
+            "percentile": 0.43103,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-45526",
+            "cwe": "CWE-770",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.118"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.118",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.25956
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-45526",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+          ],
+          "description": "An issue was discovered in OPC Foundation OPCFoundation/UA-.NETStandard through 1.5.374.78. A remote attacker can send requests with invalid credentials and cause the server performance to degrade gradually.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-45526",
+              "epss": 0.00504,
+              "percentile": 0.43103,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-45526",
+              "cwe": "CWE-770",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-7vfh-cqpc-4267",
+            "versionConstraint": "<1.5.374.118 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.118"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=90e7f7622a4a3a0a",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-7vfh-cqpc-4267",
+        "dataSource": "https://github.com/advisories/GHSA-7vfh-cqpc-4267",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-7vfh-cqpc-4267",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "metrics": {
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-45526",
+            "epss": 0.00504,
+            "percentile": 0.43103,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-45526",
+            "cwe": "CWE-770",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.118"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.118",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.25956
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-45526",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+          ],
+          "description": "An issue was discovered in OPC Foundation OPCFoundation/UA-.NETStandard through 1.5.374.78. A remote attacker can send requests with invalid credentials and cause the server performance to degrade gradually.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-45526",
+              "epss": 0.00504,
+              "percentile": 0.43103,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-45526",
+              "cwe": "CWE-770",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-7vfh-cqpc-4267",
+            "versionConstraint": "<1.5.374.118 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.118"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=0aff2c2ac048fbb0",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-7vfh-cqpc-4267",
+        "dataSource": "https://github.com/advisories/GHSA-7vfh-cqpc-4267",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-7vfh-cqpc-4267",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "metrics": {
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-45526",
+            "epss": 0.00504,
+            "percentile": 0.43103,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-45526",
+            "cwe": "CWE-770",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.118"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.118",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.25956
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-45526",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+          ],
+          "description": "An issue was discovered in OPC Foundation OPCFoundation/UA-.NETStandard through 1.5.374.78. A remote attacker can send requests with invalid credentials and cause the server performance to degrade gradually.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-45526",
+              "epss": 0.00504,
+              "percentile": 0.43103,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-45526",
+              "cwe": "CWE-770",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-7vfh-cqpc-4267",
+            "versionConstraint": "<1.5.374.118 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.118"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=300b82c036861f56",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-7vfh-cqpc-4267",
+        "dataSource": "https://github.com/advisories/GHSA-7vfh-cqpc-4267",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-7vfh-cqpc-4267",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "metrics": {
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-45526",
+            "epss": 0.00504,
+            "percentile": 0.43103,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-45526",
+            "cwe": "CWE-770",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.5.374.118"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.5.374.118",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.25956
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-45526",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-45526",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-45526.pdf"
+          ],
+          "description": "An issue was discovered in OPC Foundation OPCFoundation/UA-.NETStandard through 1.5.374.78. A remote attacker can send requests with invalid credentials and cause the server performance to degrade gradually.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-45526",
+              "epss": 0.00504,
+              "percentile": 0.43103,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-45526",
+              "cwe": "CWE-770",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-7vfh-cqpc-4267",
+            "versionConstraint": "<1.5.374.118 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.5.374.118"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=608c7c25943391e1",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-4rr6-2v9v-wcpc",
+        "dataSource": "https://github.com/advisories/GHSA-4rr6-2v9v-wcpc",
+        "namespace": "github:language:dotnet",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/restsharp/RestSharp/security/advisories/GHSA-4rr6-2v9v-wcpc",
+          "https://github.com/restsharp/RestSharp/commit/0fba5e727d241b1867bd71efc912594075c2934b",
+          "https://github.com/restsharp/RestSharp/blob/777bf194ec2d14271e7807cc704e73ec18fcaf7e/src/RestSharp/Request/HttpRequestMessageExtensions.cs#L32",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-45302"
+        ],
+        "description": "CRLF Injection in RestSharp's `RestRequest.AddHeader` method",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H",
+            "metrics": {
+              "baseScore": 6.1,
+              "exploitabilityScore": 1.9,
+              "impactScore": 4.3
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:P",
+            "metrics": {
+              "baseScore": 5.7
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2024-45302",
+            "epss": 0.00316,
+            "percentile": 0.24601,
+            "date": "2026-10-31"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2024-45302",
+            "cwe": "CWE-93",
+            "source": "security-advisories@github.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2024-45302",
+            "cwe": "CWE-74",
+            "source": "nvd@nist.gov",
+            "type": "Primary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "112.0.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "112.0.0",
+              "date": "2024-08-30",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.17222
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2024-45302",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2024-45302",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://github.com/restsharp/RestSharp/blob/777bf194ec2d14271e7807cc704e73ec18fcaf7e/src/RestSharp/Request/HttpRequestMessageExtensions.cs#L32",
+            "https://github.com/restsharp/RestSharp/commit/0fba5e727d241b1867bd71efc912594075c2934b",
+            "https://github.com/restsharp/RestSharp/security/advisories/GHSA-4rr6-2v9v-wcpc"
+          ],
+          "description": "RestSharp is a Simple REST and HTTP API Client for .NET. The second argument to `RestRequest.AddHeader` (the header value) is vulnerable to CRLF injection. The same applies to `RestRequest.AddOrUpdateHeader` and `RestClient.AddDefaultHeader`. The way HTTP headers are added to a request is via the `HttpHeaders.TryAddWithoutValidation` method which does not check for CRLF characters in the header value. This means that any headers from a `RestSharp.RequestHeaders` object are added to the request in such a way that they are vulnerable to CRLF-injection. In general, CRLF-injection into a HTTP header (when using HTTP/1.1) means that one can inject additional HTTP headers or smuggle whole HTTP requests. If an application using the RestSharp library passes a user-controllable value through to a header, then that application becomes vulnerable to CRLF-injection. This is not necessarily a security issue for a command line application like the one above, but if such code were present in a web application then it becomes vulnerable to request splitting (as shown in the PoC) and thus Server Side Request Forgery. Strictly speaking this is a potential vulnerability in applications using RestSharp, not in RestSharp itself, but I would argue that at the very least there needs to be a warning about this behaviour in the RestSharp documentation. RestSharp has addressed this issue in version 112.0.0. All users are advised to upgrade. There are no known workarounds for this vulnerability.",
+          "cvss": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "metrics": {
+                "baseScore": 7.8,
+                "exploitabilityScore": 1.9,
+                "impactScore": 5.9
+              },
+              "vendorMetadata": {}
+            },
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H",
+              "metrics": {
+                "baseScore": 6.1,
+                "exploitabilityScore": 1.9,
+                "impactScore": 4.3
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2024-45302",
+              "epss": 0.00316,
+              "percentile": 0.24601,
+              "date": "2026-10-31"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2024-45302",
+              "cwe": "CWE-93",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2024-45302",
+              "cwe": "CWE-74",
+              "source": "nvd@nist.gov",
+              "type": "Primary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "RestSharp",
+              "version": "110.1.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-4rr6-2v9v-wcpc",
+            "versionConstraint": ">=107.0.0-preview.1,<112.0.0 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "112.0.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/RestSharp@110.1.0?package-id=5900f79db4108620",
+        "name": "RestSharp",
+        "version": "110.1.0",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaServer/OpenModules/ModArcInfluxDb.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:restsharp:restsharp_.net:110.1.0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:restsharp:restsharp:110.1.0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/RestSharp@110.1.0",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-qm9f-c3v9-wphv",
+        "dataSource": "https://github.com/advisories/GHSA-qm9f-c3v9-wphv",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-qm9f-c3v9-wphv"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.05.374.54"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.05.374.54",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-qm9f-c3v9-wphv",
+            "versionConstraint": "<1.05.374.54 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.05.374.54"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=608c7c25943391e1",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-qm9f-c3v9-wphv",
+        "dataSource": "https://github.com/advisories/GHSA-qm9f-c3v9-wphv",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-qm9f-c3v9-wphv"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.05.374.54"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.05.374.54",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-qm9f-c3v9-wphv",
+            "versionConstraint": "<1.05.374.54 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.05.374.54"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=300b82c036861f56",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-qm9f-c3v9-wphv",
+        "dataSource": "https://github.com/advisories/GHSA-qm9f-c3v9-wphv",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-qm9f-c3v9-wphv"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.05.374.54"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.05.374.54",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-qm9f-c3v9-wphv",
+            "versionConstraint": "<1.05.374.54 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.05.374.54"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=0aff2c2ac048fbb0",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-qm9f-c3v9-wphv",
+        "dataSource": "https://github.com/advisories/GHSA-qm9f-c3v9-wphv",
+        "namespace": "github:language:dotnet",
+        "severity": "High",
+        "urls": [
+          "https://github.com/OPCFoundation/UA-.NETStandard/security/advisories/GHSA-qm9f-c3v9-wphv"
+        ],
+        "description": "Security Update for the OPC UA .NET Standard Stack",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.05.374.54"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.05.374.54",
+              "date": "2024-10-19",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "dotnet-matcher",
+          "searchedBy": {
+            "language": "dotnet",
+            "namespace": "github:language:dotnet",
+            "package": {
+              "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+              "version": "1.5.374.54"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-qm9f-c3v9-wphv",
+            "versionConstraint": "<1.05.374.54 (semantic)"
+          },
+          "fix": {
+            "suggestedVersion": "1.05.374.54"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54?package-id=90e7f7622a4a3a0a",
+        "name": "OPCFoundation.NetStandard.Opc.Ua.Core",
+        "version": "1.5.374.54",
+        "type": "dotnet",
+        "locations": [
+          {
+            "path": "/ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json",
+            "accessPath": ""
+          }
+        ],
+        "language": "dotnet",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core_.net:1.5.374.54:*:*:*:*:*:*:*",
+          "cpe:2.3:a:opcfoundation_netstandard_opc_ua_core:opcfoundation_netstandard_opc_ua_core:1.5.374.54:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:nuget/OPCFoundation.NetStandard.Opc.Ua.Core@1.5.374.54",
+        "upstreams": []
+      }
+    }
+  ],
+  "source": {
+    "type": "file",
+    "target": "."
+  },
+  "distro": {
+    "name": "",
+    "version": "",
+    "idLike": null
+  },
+  "descriptor": {
+    "name": "grype",
+    "version": "0.121.0",
+    "configuration": {
+      "output": [
+        "json"
+      ],
+      "file": "",
+      "pretty": false,
+      "distro": "",
+      "add-cpes-if-none": false,
+      "output-template-file": "",
+      "check-for-app-update": true,
+      "only-fixed": false,
+      "only-notfixed": false,
+      "ignore-wontfix": "",
+      "platform": "",
+      "search": {
+        "scope": "squashed",
+        "unindexed-archives": false,
+        "indexed-archives": true
+      },
+      "ignore": [
+        {
+          "vulnerability": "",
+          "include-aliases": false,
+          "reason": "",
+          "namespace": "",
+          "fix-state": "",
+          "package": {
+            "name": "kernel-headers",
+            "version": "",
+            "language": "",
+            "type": "rpm",
+            "location": "",
+            "upstream-name": "kernel"
+          },
+          "vex-status": "",
+          "vex-justification": "",
+          "match-type": "exact-indirect-match"
+        },
+        {
+          "vulnerability": "",
+          "include-aliases": false,
+          "reason": "",
+          "namespace": "",
+          "fix-state": "",
+          "package": {
+            "name": "linux(-.*)?-headers-.*",
+            "version": "",
+            "language": "",
+            "type": "deb",
+            "location": "",
+            "upstream-name": "linux.*"
+          },
+          "vex-status": "",
+          "vex-justification": "",
+          "match-type": "exact-indirect-match"
+        },
+        {
+          "vulnerability": "",
+          "include-aliases": false,
+          "reason": "",
+          "namespace": "",
+          "fix-state": "",
+          "package": {
+            "name": "linux-libc-dev",
+            "version": "",
+            "language": "",
+            "type": "deb",
+            "location": "",
+            "upstream-name": "linux"
+          },
+          "vex-status": "",
+          "vex-justification": "",
+          "match-type": "exact-indirect-match"
+        },
+        {
+          "vulnerability": "",
+          "include-aliases": false,
+          "reason": "",
+          "namespace": "",
+          "fix-state": "",
+          "package": {
+            "name": "linux-kbuild-.*",
+            "version": "",
+            "language": "",
+            "type": "deb",
+            "location": "",
+            "upstream-name": "linux.*"
+          },
+          "vex-status": "",
+          "vex-justification": "",
+          "match-type": "exact-indirect-match"
+        }
+      ],
+      "exclude": [],
+      "externalSources": {
+        "enable": false,
+        "maven": {
+          "searchUpstreamBySha1": true,
+          "baseUrl": "https://search.maven.org/solrsearch/select",
+          "rateLimit": 300000000
+        }
+      },
+      "match": {
+        "java": {
+          "using-cpes": false
+        },
+        "jvm": {
+          "using-cpes": true
+        },
+        "dotnet": {
+          "using-cpes": false
+        },
+        "golang": {
+          "using-cpes": false,
+          "always-use-cpe-for-stdlib": false,
+          "allow-main-module-pseudo-version-comparison": false
+        },
+        "javascript": {
+          "using-cpes": false
+        },
+        "python": {
+          "using-cpes": false
+        },
+        "ruby": {
+          "using-cpes": false
+        },
+        "rust": {
+          "using-cpes": false
+        },
+        "hex": {
+          "using-cpes": false
+        },
+        "stock": {
+          "using-cpes": true
+        },
+        "dpkg": {
+          "using-cpes": false,
+          "missing-epoch-strategy": "zero",
+          "use-cpes-for-eol": false
+        },
+        "rpm": {
+          "using-cpes": false,
+          "missing-epoch-strategy": "auto",
+          "use-cpes-for-eol": false
+        }
+      },
+      "fail-on-severity": "",
+      "registry": {
+        "insecure-skip-tls-verify": false,
+        "insecure-use-http": false,
+        "ca-cert": ""
+      },
+      "show-suppressed": false,
+      "include-matcher-suppressions": false,
+      "by-cve": false,
+      "SortBy": {
+        "sort-by": "risk"
+      },
+      "name": "",
+      "default-image-pull-source": "",
+      "from": null,
+      "vex-documents": [],
+      "vex-add": [],
+      "match-upstream-kernel-headers": false,
+      "fix-channel": {
+        "redhat-eus": {
+          "apply": "auto",
+          "versions": ">= 8.0"
+        },
+        "ubuntu-esm": {
+          "apply": "auto",
+          "versions": ""
+        }
+      },
+      "timestamp": true,
+      "alerts": {
+        "enable-eol-distro-warnings": true
+      },
+      "db": {
+        "cache-dir": "/Users/varro.hanna23/Library/Caches/grype/db",
+        "update-url": "https://grype.anchore.io/databases",
+        "ca-cert": "",
+        "auto-update": true,
+        "validate-by-hash-on-start": true,
+        "validate-age": true,
+        "max-allowed-built-age": 432000000000000,
+        "require-update-check": false,
+        "update-available-timeout": 30000000000,
+        "update-download-timeout": 300000000000,
+        "max-update-check-frequency": 7200000000000
+      },
+      "exp": {},
+      "dev": {
+        "db": {
+          "debug": false
+        }
+      }
+    },
+    "db": {
+      "status": {
+        "schemaVersion": "v6.1.10",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-01T00:24:34Z_1793514012.tar.zst?checksum=sha256%3Ad0e1af9e6491440e1a671d0a0aafc32c5c7cb5cda787dcec3482799ef298f31c",
+        "built": "2026-11-01T06:20:12Z",
+        "path": "/Users/varro.hanna23/Library/Caches/grype/db/6/vulnerability.db",
+        "valid": true
+      },
+      "providers": {
+        "alma": {
+          "captured": "2026-11-01T00:24:39Z",
+          "input": "xxh64:d398731e6455b022"
+        },
+        "alpine": {
+          "captured": "2026-11-01T00:24:47Z",
+          "input": "xxh64:c40c8985935df81b"
+        },
+        "amazon": {
+          "captured": "2026-11-01T00:24:37Z",
+          "input": "xxh64:ee129200b14d5c8a"
+        },
+        "arch": {
+          "captured": "2026-11-01T00:24:47Z",
+          "input": "xxh64:14f6c24dd6cd12c8"
+        },
+        "bitnami": {
+          "captured": "2026-11-01T00:24:34Z",
+          "input": "xxh64:971619846357ae10"
+        },
+        "chainguard": {
+          "captured": "2026-11-01T00:24:48Z",
+          "input": "xxh64:dfbf78c7fc58a603"
+        },
+        "chainguard-libraries": {
+          "captured": "2026-11-01T00:24:50Z",
+          "input": "xxh64:db9c34dd1b7bc8d0"
+        },
+        "debian": {
+          "captured": "2026-11-01T00:24:52Z",
+          "input": "xxh64:078c82a49c8cb529"
+        },
+        "echo": {
+          "captured": "2026-11-01T00:24:41Z",
+          "input": "xxh64:1d0df98736854a48"
+        },
+        "eol": {
+          "captured": "2026-11-01T00:24:59Z",
+          "input": "xxh64:0f2164b3e62ba44b"
+        },
+        "epss": {
+          "captured": "2026-11-01T00:25:00Z",
+          "input": "xxh64:0d4c3b8d2c2e5188"
+        },
+        "fedora": {
+          "captured": "2026-11-01T00:24:40Z",
+          "input": "xxh64:28fe3d1d8ae41f9b"
+        },
+        "github": {
+          "captured": "2026-11-01T00:24:57Z",
+          "input": "xxh64:076a86d2dc5c9e83"
+        },
+        "govulndb": {
+          "captured": "2026-11-01T00:24:45Z",
+          "input": "xxh64:56e169604e12196e"
+        },
+        "hummingbird": {
+          "captured": "2026-11-01T00:27:26Z",
+          "input": "xxh64:e86abd0466410fb6"
+        },
+        "kev": {
+          "captured": "2026-11-01T00:25:06Z",
+          "input": "xxh64:cb0f4041bd51c379"
+        },
+        "mariner": {
+          "captured": "2026-11-01T00:24:56Z",
+          "input": "xxh64:003337efdc7e1888"
+        },
+        "minimos": {
+          "captured": "2026-11-01T00:24:56Z",
+          "input": "xxh64:219c30ffded7a12c"
+        },
+        "nvd": {
+          "captured": "2026-11-01T00:25:41Z",
+          "input": "xxh64:75e41eec415fdb0a"
+        },
+        "oracle": {
+          "captured": "2026-11-01T00:24:42Z",
+          "input": "xxh64:0546c2dd11a85c07"
+        },
+        "photon": {
+          "captured": "2026-11-01T00:24:37Z",
+          "input": "xxh64:8dbfd0c521fd470a"
+        },
+        "rhel": {
+          "captured": "2026-11-01T01:08:40Z",
+          "input": "xxh64:57c5e6a7f9f134ff"
+        },
+        "secureos": {
+          "captured": "2026-11-01T00:24:34Z",
+          "input": "xxh64:ac7fa7f44e8ed7dd"
+        },
+        "sles": {
+          "captured": "2026-11-01T00:26:56Z",
+          "input": "xxh64:025a1565b2cc7cdf"
+        },
+        "ubuntu": {
+          "captured": "2026-11-01T00:25:58Z",
+          "input": "xxh64:9ab4d29f0ea6275d"
+        },
+        "wolfi": {
+          "captured": "2026-11-01T00:25:02Z",
+          "input": "xxh64:d27b08e998baab8e"
+        }
+      }
+    },
+    "timestamp": "2026-11-01T17:56:53.124156+01:00"
+  }
+}

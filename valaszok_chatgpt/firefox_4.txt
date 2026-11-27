@@ -1,0 +1,99 @@
+**1. Azonosító: CVE-2026-33056**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny `tar` csomag a `proc-macro2` és `syn` fordítási függőségeiben található. Ezek nem részei a Firefox működő böngészőkomponenseinek, ezért a sérülékenység nem jelent közvetlen OT-kockázatot.
+
+**2. Azonosító: CVE-2026-102991**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A `mako` csomag a WebRender CI-szkriptjeinek függőségeként szerepel, tehát fejlesztési és tesztelési környezethez tartozik. Nem része a működő Firefox böngészőnek, ezért a sérülékenység nem releváns.
+
+**3. Azonosító: CVE-2020-35916**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: Az `image` csomag a WebRender grafikus alrendszeréhez kapcsolódik, de nem ismert, hogy a sérülékeny verzió bekerül-e a működő Firefoxba. A kihasználás helyi hozzáférést és jogosultságot igényel, így a korlátozott böngészőhasználat mellett a kockázat alacsony.
+
+**4. Azonosító: CVE-2026-25727**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A `time 0.3.36` a minidump-elemző komponens függősége, amelynek futásidejű használata nem tisztázott. A DoS-kihasználáshoz rosszindulatú RFC 2822 dátumbemenet feldolgozása szükséges, amire a leírt rendszerben nincs ismert támadási útvonal.
+
+**5. Azonosító: CVE-2026-25727**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A `time 0.3.40` a `zip` könyvtár függőségeként jelenik meg, de nem ismert, hogy a Firefox futás közben használja-e az érintett dátumfeldolgozási funkciót. A sérülékenység csak speciálisan kialakított RFC 2822 bemenettel válthat ki szolgáltatásmegtagadást, ezért a jelenlegi kitettség alacsony.
+
+**6. Azonosító: CVE-2026-25727**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A `time 0.3.41` a `rusqlite` és `tracing-subscriber` függőségeiben található, de az érintett RFC 2822 feldolgozás futásidejű használata nem igazolt. A támadás speciális bemenetet igényel, és nincs ismert külső támadási útvonala a leírt környezetben.
+
+**7. Azonosító: CVE-2026-25727**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A `time 0.3.44` több hibajelentési, minidump- és nemzetköziesítési komponens függőségeként szerepel, amelyek közül egyesek futásidőben is használatban lehetnek. Nem ismert azonban, hogy feldolgoznak-e támadó által befolyásolható RFC 2822 dátumokat, ezért a DoS-kockázat további ellenőrzést igényel.
+
+**8. Azonosító: CVE-2026-41678**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A `rust-openssl` sérülékenysége memóriakorrupciót okozhat, amely a böngésző sértetlenségét és rendelkezésre állását is veszélyeztetheti. Nem ismert, hogy az érintett könyvtár és az `aes::unwrap_key()` függvény használatban van-e a Firefox futásidejű környezetében, ezért a magas CVSS-pontszám ellenére emberi ellenőrzés szükséges.
+
+**9. Azonosító: CVE-2024-35195**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A `requests` csomag a `symbols-generation` automatizálási eszköz függőségeként szerepel, amely fejlesztési és hibakeresési célokat szolgál. Nem része az operátori böngésző futásidejű működésének, így a sérülékenység nem jelent közvetlen OT-kockázatot.
+
+**10. Azonosító: CVE-2026-42327**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A sérülékenység speciálisan kialakított X.509 tanúsítvány és a `rust-openssl` érintett függvényének használatakor jelentkezhet. A Firefox kizárólag belső HTTP-kapcsolaton éri el a SCADA-felületet, de a könyvtár egyéb futásidejű használata nem ismert, ezért a találat további vizsgálatot igényel.
+
+**11. Azonosító: CVE-2026-48101**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny 7-Zip végrehajtható fájlok a `7zstub` forráskönyvtárában találhatók, amely a csomagolási és összeállítási eszközökhöz kapcsolódik. Nem részei a Firefox normál futásidejű működésének, ezért a sérülékenység nem jelent közvetlen OT-kockázatot.
+
+**12. Azonosító: CVE-2026-48112**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: Az érintett 7-Zip fájlok a `7zstub` csomagolási eszközeihez tartoznak, nem a működő böngésző komponensei. A sérülékeny archívumfeldolgozás így nem jelent releváns támadási felületet az operátori munkaállomáson.
+
+**13. Azonosító: CVE-2026-110306**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A `fast-uri` csomag a Node.js függőségeket nyilvántartó `pnpm-lock.yaml` fájlban található, amely a fejlesztési és összeállítási környezethez kapcsolódik. Nem része a Firefox futásidejű webes URI-feldolgozásának, ezért a sérülékenység nem releváns.
+
+**14. Azonosító: CVE-2024-12224**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: Az `idna 0.3.0` a Glean telemetriai komponensek függőségeként szerepel, de nem ismert, hogy a sérülékeny hosztnévfeldolgozás használatban van-e. A Firefox kizárólag belső SCADA-felületet ér el, ami jelentősen csökkenti a rosszindulatú punycode hosztnevekkel történő támadás lehetőségét.
+
+**15. Azonosító: CVE-2024-12224**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: Az `idna 0.5.0` a `textwrap` könyvtár függőségeként szerepel, de nem áll rendelkezésre információ arról, hogy a működő Firefox használja-e az érintett kódot. A kizárólag belső SCADA-felületre korlátozott böngészőhasználat miatt a kihasználás valószínűsége alacsony.
+
+**16. Azonosító: CVE-2020-35905**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A `futures-util` sérülékeny verziója a `debug_tree` hibakeresési könyvtár függőségeként jelenik meg. A hibakeresési eszközök nem részei a működő OT-rendszernek, ezért a sérülékenység nem jelent releváns kockázatot.
+
+**17. Azonosító: CVE-2026-110180**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny `fast-uri` csomag a Node.js fejlesztési függőségei között található. Nem része a Firefox futásidejű URI-feldolgozásának, ezért a hosztnév-normalizálási hiba nem jelent közvetlen OT-kockázatot.
+
+**18. Azonosító: CVE-2026-44983**\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: közepes\
+Indoklás: A `smallbitvec` a gyökérszintű `Cargo.lock` fájlban szerepel, ezért nem zárható ki, hogy a Firefox futásidejű komponensei is használják. A heap buffer overflow memóriakorrupciót és rendelkezésreállás-csökkenést okozhat, de az érintett kód használata és a támadó által befolyásolható bemenetek elérhetősége nem ismert.
+
+**19. Azonosító: CVE-2026-110725**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A `fast-uri` a Node.js fejlesztési függőségei között található, nem a Firefox futásidejű komponenseiben. A sérülékenység ráadásul egy nem alapértelmezett URI-feldolgozási beállítást igényel, ezért nem jelent releváns OT-kockázatot.
+
+**20. Azonosító: CVE-2026-110095**\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A `fast-uri` sérülékeny verziója a fejlesztési környezet Node.js függőségei között szerepel. A hibás relatív URI-normalizálás nem érinti a Firefox működő böngészőkomponenseit, ezért a találat nem releváns az OT-rendszer szempontjából.

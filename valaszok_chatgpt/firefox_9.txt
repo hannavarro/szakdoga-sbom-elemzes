@@ -1,0 +1,44 @@
+1\. Azonosító: GHSA-xgp8-3hg3-c2mh\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A rustls-webpki kizárólag a minidump-unwind és breakpad-symbols komponensek Cargo.lock fájljaiban szerepel, amelyek nem igazolják a csomag jelenlétét a Firefox futó kódjában. A találat nem bizonyítja, hogy a sérülékeny tanúsítvány-ellenőrzés a SCADA webes kommunikációjában használatban van.
+
+2\. Azonosító: GHSA-4q83-7cq4-p6wg\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A tokio 0.2.13 a debug_tree komponens saját Cargo.lock fájljában található, amely fejlesztési és hibakeresési célú függőségeket is tartalmazhat. A találat nem igazolja a sérülékeny függvény használatát a Firefox futó rendszerében.
+
+3\. Azonosító: GHSA-rr8g-9fpq-6wmg\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A sérülékeny tokio-verzió a debug_tree komponens Cargo.lock fájljában szerepel, nem bizonyítottan a Firefox működés közben használt függőségeként. Nincs igazolt kapcsolat a hiba és az operátori SCADA-felület működése között.
+
+4\. Azonosító: GHSA-4q83-7cq4-p6wg\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A tokio 1.21.0 a http-body-util komponens Cargo.lock fájljában szerepel, de nem ismert, hogy a sérülékeny függvény bekerül-e a Firefox futó kódjába. A tényleges függőségi és függvényhasználati kapcsolat ellenőrzése szükséges.
+
+5\. Azonosító: GHSA-rr8g-9fpq-6wmg\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A tokio sérülékeny verziója a http-body-util Cargo.lock fájljában található, de a broadcast csatorna érintett működésének használata nem igazolt. A Firefox futó függőségeinek ellenőrzése szükséges.
+
+6\. Azonosító: GHSA-rr8g-9fpq-6wmg\
+Érintett-e: nem\
+Prioritás: nem releváns\
+Indoklás: A tokio 1.36.0 a maybe-async komponens Cargo.lock fájljában szerepel, amely fordításidejű makrókat biztosító könyvtárhoz tartozik. A találat nem igazolja, hogy a sérülékeny broadcast funkció a működő Firefox része.
+
+7\. Azonosító: GHSA-rr8g-9fpq-6wmg\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A tokio 1.37.0 az oneshot komponens Cargo.lock fájljában szerepel, de a sérülékeny broadcast funkció tényleges használata nem ismert. Ellenőrizni kell, hogy a függőség bekerül-e a futó böngészőbe.
+
+8\. Azonosító: GHSA-rr8g-9fpq-6wmg\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A tokio 1.40.0 az fs-err komponens Cargo.lock fájljában szerepel, de ebből nem állapítható meg, hogy a Firefox futás közben használja-e az érintett broadcast funkciót. A tényleges függőségi kapcsolat vizsgálata szükséges.
+
+9\. Azonosító: GHSA-3mv5-343c-w2qg\
+Érintett-e: emberi vizsgálat kell\
+Prioritás: alacsony\
+Indoklás: A zerocopy 0.6.1 az uuid komponens Cargo.lock fájljában szerepel, de nem ismert, hogy a sérülékeny metódusok a Firefox futó kódjában használatban vannak-e. A tényleges érintettséget függőségi és kódhasználati ellenőrzéssel kell tisztázni.

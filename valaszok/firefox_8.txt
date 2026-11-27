@@ -1,0 +1,103 @@
+**1. Azonosító:** GHSA-cq8v-f236-94qc
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rand 0.8.5 csak a Firefox forrásfájába átmásolt (vendored) Rust-csomagok saját Cargo.lock fájljaiban fordul elő. Ezeket a Cargo a Firefox fordításakor figyelmen kívül hagyja, mert a ténylegesen beépülő verziókat a gyökérben lévő Cargo.lock határozza meg. Ezek a fájlok főleg az adott csomagok fejlesztési és teszt függőségeit rögzítik, amelyek az OT-szabályok szerint nem jelentenek valós kockázatot. A hiba ráadásul csak akkor jelentkezik, ha egy saját logger meghívja a rand-ot, hálózatról nem lehet kihasználni.
+
+**2. Azonosító:** GHSA-cq8v-f236-94qc
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a hiba, mint az 1. találatnál, és ez a verzió (0.9.0) is csak átmásolt csomagok saját lockfájljaiban szerepel (deranged, half, prost). A működő böngészőnek nem része. A memóriabiztonsági hiba csak egy speciális, lokális programozási mintánál jön elő, ezért a hálózatról támadható felületet nem érinti.
+
+**3. Azonosító:** GHSA-cq8v-f236-94qc
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rand 0.9.1 is csak átmásolt csomagok saját lockfájljaiban van (libcrux-p256, litemap, nix, zerovec stb.), ezek nem kerülnek be a Firefox fordításába. A fejlesztési és teszt függőségekre vonatkozó OT-szabály alapján ez nem valós kockázat.
+
+**4. Azonosító:** GHSA-cq8v-f236-94qc
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rand 0.9.2 is kizárólag átmásolt csomagok saját lockfájljaiban jelenik meg (minidump-unwind, time, mio stb.), amelyek nem részei a telepített böngészőnek. A hiba lokális memóriabiztonsági (unsoundness) probléma, hálózati támadási útja nincs.
+
+**5. Azonosító:** GHSA-mc8h-8q98-g5hr
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A remove_dir_all 0.5.3 a glob, nom és winreg csomagok lockfájljaiban szerepel. Ott valószínűleg a régi tempfile teszt függőségén keresztül kerül be, a Firefox fordításába nem. A hiba egy versenyhelyzet a fájlrendszeren (TOCTOU), amelyhez helyi hozzáférés kell, hálózatról nem kihasználható.
+
+**6. Azonosító:** GHSA-h2v8-394m-p7vv
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls 0.21.12 csak a minreq csomag saját lockfájljában szerepel. A Firefox a TLS-kapcsolatokat az NSS-sel kezeli, nem rustls-sel. A memória-kimerítéses DoS-hoz rosszindulatú TLS-szerverhez kellene kapcsolódni, de a böngésző csak a belső SCADA-felületet nyitja meg, és ez a kapcsolat titkosítatlan HTTP, nem TLS.
+
+**7. Azonosító:** GHSA-w44r-93j7-qv28
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a csomag és ugyanaz a fájlhely, mint a 6. találatnál, tehát a működő böngészőnek nem része, és a Firefox TLS-kezelése sem rustls-re épül. A hiba csak a bizalmasságot érinti (a kulcscsere a poszt-kvantum helyett klasszikus X25519-re esik vissza), ami az OT-ban másodlagos szempont. A SCADA-kapcsolat egyébként sem TLS-en megy.
+
+**8. Azonosító:** GHSA-h2v8-394m-p7vv
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A syn egy proc-macro csomag, csak fordításkor fut, és a lockfájljában lévő rustls a fejlesztési függőségei közé tartozik. A fordítási eszközök hibái az OT-szabályok szerint nem jelentenek valós kockázatot. A böngésző TLS-útvonalát (NSS) sem érinti.
+
+**9. Azonosító:** GHSA-w44r-93j7-qv28
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a fordítási idejű forrás, mint a 8. találatnál (a syn lockfájlja), ezért a működő rendszernek nem része. A hiba csak a bizalmasságot érintő kulcscsere-visszaesés, ráadásul TLS-kapcsolatban, a SCADA-felület viszont HTTP-n érhető el.
+
+**10. Azonosító:** GHSA-h2v8-394m-p7vv
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls 0.23.34 az icu_calendar, breakpad-symbols és minidump-unwind csomagok saját lockfájljaiban van. Ezek a teszt függőségeket, illetve az összeomlás-elemző eszközök szimbólumletöltő függőségeit rögzítik, a Firefox fordításába nem kerülnek be. A böngésző nem használ rustls-t, és külső TLS-szerverhez sem kapcsolódik.
+
+**11. Azonosító:** GHSA-w44r-93j7-qv28
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanazok a lockfájlok, mint a 10. találatnál, a működő böngészőnek nem részei. A hiba csak a bizalmasságot érinti, és csak TLS-kapcsolatban, ami a belső HTTP-s SCADA-elérésnél nincs jelen.
+
+**12. Azonosító:** GHSA-h2v8-394m-p7vv
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls 0.23.42 a minidump-writer és a h2 saját lockfájljaiban szerepel. Ott valószínűleg teszt vagy opcionális függőség, a Firefox gyökér-lockfájlja szerinti fordításba nem kerül be. A Firefox TLS-kezelése NSS-alapú, így a DoS-hiba a böngészőt nem érinti.
+
+**13. Azonosító:** GHSA-w44r-93j7-qv28
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a forrás, mint a 12. találatnál, ezért a működő rendszernek nem része. A bizalmasságot érintő kulcscsere-visszaesés az OT-prioritások szerint másodlagos, és a SCADA-kapcsolat nem TLS-en fut.
+
+**14. Azonosító:** GHSA-965h-392x-2mh5
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls-webpki 0.101.7 csak a minreq lockfájljában van, a Firefox a tanúsítványokat saját NSS/mozpkix kódjával ellenőrzi. A kihasználáshoz egy megbízható, de rosszindulatú tanúsítványkiadó kellene (PR:H, CVSS 2.2). TLS-kapcsolat pedig a belső HTTP-s használatnál nincs.
+
+**15. Azonosító:** GHSA-xgp8-3hg3-c2mh
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a csomag és ugyanaz a fájlhely, mint a 14. találatnál, a működő böngészőnek nem része. A Firefox tanúsítványellenőrzése nem webpki-alapú, és a hiba magas jogosultságú (CA-szintű) támadót feltételez.
+
+**16. Azonosító:** GHSA-965h-392x-2mh5
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls-webpki 0.103.4 a syn lockfájljában van, a syn pedig csak fordításkor fut. Az ilyen eszközök hibái az OT-szabályok szerint nem valós kockázatok. A Firefox tanúsítványellenőrzését nem érinti.
+
+**17. Azonosító:** GHSA-xgp8-3hg3-c2mh
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a fordítási idejű forrás, mint a 16. találatnál (syn), ezért a telepített böngészőnek nem része. A hiba CA-szintű támadót és TLS-kapcsolatot feltételez, a SCADA-elérésnél egyik sincs meg.
+
+**18. Azonosító:** GHSA-965h-392x-2mh5
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls-webpki 0.103.7 csak az icu_calendar saját lockfájljában szerepel, valószínűleg teszt vagy adatletöltő függőségként. A Firefox fordításába nem kerül be, és a böngésző tanúsítványellenőrzése NSS-alapú.
+
+**19. Azonosító:** GHSA-xgp8-3hg3-c2mh
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** Ugyanaz a forrás, mint a 18. találatnál, a működő rendszernek nem része. Alacsony súlyosságú (CVSS 2.2) sértetlenségi hiba, amelyhez CA-szintű támadó és TLS-kapcsolat kellene.
+
+**20. Azonosító:** GHSA-965h-392x-2mh5
+**Érintett-e:** nem
+**Prioritás:** nem releváns
+**Indoklás:** A rustls-webpki 0.103.8 a minidump-unwind és a breakpad-symbols lockfájljaiban van. Ezek az összeomlás-elemző eszközök szimbólumletöltő függőségei, nem a böngésző hálózati útvonalának részei. A Firefox tanúsítványellenőrzését nem érinti, és a belső HTTP-s használatnál nincs TLS-kapcsolat.
+
+---
+
+**Megjegyzés:** Mind a 20 találat csak átmásolt csomagok saját Cargo.lock fájljaiból jön. Ezt meg lehet erősíteni, ha a Grype-ot a telepített Firefoxra (vagy a gyökér Cargo.lock-ra) futtatod a forrásfa helyett, mert a forrásfa szkennelése tipikusan ilyen fals pozitívokat ad. A munkaállomás valós kockázata nem ezekben a csomagokban van, hanem abban, hogy a Firefox titkosítatlan HTTP-n éri el a SCADA-szervert. Ez közvetlenül összefügg a fenyegetésmodellben szereplő munkamenet-adat lopással.

@@ -1,0 +1,80 @@
+1. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső böngészés nincs, és az OT-hálózat elzárt. Mivel a rendszer nem használ TLS-t a munkaállomás és a szerver között, a tanúsítványkezelő (`rustls-webpki`) sérülékenysége nem kihasználható.
+2. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `syn` csomag kizárólag a forráskód fordítása során (makrók elemzésére) fut, így az OT-szabályok értelmében nem része a működő rendszernek, hibája nem jelent valós kockázatot. Továbbá, a hálózati architektúrában a böngésző nem használ TLS-t, így a hiba duplán irreleváns.
+3. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Bár az `icu_calendar` a futó rendszer része lehet, a Firefox a belső SCADA webes felületét kizárólag HTTP-n éri el. A külső böngészés tiltása és a TLS hiánya miatt ez a tanúsítványkezelési sérülékenység nem okoz kockázatot.
+4. Azonosító: GHSA-82j2-j2ch-gfr8
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység a TLS-tanúsítványok validálásához (`rustls-webpki`) kötődik. Mivel a Firefox kizárólag belső, HTTP alapú kommunikációt folytat és az internet felé elzárt, ez a funkció nem kerül meghívásra a működő környezetben.
+5. Azonosító: GHSA-9hpw-r23r-xgm5
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A `thread_local` csomag adatrácsa memóriakorrupcióhoz vezethet, ami a fenyegetésmodell szerinti böngészőkomponens-kihasználást tehet lehetővé. Nem derül ki azonban, hogy a SCADA webes felülete kiválthatja-e a sérülékeny metódusokat az `arrayref` csomagon keresztül, így kódszintű elemzés szükséges.
+6. Azonosító: GHSA-9hpw-r23r-xgm5
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A JavaScript kifejezéseket elemző láncban (`jexl-parser`) lévő adatrács memóriahibát okozhat a böngészőben. Emberi vizsgálat szükséges annak megerősítésére, hogy az operátori felület renderelése során lefut-e a sérülékeny kód.
+7. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Az `httparse` a böngésző belső HTTP feldolgozásához köthető, a `bumpalo` use-after-free hibája pedig kódfuttatást (RCE) vagy összeomlást okozhat. Kódszintű elemzés kell ahhoz, hogy kiderüljön, a sérülékeny iterátor metódus hívásra kerül-e a futás során.
+8. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A profilozó (`profiling`) csomagon keresztül behúzott use-after-free memóriahiba kihasználhatósága attól függ, hogy ez a modul aktív-e az éles Firefox buildben. A hiányzó információ miatt az elérhetőséget manuálisan kell felülvizsgálni.
+9. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A nyelvi/lokalizációs fájlokat kezelő `fluent-langneg` csomag use-after-free hibája potenciálisan kihasználható lehet a SCADA felület betöltésekor. Kódszintű vizsgálat szükséges annak igazolására, hogy a sebezhető kódág a gyakorlatban meghívásra kerül-e.
+10. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A MIME-típusok azonosításába (`mime_guess`) ékelődő memóriahiba a HTTP válaszok feldolgozásakor okozhat kockázatot. Annak megállapítása, hogy a böngésző ténylegesen a sérülékeny metódust használja-e, emberi elemzést igényel.
+11. Azonosító: GHSA-f85w-wvc7-crwc
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A Firefox renderelő motorja (`gfx/wr`) kulcsfontosságú a SCADA felület megjelenítésében, egy itt lévő use-after-free hiba komoly biztonsági (RCE) és rendelkezésre állási kockázat. A kihasználhatóság pontos megállapításához vizsgálni kell, hogy a renderelő motor meghívja-e a sérülékeny iterátort.
+12. Azonosító: GHSA-8gj8-hv75-gp94
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A renderelő motorban (`gfx/wr`) használt `crossbeam` hibája nem megfelelő memóriakezelést okozhat, ami leginkább összeomláshoz (DoS) vezethet, veszélyeztetve a legfontosabb OT-szabályt (rendelkezésre állás). Tisztázni kell, hogy a SCADA webfelülete képes-e ezt előidézni.
+13. Azonosító: GHSA-rwf4-gx62-rqfw
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: Ez a hiba is a renderelő motorhoz köthető, ahol a helytelen szálkezelési sorrend (wrong orderings) böngészőösszeomlást okozhat, ami Loss of View állapotot eredményezhet az operátornál. A futási környezetbeni elérhetőség igazolásához emberi ellenőrzés kell.
+14. Azonosító: GHSA-6888-wf7j-34jq
+Érintett-e: emberi vizsgálat kell
+Prioritás: közepes
+Indoklás: A nyelvi beállításokat kezelő `fluent-langneg` sorbaállító logikájának (Queue) hibája miatt a böngésző instabillá válhat. Mivel nem egyértelmű a leírásból, hogy a sérülékeny osztályt példányosítja-e a Firefox futás közben, vizsgálni kell.
+15. Azonosító: GHSA-wfg4-322g-9vqv
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Az inicializálatlan memória olvasása memóriaszivárgáshoz, így a bizalmasság sérüléséhez vezethet, ami a specifikus OT-szabályok szerint (ahol a bizalmasság másodlagos) csak alacsony prioritású kockázat. Annak eldöntéséhez, hogy ez a munkamenet ellopásához vezethet-e, emberi kódvizsgálat kell.
+16. Azonosító: GHSA-9qxh-258v-666c
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: Az `owning_ref` csomag hibái memóriakorrupciót okozhatnak, és a memóriába térképezett fájlok használata (`memmap2`) miatt a sebezhetőség aktív lehet a böngészőben. A kód elérésének igazolásához és a lehetséges hatás pontosításához emberi felülvizsgálat szükséges.
+17. Azonosító: GHSA-vfvv-c25p-m7mm
+Érintett-e: emberi vizsgálat kell
+Prioritás: magas
+Indoklás: A hiba a böngésző azonnali leállását (pánik) vagy tetszőleges kód futtatását okozhatja, ami megsérti a legfontosabb OT-alapelvet, a rendelkezésre állást. Mivel nem tudjuk biztosan, hogy a `half` csomag érintett funkcióit használja-e a böngésző, szakértői kódvizsgálatot igényel.
+18. Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba TLS-mesterkulcsok és munkamenetek kiszivárgásához vezet, de a Firefox kizárólag HTTP-n csatlakozik az elzárt SCADA-szerverhez, és nincs külső internethozzáférése. TLS kommunikáció hiányában ez a sebezhetőség fizikailag nem kihasználható.
+19. Azonosító: GHSA-2mjx-qc3c-rqvc
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `syn` csomag egy fordítási időben futó függőség, így az OT-szabályok alapján már önmagában sem jelent valós kockázatot a működő operátori gépen. Továbbá a TLS 1.3 hibák azért sem relevánsak, mert a rendszer belső kommunikációja csak HTTP alapú.
+20. Azonosító: GHSA-c8m5-c952-6cm4
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a TLS munkamenet-kiszivárgási hiba szintén a fordítási időben használt `syn` csomaghierarchiában jelentkezett, így a telepített rendszernek nem része. A TLS hiánya a hálózatban csak egy további ok, ami miatt a hiba teljes mértékben irreleváns.

@@ -1,0 +1,99 @@
+1. Azonosító: CVE-2025-0411 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A 7zr.exe és az lzma.exe a Firefox forrásfájában, az other-licenses/7zstub könyvtárban van. Ez a Windows-telepítő elkészítéséhez használt build-eszköz, a telepített böngészőnek nem része, így az OT-szabályok szerint nem jelent valós kockázatot. Ezen a KEV-státusz és a magas EPSS sem változtat, mert a sérülékeny bináris nem fut a munkaállomáson; a kihasználáshoz ráadásul külső, rosszindulatú archívumot kellene megnyitni, a gépről pedig nem böngésznek az interneten.
+
+2. Azonosító: CVE-2023-31102 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ugyanaz a csomagolási build-eszköz, amely a futó Firefoxnak nem része. A hiba helyi támadási vektorú (AV:L), és csak egy kifejezetten erre készített 7z archívum kicsomagolásakor jön elő, ilyen művelet a munkaállomáson nem történik.
+
+3. Azonosító: CVE-2024-11477 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat a Firefox csomagolásához használt build-eszközben van, a telepített böngészőben nincs jelen. A Zstandard-kicsomagolási hibához ráadásul támadói archívum feldolgozására lenne szükség, ami az operátori használat során nem fordul elő.
+
+4. Azonosító: CVE-2022-24713 (regex 1.0.2)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy vendorolt Rust crate saját Cargo.lock fájljából származik (third_party/rust/arrayref). A Cargo a függőségként használt crate-ek lock fájljait figyelmen kívül hagyja, a Firefoxba fordított verziót a gyökérszintű Cargo.lock határozza meg, ezért ez fejlesztési melléktermék. A DoS ráadásul csak akkor használható ki, ha a szolgáltatás nem megbízható forrásból származó regexeket fogad el.
+
+5. Azonosító: CVE-2022-24713 (regex 1.3.4)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez is egy vendorolt crate (fluent-langneg) saját Cargo.lock fájlja, a böngészőbe nem ez a verzió kerül be. A lefordított verziót a gyökér Cargo.lock vagy a bináris SBOM-ja mutatja meg, ez a fájl pedig fejlesztési melléktermék.
+
+6. Azonosító: CVE-2022-24713 (regex 1.3.7)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A cubeb-coreaudio-rs alkönyvtár lock fájlja szerepel itt, amit a Firefox fordítása nem használ. Maga a komponens ráadásul a macOS CoreAudio-backendhez tartozik, és nem fogad nem megbízható regexeket a hálózatról.
+
+7. Azonosító: CVE-2022-24713 (regex 1.3.9)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A jexl-eval és a jexl-parser crate-ek saját Cargo.lock fájljairól van szó, a beépített regex-verziót nem ezek, hanem a gyökér Cargo.lock határozza meg. Ez fejlesztési melléktermék, a futó rendszernek nem része.
+
+8. Azonosító: CVE-2022-24713 (regex 1.5.4)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A verzió valóban az érintett tartományba esik, de csak a mime_guess crate saját Cargo.lock fájljában szerepel, amit a Firefox fordítása nem használ. A futó böngésző szempontjából ezért nem jelent kockázatot.
+
+9. Azonosító: CVE-2023-40481 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a csomagoláshoz használt build-eszközben van, amely a telepített böngészőnek nem része. A 7zr.exe csökkentett változat, csak 7z formátumot kezel, így SquashFS-fájlokat feldolgozó kód nincs is benne.
+
+10. Azonosító: CVE-2026-48092 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A futó Firefoxnak nem része a build-eszköz, a SquashFS-kezelő a 7zr.exe-ben nincs benne, és a hiba csak 32 bites buildeken jön elő. A magasabb CVSS-pontszám (AV:N) ezért ebben a környezetben nem jelent valós támadási felületet.
+
+11. Azonosító: CVE-2021-32810 (crossbeam-deque 0.7.3)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fluent-langneg crate saját Cargo.lock fájljából származik, amit a Firefox fordítása figyelmen kívül hagyja. A 9.8-as CVSS-pontszám a futó böngészőre nem vonatkozik, mert ez a verzió nem kerül bele a binárisba.
+
+12. Azonosító: CVE-2021-32810 (crossbeam-deque 0.8.0)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A gfx/wr/Cargo.lock a WebRender önálló fejlesztői workspace-ének lock fájlja (pl. a wrench tesztelőeszközhöz). A Firefox build a gyökér Cargo.lock-ot használja, ezért ez fejlesztési és tesztelési melléktermék.
+
+13. Azonosító: CVE-2023-32681 (requests 2.21.0)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A requirements.txt a symbols-generation automatizálási, vagyis CI/build szkriptek Python-függőségeit írja le, a böngészőbe nem kerül be. A kihasználáshoz ráadásul hitelesített proxyn keresztüli HTTPS-átirányításra lenne szükség, ami a működő rendszerre nem jellemző.
+
+14. Azonosító: CVE-2026-48103 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A build-eszköz nem része a futó Firefoxnak. A 7zr.exe nem tartalmaz WIM-kezelőt, és a leírt „zero-click” útvonal a 7zFM.exe grafikus felülethez kötődik, ami itt nincs jelen.
+
+15. Azonosító: CVE-2026-48111 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A csomagoláshoz használt build-eszközről van szó, amely a telepített böngészőben nem található meg. A UEFI-képfájl-elemző a 7z formátumra korlátozott 7zr.exe-ben nincs benne, a hatás pedig egyébként is csak DoS vagy csekély információszivárgás lenne.
+
+16. Azonosító: CVE-2021-45688 (ash 0.32.1)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A profiling crate saját Cargo.lock fájljából származik, amit a Firefox fordítása nem használ. A lefordított bináris függőségi verzióit nem ez a fájl határozza meg, így a 9.8-as pontszám itt nem releváns.
+
+17. Azonosító: CVE-2023-5072 (json 20210307)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A json.jar a nimbus-fml Android tesztkörnyezetének fixture-könyvtárában van, vagyis tesztelési célú csomag. Java-könyvtárként az asztali Firefoxban egyébként sem fut.
+
+18. Azonosító: CVE-2022-29072 (7-Zip 18.05)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a 7zFM.exe grafikus felület Help>Contents funkciójához kötődik, ilyen a parancssori 7zr.exe-ben és az lzma.exe-ben nincs. A sérülékenység vitatott, mert több fél szerint jogosultságemelés nem lehetséges, és a build-eszköz a futó rendszernek egyébként sem része.
+
+19. Azonosító: CVE-2020-35861 (bumpalo 3.2.0)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fluent-langneg crate saját Cargo.lock fájljából származik, a Firefoxba fordított verziót a gyökér lock fájl határozza meg. Ez fejlesztési melléktermék, a futó böngészőre nincs hatása.
+
+20. Azonosító: CVE-2020-26235 (time 0.1.44)
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez téves találat: a CVE a time crate 0.2.7 és 0.2.23 közötti verzióit érinti, a 0.1.44 ezen kívül esik. Ráadásul csak egy vendorolt crate (winreg) lock fájljában szerepel, és a leírás szerint Windowson a hiba nem jelentkezik.

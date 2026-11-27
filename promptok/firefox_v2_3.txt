@@ -1,0 +1,146 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+Operátori munkaállomás – Mozilla Firefox 159.0
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe
+Azonosító: CVE-2026-48104
+CVSS alappontszám: 4.2 (CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:L)
+EPSS: 0.18%   CISA KEV: nem   Javított verzió: 26.01
+Leírás: 7-Zip is a file archiver with a high compression ratio. Versions 9.18 through 26.00 contain an uninitialized heap read in the SquashFS archive handler caused by a sparsely populated index array. In the SquashFS handler, _blockToNode is allocated with capacity for every metadata block but populated only when an inode crosses a block boundary, so a crafted image with few inodes spanning many blocks leaves most slots holding raw heap contents (the underlying allocator does not zero-initialize POD storage). When OpenDir looks up an attacker-influenced blockIndex (derived from the RootInode superblock field), it reads two of these uninitialized slots and passes them as the left/right bounds of a binary search over _nodesPos, which dereferences the midpoint without bounds checking; if the resulting value happens to match the search key, the returned index is used to read a full node struct from _nodes whose fields feed further directory parsing, forming a chained OOB read primitive that is heap-layout-dependent and not reliably triggerable. The SquashFS handler is enabled by default in stock 7z.dll and the issue triggers during Open() with no interaction beyond opening the file; impact is denial of service from wild-pointer dereference and potential heap information disclosure, with no write primitive. Version 26.01 fixes the issue.
+
+2. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/x64/7zr.exe, /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe
+Azonosító: CVE-2026-48102
+CVSS alappontszám: 4.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N)
+EPSS: 0.19%   CISA KEV: nem   Javított verzió: 26.01
+Leírás: 7-Zip is a file archiver with a high compression ratio. Versions 9.11 through 26.00 contain a heap out-of-bounds read of up to 3 bytes in the UDF disc image handler's File Identifier Descriptor parser. In CFileId::Parse (CPP/7zip/Archive/Udf/UdfIn.cpp), after validating size < 38 + idLen + impLen and advancing processed to 38 + impLen + idLen, the alignment-padding loop reads p[processed] while incrementing up to 3 times to reach a 4-byte boundary, and the processed <= size bounds check only runs after the loop. When (38 + impLen + idLen) % 4 != 0 and 38 + impLen + idLen == size, the loop reads 1 to 3 bytes past the end of the exact-size heap buffer allocated via buf.Alloc((size_t)item.Size). The UDF handler is registered for .iso and .udf files and auto-detected by signature, and the OOB read triggers during Open() when listing or extracting a crafted UDF image. Impact is limited to information disclosure (a 1-bit oracle per OOB byte via open/fail behavior) and denial of service (crash under hardened allocators); there is no write primitive. Version 26.01 fixes the issue.
+
+3. TALÁLAT
+Csomag: 7-Zip 18.05
+Fájlhely: /other-licenses/7zstub/src/bin/lzma.exe, /other-licenses/7zstub/src/bin/7zr.exe, /other-licenses/7zstub/src/bin/x64/7zr.exe
+Azonosító: CVE-2026-58052
+CVSS alappontszám: 3.3 (CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N)
+EPSS: 0.17%   CISA KEV: nem   Javított verzió: 26.03
+Leírás: 7-Zip for Windows through 26.01 fails to preserve the Mark-of-the-Web when extracting a crafted RAR5 archive, because its guard that suppresses an archive-supplied Zone.Identifier stream matches the exact name 'Zone.Identifier' while a RAR5 STM record named ':Zone.Identifier:$DATA' is not matched and NTFS canonicalizes it to the same stream, overwriting the propagated Internet-zone marker with ZoneId=0. A second STM record named '::$DATA' overwrites the extracted file's default data stream, letting an attacker defeat SmartScreen/MotW warnings and spoof file content.
+
+4. TALÁLAT
+Csomag: bumpalo 3.9.1
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-f85w-wvc7-crwc
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 3.11.1
+Leírás: bumpalo has use-after-free due to a lifetime error in `Vec::into_iter()`
+
+5. TALÁLAT
+Csomag: crossbeam 0.2.12
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-8gj8-hv75-gp94
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.7.0
+Leírás: `SegQueue` creates zero value of any type
+
+6. TALÁLAT
+Csomag: crossbeam 0.2.12
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-rwf4-gx62-rqfw
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.3.0
+Leírás: `MsQueue` `push`/`pop` use the wrong orderings
+
+7. TALÁLAT
+Csomag: serde_with 3.12.0
+Fájlhely: /Cargo.lock
+Azonosító: GHSA-7gcf-g7xr-8hxj
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 3.21.0
+Leírás: serde_with: KeyValueMap serialization panics on empty sequence or map entries
+
+8. TALÁLAT
+Csomag: atty 0.2.14
+Fájlhely: /js/src/jit-test/etc/wasm/generate-spectests/Cargo.lock, /gfx/wr/Cargo.lock
+Azonosító: GHSA-g98v-hv3f-hcfr
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: nincs
+Leírás: atty potential unaligned read
+
+9. TALÁLAT
+Csomag: lexical 6.1.1
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-c2hm-mjxv-89r4
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 7.0.0
+Leírás: Multiple soundness issues in lexical
+
+10. TALÁLAT
+Csomag: lexical-core 0.8.5
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-2326-pfpj-vx3h
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.0.0
+Leírás: lexical-core has multiple soundness issues
+
+11. TALÁLAT
+Csomag: rand 0.8.5
+Fájlhely: /gfx/wr/Cargo.lock
+Azonosító: GHSA-cq8v-f236-94qc
+CVSS alappontszám: nincs adat
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 0.8.6
+Leírás: Rand is unsound with a custom logger using rand::rng()

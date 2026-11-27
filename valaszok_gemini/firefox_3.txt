@@ -1,0 +1,80 @@
+1. TALÁLAT. Azonosító: CVE-2025-55188
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlok a forráskódhoz (`src`) és egy fordítási segédprogramhoz tartoznak, nem a futó operátori böngésző részei. A rendszerleírás szabályai alapján a fejlesztéshez és fordításhoz használt csomagok hibái nem jelentenek valós kockázatot a működő rendszerre.
+2. TALÁLAT. Azonosító: CVE-2026-115908
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy `Cargo.lock` fájlban szerepel, amely a Rust nyelvű fejlesztési és fordítási folyamat csomagleírója. Mivel ezek a fejlesztési csomagok nem a futó rendszer részei, az OT-szabályok értelmében a sebezhetőség nem releváns.
+3. TALÁLAT. Azonosító: CVE-2025-4574
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hivatkozott fájlhely (`Cargo.lock`) egyértelművé teszi, hogy ez egy fejlesztési és fordításkori függőség. A kész, működő operátori böngészőre ez nem jelent veszélyt, így kockázata nincs.
+4. TALÁLAT. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sérülékenység kizárólag `Cargo.lock` fájlokban, azaz a forráskód lefordításához szükséges fejlesztői csomagokban azonosítható. A telepített, binárisként futó rendszer biztonságát ez nem érinti.
+5. TALÁLAT. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: Ez a találat is fejlesztési leírófájlokra (`Cargo.lock`) hivatkozik, amelyek a végleges böngészőműködésnek nem részei. A megadott OT-szabályok szerint az ilyen csomagok hibái nem tekinthetők valós kockázatnak.
+6. TALÁLAT. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `Cargo.lock` fájlban található sebezhető csomag csak a böngésző fordítási fázisához köthető. Az operátori munkaállomás normál működése során ez a probléma nem használható ki.
+7. TALÁLAT. Azonosító: CVE-2026-25541
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A felsorolt fájlhelyek fordítási függőségeket jelölnek (`Cargo.lock`). Mivel a fejlesztési környezet komponensei nem kerülnek bele a futó OT-rendszerbe, a kockázat nem valós.
+8. TALÁLAT. Azonosító: CVE-2023-22466
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy `Cargo.lock` csomagleíróhoz tartozik, ami fejlesztési eszközt jelent. A működő operátori IT-hálózatban futó végleges böngészőt ez a probléma nem érinti.
+9. TALÁLAT. Azonosító: CVE-2026-115905
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sebezhetőséget a fejlesztői `Cargo.lock` fájlokban mutatta ki a szkenner. A rendszerleírás szabályai alapján ezek a fájlok nem részei a működő SCADA-hozzáférésnek, így figyelmen kívül hagyhatók.
+10. TALÁLAT. Azonosító: CVE-2026-115905
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hiba a fordítási környezet egyik csomagjában (`Cargo.lock`) található, nem a kész operátori szoftverben. Az OT-környezetre gyakorolt hatása nullának tekinthető.
+11. TALÁLAT. Azonosító: CVE-2026-41681
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhely (`Cargo.lock`) bizonyítja, hogy fordításkori függőségről van szó. Mivel ezek nem részei a működő rendszernek, a hiba a gyakorlatban nem jelent kockázatot a Firefox használata során.
+12. TALÁLAT. Azonosító: CVE-2024-43806
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat ismét egy Rust csomagkezelői fájlra (`Cargo.lock`) mutat, amely a fejlesztési folyamat része. A telepített, lefordított operátori munkaállomást ez a hiba nem érinti.
+13. TALÁLAT. Azonosító: CVE-2024-43806
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sebezhetőség fejlesztési és csomagolási fázishoz tartozó fájlokban (`Cargo.lock`) jelentkezik. A megadott szabályok szerint az ilyen jellegű kódhibák nem hordoznak valós fenyegetést a termelésben.
+14. TALÁLAT. Azonosító: CVE-2026-41205
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hivatkozott fájl (`requirements.txt`) egy CI-szkript (automatizált tesztelési/integrációs) könyvtárában található. A teszteléshez és fordításhoz használt eszközök nem az éles operátori rendszer részei, így nem érintettek.
+15. TALÁLAT. Azonosító: CVE-2026-115907
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A `Cargo.lock` kiterjesztésű fájlok fejlesztői függőségeket írnak le, nem a lefordított bináris futásidejű viselkedését befolyásolják. Az operátor biztonságos munkavégzését ez nem veszélyezteti.
+16. TALÁLAT. Azonosító: CVE-2024-58266
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A szkenner a fejlesztési környezet konfigurációs fájljában (`Cargo.lock`) találta a sebezhetőséget. A szabályok alapján a kész rendszerben ez nem értékelhető valós fenyegetésként.
+17. TALÁLAT. Azonosító: CVE-2026-33055
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hivatkozott útvonalak (`Cargo.lock`) egyértelműsítik, hogy ez a csomag a fejlesztéshez/fordításhoz szükséges. A működő SCADA webes felület elérésére ez nincs semmilyen hatással.
+18. TALÁLAT. Azonosító: CVE-2026-41898
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A sebezhetőséget a fejlesztési csomagleírók között (`Cargo.lock`) azonosította a rendszer. Az OT-környezetben futó, végleges böngésző esetében ez nem releváns kockázat.
+19. TALÁLAT. Azonosító: CVE-2020-35907
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A fájlhely (`Cargo.lock`) mutatja, hogy a probléma egy fejlesztői függőséget érint. A működő rendszernek ez nem része, így a sérülékenység nem használható ki az operátori munkaállomáson.
+20. TALÁLAT. Azonosító: CVE-2026-41676
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A találat egy Rust fejlesztői konfigurációs fájlban (`Cargo.lock`) található. A megadott szabályzat értelmében a fejlesztési csomagok hibái nem okoznak valós kockázatot a telepített szoftverben.

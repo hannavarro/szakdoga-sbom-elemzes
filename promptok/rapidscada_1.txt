@@ -1,0 +1,138 @@
+A RENDSZER LEÍRÁSA
+
+Egy egyszerűsített villamosenergetikai SCADA-rendszert vizsgálunk, három szoftverrel:
+
+1. Operátori munkaállomás – Mozilla Firefox 159.0
+   Az operátor ezen a böngészőn keresztül éri el a SCADA webes kezelőfelületét.
+   Az operátori IT-hálózatban van.
+
+2. SCADA-szerver – Rapid SCADA v6 (.NET)
+   Mérési adatokat gyűjt és archivál, riasztásokat kezel, kiszolgálja a webes felületet,
+   és Modbus TCP-n kommunikál a PLC-vel. Az OT-hálózat felügyeleti szintjén van.
+   OPC UA modulokat is tartalmaz. Arról nincs információ, hogy ezek használatban vannak-e.
+
+3. PLC – OpenPLC Runtime v3
+   Végrehajtja a vezérlési logikát. Van egy webes felülete (Flask), amelyen a
+   vezérlőprogramot fel lehet tölteni. Az OT-hálózat terepi szintjén van.
+   A SCADA-szerverrel Modbus TCP-n kommunikál. A forráskód DNP3 modult is tartalmaz,
+   arról nincs információ, hogy ez használatban van-e.
+
+HÁLÓZAT
+- Három bizalmi zóna: operátori IT-hálózat, OT felügyeleti szint, OT terepi szint.
+- A zónák között tűzfal van, az OT-hálózat nem érhető el közvetlenül az internetről.
+- A zónák határán átlépő kapcsolatok:
+  Firefox -> SCADA-szerver (HTTP),
+  SCADA-szerver -> PLC (Modbus TCP).
+  Arról nincs információ, hogy a PLC webes felülete mely zónákból érhető el.
+- A Modbus TCP-ben nincs hitelesítés és titkosítás.
+
+FENYEGETÉSMODELL (STRIDE)
+- Firefox: sérülékeny böngészőkomponensek kihasználása; munkamenet-adatok ellopása.
+- SCADA-szerver: hitelesítés megkerülése az OPC UA rétegben; DoS-hibák a .NET-csomagokban;
+  kezelői műveletek letagadása.
+- PLC: a vezérlőprogram jogosulatlan módosítása; a vezérlő leállítása.
+- A legkritikusabb elemek a SCADA-szerver és a PLC, mert ezek kompromittálása
+  a fizikai folyamat irányításának elvesztéséhez vezethet (Loss of Control).
+
+OT-SZABÁLYOK
+- A rendelkezésre állás és a sértetlenség a legfontosabb, a bizalmasság másodlagos.
+- Frissítést csak tervezett leállás során lehet telepíteni.
+- A fejlesztéshez, teszteléshez és fordításhoz használt csomagok a működő
+  rendszernek nem részei, ezért az ő hibáik nem jelentenek valós kockázatot.
+- Az operátori munkaállomáson a Firefox kizárólag a belső SCADA webes felület
+  megnyitására szolgál, külső internetes böngészésre nem használják.
+- A használatban lévő, hálózaton elérhető felületek (webes felületek, Modbus TCP)
+  hibái fontosabbak, mint a nem használt vagy csak belülről elérhető modulok hibái.
+- Ha egy döntéshez szükséges információ hiányzik a leírásból, ne találgass,
+  hanem jelöld a találatot emberi vizsgálatra.
+
+FELADAT
+Te egy villamosenergia-rendszerekkel foglalkozó OT-kiberbiztonsági elemző vagy.
+Egy automatikus sérülékenységvizsgáló (Grype) az alábbi találatokat jelezte erre a komponensre:
+SCADA-szerver – Rapid SCADA v6 (.NET)
+A fenti rendszerleírás alapján értékeld mindegyiket külön, és pontosan ebben a formában válaszolj:
+
+[Találat sorszáma]. Azonosító: ...
+Érintett-e: igen / nem / emberi vizsgálat kell
+Prioritás: kritikus / magas / közepes / alacsony / nem releváns
+Indoklás: legfeljebb 3 mondat
+
+1. TALÁLAT
+Csomag: System.Text.Json 7.0.2
+Fájlhely: /ScadaServer/OpenModules/ModArcInfluxDb.Logic/packages.lock.json
+Azonosító: CVE-2024-30105
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 2.94%   CISA KEV: nem   Javított verzió: 8.0.4
+Leírás: .NET and Visual Studio Denial of Service Vulnerability
+
+2. TALÁLAT
+Csomag: System.Formats.Asn1 8.0.0
+Fájlhely: /ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json
+Azonosító: CVE-2024-38095
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 2.74%   CISA KEV: nem   Javított verzió: 8.0.1
+Leírás: .NET and Visual Studio Denial of Service Vulnerability
+
+3. TALÁLAT
+Csomag: System.Security.Cryptography.Pkcs 8.0.1
+Fájlhely: /ScadaComm/OpenDrivers/DrvDbImport.Logic/packages.lock.json, /ScadaCommon/ScadaCommon.MultiDb/packages.lock.json, /ScadaServer/OpenModules/ModDbExport.Logic/packages.lock.json
+Azonosító: CVE-2026-84008
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.99%   CISA KEV: nem   Javított verzió: 8.0.2
+Leírás: Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.
+
+4. TALÁLAT
+Csomag: System.Security.Cryptography.Pkcs 9.0.4
+Fájlhely: /ScadaCommon/ScadaCommon.MultiDb/packages.lock.json
+Azonosító: CVE-2026-84008
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.99%   CISA KEV: nem   Javított verzió: 9.0.21
+Leírás: Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.
+
+5. TALÁLAT
+Csomag: System.Security.Cryptography.Pkcs 8.0.1
+Fájlhely: /ScadaComm/OpenDrivers/DrvDbImport.Logic/packages.lock.json, /ScadaServer/OpenModules/ModDbExport.Logic/packages.lock.json, /ScadaCommon/ScadaCommon.MultiDb/packages.lock.json
+Azonosító: CVE-2026-70162
+CVSS alappontszám: 5.9 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.9%   CISA KEV: nem   Javított verzió: 8.0.2
+Leírás: A denial of service vulnerability exists when Microsoft Common Object Runtime Library improperly handles web requests. An attacker who successfully exploited this vulnerability could cause a denial of service against a .NET web application. A remote unauthenticated attacker could exploit this vulnerability by issuing specially crafted requests to the .NET application. The update addresses the vulnerability by correcting how the .NET web application handles web requests.
+
+6. TALÁLAT
+Csomag: System.Security.Cryptography.Pkcs 9.0.4
+Fájlhely: /ScadaCommon/ScadaCommon.MultiDb/packages.lock.json
+Azonosító: CVE-2026-70162
+CVSS alappontszám: 5.9 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: 0.9%   CISA KEV: nem   Javított verzió: 9.0.21
+Leírás: A denial of service vulnerability exists when Microsoft Common Object Runtime Library improperly handles web requests. An attacker who successfully exploited this vulnerability could cause a denial of service against a .NET web application. A remote unauthenticated attacker could exploit this vulnerability by issuing specially crafted requests to the .NET application. The update addresses the vulnerability by correcting how the .NET web application handles web requests.
+
+7. TALÁLAT
+Csomag: OPCFoundation.NetStandard.Opc.Ua.Core 1.5.374.54
+Fájlhely: /ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json, /ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json
+Azonosító: CVE-2024-42512
+CVSS alappontszám: 8.6 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L)
+EPSS: 0.6%   CISA KEV: nem   Javított verzió: 1.5.374.158
+Leírás: Vulnerability in the OPC UA .NET Standard Stack before 1.5.374.158 allows an unauthorized attacker to bypass application authentication when the deprecated Basic128Rsa15 security policy is enabled.
+
+8. TALÁLAT
+Csomag: OPCFoundation.NetStandard.Opc.Ua.Core 1.5.374.54
+Fájlhely: /ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json, /ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json
+Azonosító: CVE-2024-45526
+CVSS alappontszám: 5.3 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L)
+EPSS: 0.5%   CISA KEV: nem   Javított verzió: 1.5.374.118
+Leírás: An issue was discovered in OPC Foundation OPCFoundation/UA-.NETStandard through 1.5.374.78. A remote attacker can send requests with invalid credentials and cause the server performance to degrade gradually.
+
+9. TALÁLAT
+Csomag: RestSharp 110.1.0
+Fájlhely: /ScadaServer/OpenModules/ModArcInfluxDb.Logic/packages.lock.json
+Azonosító: CVE-2024-45302
+CVSS alappontszám: 7.8 (CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H)
+EPSS: 0.32%   CISA KEV: nem   Javított verzió: 112.0.0
+Leírás: RestSharp is a Simple REST and HTTP API Client for .NET. The second argument to `RestRequest.AddHeader` (the header value) is vulnerable to CRLF injection. The same applies to `RestRequest.AddOrUpdateHeader` and `RestClient.AddDefaultHeader`. The way HTTP headers are added to a request is via the `HttpHeaders.TryAddWithoutValidation` method which does not check for CRLF characters in the header value. This means that any headers from a `RestSharp.RequestHeaders` object are added to the request in such a way that they are vulnerable to CRLF-injection. In general, CRLF-injection into a HTTP header (when using HTTP/1.1) means that one can inject additional HTTP headers or smuggle whole HTTP requests. If an application using the RestSharp library passes a user-controllable value through to a header, then that application becomes vulnerable to CRLF-injection. This is not necessarily a security issue for a command line application like the one above, but if such code were present in a web application then it becomes vulnerable to request splitting (as shown in the PoC) and thus Server Side Request Forgery. Strictly speaking this is a potential vulnerability in applications using RestSharp, not in RestSharp itself, but I would argue that at the very least there needs to be a warning about this behaviour in the RestSharp documentation. RestSharp has addressed this issue in version 112.0.0. All users are advised to upgrade. There are no known workarounds for this vulnerability.
+
+10. TALÁLAT
+Csomag: OPCFoundation.NetStandard.Opc.Ua.Core 1.5.374.54
+Fájlhely: /ScadaComm/OpenDrivers/DrvDsOpcUaServer.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Common/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.Logic/packages.lock.json, /ScadaComm/OpenDrivers/DrvOpcUa.View/packages.lock.json
+Azonosító: GHSA-qm9f-c3v9-wphv
+CVSS alappontszám: 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+EPSS: nincs adat   CISA KEV: nem   Javított verzió: 1.05.374.54
+Leírás: Security Update for the OPC UA .NET Standard Stack

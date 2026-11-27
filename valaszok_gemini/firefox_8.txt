@@ -1,0 +1,80 @@
+1. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A leírásból nem derül ki, hogy a Firefox használ-e olyan egyedi naplózót (custom logger), ami kiváltja a hibát, illetve hogy ez a modul egyáltalán a működő, lefordított rendszer része-e. Mivel a böngésző kizárólag a megbízható belső SCADA felületet éri el, a kihasználhatóság esélye minimális, de a pontos kódhasználat tisztázása szükséges.
+2. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A leírásból nem derül ki, hogy a Firefox használ-e olyan egyedi naplózót (custom logger), ami kiváltja a hibát, illetve hogy ez a modul egyáltalán a működő, lefordított rendszer része-e. Mivel a böngésző kizárólag a megbízható belső SCADA felületet éri el, a kihasználhatóság esélye minimális, de a pontos kódhasználat tisztázása szükséges.
+3. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A leírásból nem derül ki, hogy a Firefox használ-e olyan egyedi naplózót (custom logger), ami kiváltja a hibát, illetve hogy ez a modul egyáltalán a működő, lefordított rendszer része-e. Mivel a böngésző kizárólag a megbízható belső SCADA felületet éri el, a kihasználhatóság esélye minimális, de a pontos kódhasználat tisztázása szükséges.
+4. Azonosító: GHSA-cq8v-f236-94qc
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: A leírásból nem derül ki, hogy a Firefox használ-e olyan egyedi naplózót (custom logger), ami kiváltja a hibát, illetve hogy ez a modul egyáltalán a működő, lefordított rendszer része-e. Mivel a böngésző kizárólag a megbízható belső SCADA felületet éri el, a kihasználhatóság esélye minimális, de a pontos kódhasználat tisztázása szükséges.
+5. Azonosító: GHSA-mc8h-8q98-g5hr
+Érintett-e: emberi vizsgálat kell
+Prioritás: alacsony
+Indoklás: Nem ismert, hogy a böngésző a működése során aktívan használja-e ezt a fájlrendszer-műveletet, vagy a csomag csupán egy fejlesztési függőség. Mivel a hiba egy helyi támadót és precíz időzítést igénylő versenyhelyzet (TOCTOU), a zárt operátori IT-hálózatban a kockázat nagyon alacsony.
+6. Azonosító: GHSA-h2v8-394m-p7vv
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+7. Azonosító: GHSA-w44r-93j7-qv28
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+8. Azonosító: GHSA-h2v8-394m-p7vv
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+9. Azonosító: GHSA-w44r-93j7-qv28
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+10. Azonosító: GHSA-h2v8-394m-p7vv
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+11. Azonosító: GHSA-w44r-93j7-qv28
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+12. Azonosító: GHSA-h2v8-394m-p7vv
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+13. Azonosító: GHSA-w44r-93j7-qv28
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A hálózati leírás alapján a Firefox kizárólag titkosítatlan HTTP kapcsolatot épít ki a SCADA-szerver felé, külső internetezésre pedig egyáltalán nem használják. Mivel a TLS protokoll nincs aktív használatban, a rustls csomag hálózati sebezhetősége nem jelent kockázatot a rendszerben.
+14. Azonosító: GHSA-965h-392x-2mh5
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
+15. Azonosító: GHSA-xgp8-3hg3-c2mh
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
+16. Azonosító: GHSA-965h-392x-2mh5
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
+17. Azonosító: GHSA-xgp8-3hg3-c2mh
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
+18. Azonosító: GHSA-965h-392x-2mh5
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
+19. Azonosító: GHSA-xgp8-3hg3-c2mh
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
+20. Azonosító: GHSA-965h-392x-2mh5
+Érintett-e: nem
+Prioritás: nem releváns
+Indoklás: A Firefox kizárólag HTTP-n kommunikál a belső SCADA-szerverrel, külső weboldalakat pedig nem nyitnak meg rajta, így a PKI infrastruktúra és a tanúsítványok validálása (webpki) nincs használatban. Ennek hiányában a tanúsítványkezeléssel kapcsolatos sebezhetőség ebben az OT környezetben nem kihasználható.
